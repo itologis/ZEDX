@@ -106,4 +106,3 @@ ZEDX is distributed under the [MIT License](LICENSE). You may use, modify, and r
 ## Notes
 
 - The project was renamed from **SyntaxLibrary** to **ZEDX** on 2026-11-02 — app name, slug, package name, folder, brand, and the icon, favicon, and splash assets. The `app.json` URL scheme, the Android package, and the EAS `projectId` still use the old identifiers. Changing those affects deep links, the Play identity, and the EAS link, so it's kept as a separate decision.
-- `src/data/render_test.js` is an old scratch file that isn't wired to anything — safe to ignore. Most `expo lint` warnings come from it.
