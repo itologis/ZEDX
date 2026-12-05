@@ -17,6 +17,43 @@ Built with Expo (SDK 58) and React Native. Runs on Android, iOS, and web.
 - **Saved topics** and **search** — so any lesson is one tap away.
 - **Offline** — no internet needed, nothing leaves the phone.
 
+## Learning flow
+
+The diagram below shows the main learner journey, including the first-time assessment and the paths available to returning learners.
+
+```mermaid
+flowchart TD
+    A([Open ZEDX]) --> B[Home]
+    B --> C[Select a programming language]
+    C --> D[Language introduction]
+    D --> E{Assessment completed<br/>for this language?}
+    E -- No --> F[Take initial assessment]
+    E -- Yes --> G[Browse levels]
+    F --> G
+    G --> H[Choose a level]
+    H --> I[Choose a topic]
+    I --> J[Read lesson chapters]
+    J --> K[Complete topic practice]
+    K --> L[Mark topic as read]
+    L --> M[Progress saved on device]
+    M --> G
+
+    G --> N[Take level quiz]
+    N --> O{Passed?}
+    O -- Yes --> P[Quiz pass saved]
+    O -- Not yet --> N
+    P --> G
+
+    B --> Q[Search or saved topics]
+    Q --> I
+    B --> R[Quizzes]
+    R --> N
+    R --> S[Review missed questions]
+    S --> R
+```
+
+The assessment is completed separately for each language. Once completed, learners can return directly to that language's levels. Topics can also be opened through Search or Saved, while the Quizzes section provides another route to level quizzes and missed-question review.
+
 ## Screens
 
 Home · Intro · Levels · Topic · Quiz · Quizzes · Assessment · Search · Saved
