@@ -815,7 +815,7 @@ export const BEGINNER_REMAINDER_GUIDES = {
       ),
     ],
   },
-  sql: {  sql: {
+  sql: {
     sql3: [
       makeGuide(
         "Sort query results with ORDER BY and choose the direction with ASC or DESC.",
