@@ -43,7 +43,7 @@ export default {
         {
           id: "r5",
           title: "Functions & Return Values",
-          syntax: "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    let total = add(4, 6);\n    println!(\\"{total}\\");\n}",
+          syntax: "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    let total = add(4, 6);\n    println!(\"{total}\");\n}",
           description: "Functions use fn, typed parameters, and an optional return type. The final expression is returned when it has no semicolon.",
         },
         {
