@@ -10,6 +10,7 @@ import { FOUNDATION_LESSON_GUIDES } from "../lessonGuidesFoundations";
 import { BEGINNER_REMAINDER_GUIDES } from "../lessonGuidesBeginnerRemainder";
 import { PROMOTED_BEGINNER_GUIDES } from "../lessonGuidesPromoted";
 import { RUST_LESSON_GUIDES } from "../lessonGuidesRust";
+import { RUST_LESSON_GUIDES } from "../lessonGuidesRust";
 
 // One file per language, keyed by topic id. A language listed here must cover
 // every one of its topics — the content check enforces it.
@@ -23,6 +24,7 @@ export const LESSON_GUIDES = Object.fromEntries(
       ...FOUNDATION_LESSON_GUIDES[languageKey],
       ...BEGINNER_REMAINDER_GUIDES[languageKey],
       ...PROMOTED_BEGINNER_GUIDES[languageKey],
+      ...(languageKey === "rust" ? RUST_LESSON_GUIDES : {}),
       ...(languageKey === "rust" ? RUST_LESSON_GUIDES : {}),
     },
   ]),
