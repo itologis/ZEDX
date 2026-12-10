@@ -163,7 +163,7 @@ export default {
         {
           id: "r23",
           title: "Testing, Cargo & Crates",
-          syntax: '#[test]\nfn adds_values() {\n    assert_eq!(2 + 3, 5);\n}\n\n// Run the project's tests\n// cargo test',
+          syntax: '#[test]\nfn adds_values() {\n    assert_eq!(2 + 3, 5);\n}\n\n// Run project tests\n// cargo test',
           description: "Rust's built-in test support works with Cargo. Crates package reusable code, and Cargo manages dependencies and repeatable project commands.",
         },
       ],
