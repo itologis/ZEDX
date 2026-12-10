@@ -49,7 +49,7 @@ export const RUST_LESSON_GUIDES = {
       ],
       [
         ["Find the entry source", "src/main.rs", "This is the default source file for a small Cargo binary. It contains Rust code that the compiler turns into the program."],
-        ["Keep package settings in the manifest", "[package]\\nname = \\"hello_rust\\"\\nversion = \\"0.1.0\\"\\nedition = \\"2024\\"", "Cargo.toml declares package metadata and configuration. It is not the place to paste fn main or other Rust statements."],
+        ["Keep package settings in the manifest", "[package]\nname = \"hello_rust\"\nversion = \"0.1.0\"\nedition = \"2024\"", "Cargo.toml declares package metadata and configuration. It is not the place to paste fn main or other Rust statements."],
       ],
       "Where should the fn main() function for a new Cargo binary normally be written?",
       ["Cargo.toml", "src/main.rs", "Cargo.lock"],
@@ -95,7 +95,7 @@ export const RUST_LESSON_GUIDES = {
         "Rust also checks that a local variable receives a value before it is read. A binding may be declared before its assignment, but every possible path to a later read must initialise it first. The compiler catches paths that could use an uninitialised value.",
       ],
       [
-        ["Declare a binding for later initialisation", "let result;\\nresult = 42;", "The binding is declared first and receives a value before it is used. Rust can verify that the assignment happens on every path before the read."],
+        ["Declare a binding for later initialisation", "let result;\nresult = 42;", "The binding is declared first and receives a value before it is used. Rust can verify that the assignment happens on every path before the read."],
         ["Keep block-local names inside their scope", "{ let temporary = 42; }", "temporary is only available inside the braces. Code after the block cannot refer to that name."],
       ],
       "Can code after a block use a variable declared only inside that block?",
@@ -142,7 +142,7 @@ export const RUST_LESSON_GUIDES = {
         "An array stores a fixed number of values of one element type. Its length is part of its type, and it cannot grow like a Vec. Choose a tuple for a small group of differently typed values and an array for a fixed-size sequence of similar values.",
       ],
       [
-        ["Group different fields in a tuple", "let person = (\\"Ada\\", 36, true);\\nlet name = person.0;", "The tuple contains a string slice, an integer, and a boolean. The first field is accessed with .0."],
+        ["Group different fields in a tuple", "let person = (\"Ada\", 36, true);\nlet name = person.0;", "The tuple contains a string slice, an integer, and a boolean. The first field is accessed with .0."],
         ["Declare a fixed-size array", "let scores: [i32; 3] = [80, 90, 95];", "The type says the array contains three i32 values. It cannot be resized with push like a vector."],
       ],
       "Which collection stores a fixed number of values that may have different types?",
@@ -189,7 +189,7 @@ export const RUST_LESSON_GUIDES = {
         "An expression produces a value, while a statement performs an action. Rust assignment is a statement rather than a value-producing expression, so use a separate comparison or calculation when another part of the program needs a result.",
       ],
       [
-        ["Update a mutable total", "let mut total = 10;\\ntotal += 5;", "The binding must be mutable because the compound assignment changes the value it holds."],
+        ["Update a mutable total", "let mut total = 10;\ntotal += 5;", "The binding must be mutable because the compound assignment changes the value it holds."],
         ["Store the result of a comparison", "let is_even = total % 2 == 0;", "The comparison produces a bool that can be stored or used in an if condition."],
       ],
       "What is required before using total += 1?",
