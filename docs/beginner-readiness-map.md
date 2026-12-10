@@ -30,7 +30,7 @@ By the end of L1, a learner should be able to:
 
 ## Approved L1 order and promotions
 
-The following is the proposed final Beginner order. Existing topic IDs are deliberately preserved. These are the topics to promote from L2 to L1 before any catalog changes are made.
+The following is the current Beginner order. Existing promoted topic IDs are preserved in the established tracks. Rust is a new track with its own Beginner sequence and no legacy PHP progress migration.
 
 | Track | Ordered L1 topics | Promotions from L2 |
 |---|---|---|
