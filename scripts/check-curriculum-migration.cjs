@@ -156,8 +156,8 @@ async function run() {
   setJson("progress_java", { L1: ["j1"], L2: ["j10", "j11"], L3: [] });
   const concurrent = await Promise.all([
     migrateCurriculumProgress("java"),
-    migrateCurriculumProgress("rust"),
-    migrateCurriculumProgress("rust"),
+    migrateCurriculumProgress("java"),
+    migrateCurriculumProgress("java"),
   ]);
   assert.deepEqual(concurrent, [true, true, true]);
   assert.deepEqual(getJson("progress_java").L1, ["j1", "j10"]);
