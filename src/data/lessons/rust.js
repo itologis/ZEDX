@@ -30,6 +30,17 @@ export default {
       "rustc hello_rust",
       "rustc invokes the compiler directly on source files. It does not create Cargo's project structure or manage the manifest and dependencies.",
     ),
+    lesson(
+      "Edit the generated source file",
+      [
+        "Cargo creates [[src/main.rs]] as the source file for a new binary. This is where you write the program's functions and statements. The file can be edited like any other text source file, and Cargo reads it when it builds the project.",
+        "Keep source code separate from project configuration. [[Cargo.toml]] describes the package and its dependencies, while [[main.rs]] contains the program logic. A small project usually begins with one file and can grow into modules as it becomes larger.",
+      ],
+      "src/main.rs\\nfn main() {\\n    let language = \\"Rust\\";\\n    println!(\\"Learning {language} with ZEDX\\");\\n}\\n\\nCargo.toml\\n[package]\\nname = \\"hello_rust\\"",
+      "The source file contains code; the manifest describes the package.",
+      "Cargo.toml\\nfn main() { println!(\\"Hello\\"); }",
+      "Cargo.toml is a configuration manifest, not a Rust source file. Put the function in src/main.rs and keep package settings in the manifest.",
+    ),
   ],
   r2: [
     lesson(
@@ -53,6 +64,17 @@ export default {
       "Shadowing converts text into a number under the same name.",
       "const MAX_RETRIES = 3;",
       "A Rust constant needs an explicit type. Write const MAX_RETRIES: u8 = 3; or choose another suitable integer type.",
+    ),
+    lesson(
+      "Scope and initialisation",
+      [
+        "A binding is available only in the scope where it is declared and the nested scopes inside it. A pair of braces creates a new block scope, so a binding declared inside the block is not available after the block ends.",
+        "Rust requires a local variable to be initialised before it is read. It is possible to declare a binding first and assign it later, but every path to a read must assign a value before that read occurs.",
+      ],
+      "let result;\\n{\\n    let calculated = 6 * 7;\\n    result = calculated;\\n}\\nprintln!(\\"{result}\\");",
+      "The inner name ends with the block; result is initialised for later use.",
+      "{\\n    let temporary = 42;\\n}\\nprintln!(\\"{temporary}\\");",
+      "temporary exists only inside the block. Move the declaration to an outer scope or return the value from the block if it is needed later.",
     ),
   ],
   r3: [
@@ -78,6 +100,17 @@ export default {
       "let total: i32 = 10.5;",
       "A floating-point value cannot be assigned directly to an integer. Convert it deliberately, for example with 10.5_f64 as i32, understanding that the fractional part is discarded.",
     ),
+    lesson(
+      "Tuples and fixed-size arrays",
+      [
+        "A tuple groups a fixed number of values that may have different types. Access tuple fields with a dot and a numeric position, such as [[person.0]]. A tuple's shape and field types are known at compile time.",
+        "An array stores a fixed number of values of the same type. Its length is part of its type, and it cannot grow or shrink like a Vec. Use arrays for fixed-size groups and vectors for collections that need to change size.",
+      ],
+      "let person = (\\"Ada\\", 36, true);\\nlet name = person.0;\\nlet scores: [i32; 3] = [80, 90, 95];\\nprintln!(\\"{name}: {}\\", scores[1]);",
+      "Tuples can mix types; arrays keep one element type and a fixed length.",
+      "let scores: [i32; 3] = [80, 90];",
+      "The array type requires exactly three i32 values, but only two were provided. Supply the missing value or change the declared array length.",
+    ),
   ],
   r4: [
     lesson(
@@ -101,6 +134,17 @@ export default {
       "A readable rule built from boolean expressions.",
       "let can_enter = age >= 18 and has_ticket;",
       "Rust does not use the word and as a logical operator. Use && for logical AND and || for logical OR.",
+    ),
+    lesson(
+      "Compound assignment and operator results",
+      [
+        "Compound assignment operators such as [[+=]], [[-=]], and [[*=]] update a mutable binding using its current value. They are shorthand for a calculation followed by assignment and still require the binding to be mutable.",
+        "Rust distinguishes expressions, which produce values, from statements, which perform an action and do not produce a value. Assignment is a statement, so it should not be used where a boolean or number result is expected.",
+      ],
+      "let mut total = 10;\\ntotal += 5;\\ntotal *= 2;\\nlet is_even = total % 2 == 0;",
+      "The compound assignments update total; the comparison produces a bool.",
+      "let total = 10;\\ntotal += 5;",
+      "total is immutable. Declare it with let mut total when the program needs to update it.",
     ),
   ],
   r5: [
@@ -126,6 +170,17 @@ export default {
       "fn add(a: i32, b: i32) -> i32 {\n    a + b;\n}",
       "The semicolon discards the expression's value, so this function does not return an i32. Remove the semicolon or write return a + b;.",
     ),
+    lesson(
+      "Return multiple values with a tuple",
+      [
+        "A function returns one value, but that value can be a tuple containing several related pieces of data. This is useful when a calculation naturally produces more than one result and a separate named struct would be unnecessary.",
+        "The return type describes the tuple shape, including the type of each position. The caller can destructure the returned tuple into separate bindings or keep it as one value.",
+      ],
+      "fn dimensions(width: u32, height: u32) -> (u32, u32) {\\n    (width, height)\\n}\\n\\nlet (w, h) = dimensions(640, 480);",
+      "The function returns a tuple that the caller destructures.",
+      "fn dimensions(width: u32, height: u32) -> (u32, u32) {\\n    width, height\\n}",
+      "Two comma-separated expressions do not form a tuple by themselves. Wrap them in parentheses: (width, height).",
+    ),
   ],
   r6: [
     lesson(
@@ -149,6 +204,17 @@ export default {
       "A range loop and a condition-controlled loop.",
       "for number in 1..3 {\n    println!(\"{number}\");\n}",
       "The exclusive range 1..3 stops before 3. Use 1..=3 when the final value should be included.",
+    ),
+    lesson(
+      "Control loop exits with break and continue",
+      [
+        "Use [[break]] to stop the current loop early and [[continue]] to skip the remaining statements in the current pass. These keywords make loops useful when the stopping condition depends on something found inside the loop body.",
+        "A loop expression can return a value from break. This lets a loop search for a result and produce that result directly, rather than storing it in a separate mutable variable first.",
+      ],
+      "let first_even = loop {\\n    let value = next_value();\\n    if value % 2 == 0 {\\n        break value;\\n    }\\n};",
+      "break value exits the loop and becomes the value of the loop expression.",
+      "for value in 1..5 {\\n    if value == 3 { continue; }\\n    break value;\\n}",
+      "A for loop does not produce a value through break in this way. Use a loop expression when you need to return a value from the loop, or keep the break without a value.",
     ),
   ],
   r7: [
