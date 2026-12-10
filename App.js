@@ -33,6 +33,7 @@ import QuizzesScreen from "./src/screens/QuizzesScreen";
 import SavedScreen from "./src/screens/SavedScreen";
 import SearchScreen from "./src/screens/SearchScreen";
 import TopicScreen from "./src/screens/TopicScreen";
+import VisualLabScreen from "./src/screens/VisualLabScreen";
 
 import BottomNav from "./src/components/BottomNav";
 import FadeIn from "./src/components/FadeIn";
@@ -271,7 +272,12 @@ function Root() {
         onOpenTopic={(languageKey, topicId) =>
           goTopic(languageKey, topicId, "home")
         }
+        onOpenVisualizer={() => navigate({ name: "visual-lab" }, "forward")}
       />
+    );
+  } else if (screen.name === "visual-lab") {
+    content = (
+      <VisualLabScreen onBack={() => handleNavigate("home", "back")} />
     );
   } else if (screen.name === "search") {
     content = (
@@ -416,7 +422,7 @@ function Root() {
   // quiz keep the nav hidden: they are focused flows that confirm before exit.
   const showBottomNavigation =
     isTabScreen ||
-    ["intro", "levels", "topic", "frameworks", "framework-detail"].includes(
+    ["intro", "levels", "topic", "frameworks", "framework-detail", "visual-lab"].includes(
       screen.name,
     );
   const screenTransitionKey = [

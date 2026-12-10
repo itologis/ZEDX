@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import ContinueStrip from "../components/ContinueStrip";
+import PressableScale from "../components/PressableScale";
 import FadeIn from "../components/FadeIn";
 import IndexRow from "../components/IndexRow";
 import Screen from "../components/Screen";
@@ -11,7 +12,7 @@ import TopBar from "../components/TopBar";
 import { LANGUAGES, getCourse } from "../data/languages";
 import { getLastTopic, getProgress } from "../data/progress";
 import { MAX_STAGGERED, STAGGER } from "../motion";
-import { TYPO, useTheme } from "../theme";
+import { FONTS, TYPO, useTheme } from "../theme";
 
 const levelsLabel = (data) => {
   const count = data.levels.length;
@@ -78,7 +79,7 @@ const findResume = async () => {
   return null;
 };
 
-export default function HomeScreen({ onSelectLanguage, onOpenTopic }) {
+export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenVisualizer }) {
   const { colors } = useTheme();
   const [percents, setPercents] = useState({});
   const [resume, setResume] = useState(null);
@@ -144,6 +145,33 @@ export default function HomeScreen({ onSelectLanguage, onOpenTopic }) {
             The library you would need
           </Text>
         </View>
+
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Open the Rust ownership visualizer"
+          onPress={onOpenVisualizer}
+          style={[
+            styles.visualizerStrip,
+            {
+              borderTopColor: colors.rule,
+              borderBottomColor: colors.rule,
+              borderLeftColor: colors.accent,
+            },
+          ]}
+        >
+          <View style={styles.visualizerCopy}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              VISUAL LAB / PROTOTYPE
+            </Text>
+            <Text style={[TYPO.item, styles.visualizerTitle, { color: colors.ink }]}>
+              Rust ownership explorer
+            </Text>
+            <Text style={[TYPO.small, styles.visualizerDescription, { color: colors.muted }]}>
+              Step through moves, borrowing, and memory.
+            </Text>
+          </View>
+          <Text style={[styles.visualizerArrow, { color: colors.accent }]}>→</Text>
+        </PressableScale>
 
         <SectionHead
           left="Index"
@@ -219,6 +247,25 @@ const styles = StyleSheet.create({
     paddingBottom: 48,
   },
   masthead: { paddingTop: 26, paddingBottom: 26 },
+  visualizerStrip: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 16,
+    paddingLeft: 14,
+    paddingRight: 8,
+    marginBottom: 28,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderLeftWidth: 2,
+  },
+  visualizerCopy: { flex: 1 },
+  visualizerTitle: { marginTop: 8 },
+  visualizerDescription: { marginTop: 4 },
+  visualizerArrow: {
+    fontFamily: FONTS.mono,
+    fontSize: 22,
+    paddingHorizontal: 8,
+  },
   title: { marginTop: 12 },
   subtitle: { marginTop: 10 },
   lede: { marginTop: 14, maxWidth: 330 },
