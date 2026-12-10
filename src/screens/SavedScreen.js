@@ -5,7 +5,7 @@ import PressableScale from "../components/PressableScale";
 import EmptyState from "../components/EmptyState";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
-import { findTopic } from "../data/languages";
+import { findCourseTopic } from "../data/languages";
 import { getBookmarks, toggleBookmark } from "../data/progress";
 import { TYPO, useTheme } from "../theme";
 
@@ -22,7 +22,7 @@ export default function SavedScreen({ onOpenTopic, onBrowse }) {
       const list = await getBookmarks();
       setItems(
         list
-          .map((bookmark) => findTopic(bookmark.languageKey, bookmark.topicId))
+          .map((bookmark) => findCourseTopic(bookmark.languageKey, bookmark.topicId))
           .filter(Boolean),
       );
       setLoadError(false);
@@ -120,7 +120,7 @@ export default function SavedScreen({ onOpenTopic, onBrowse }) {
               <View
                 style={[
                   styles.swatch,
-                  { backgroundColor: colors.lang[item.languageKey] },
+                  { backgroundColor: colors.lang[item.languageKey] || colors.lang.javascript },
                 ]}
               />
               <View style={styles.rowBody}>

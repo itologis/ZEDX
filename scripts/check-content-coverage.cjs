@@ -35,7 +35,8 @@ require.cache[asyncStoragePath] = {
   },
 };
 
-const { LANGUAGES } = require("../src/data/languages");
+const { LANGUAGES, getAllCourseTopics, findCourseTopic } = require("../src/data/languages");
+const { FRAMEWORKS } = require("../src/data/frameworks");
 const { LESSONS, LESSON_GUIDES, getLessons } = require("../src/data/lessons");
 const { PRACTICE } = require("../src/data/practice");
 const { getAllQuestions, getPassingScore, QUIZZES } = require("../src/data/quiz");
@@ -44,9 +45,11 @@ const { parseInlineCode } = require("../src/utils/inlineCode");
 const {
   getMissedQuestions,
   getPracticeDone,
+  getProgress,
   getQuizProgress,
   recordQuizAnswer,
   savePracticeDone,
+  saveProgress,
   saveQuizPassed,
 } = require("../src/data/progress");
 
@@ -69,8 +72,24 @@ for (const [questionCount, expected] of [
 
 async function checkContentCoverage() {
   const languageKeys = new Set(LANGUAGES.map(({ key }) => key));
+  const courses = [...LANGUAGES, ...FRAMEWORKS];
+  const courseKeys = new Set(courses.map(({ key }) => key));
 
   assert.equal(languageKeys.size, LANGUAGES.length, "Language keys must be unique");
+  assert.equal(courseKeys.size, courses.length, "Course keys must be unique");
+  assert.ok(!languageKeys.has("react") && !languageKeys.has("vue") && !languageKeys.has("svelte"), "Framework tracks must remain nested under JavaScript, not appear as languages");
+  assert.equal(
+    getAllCourseTopics().length,
+    courses.reduce((count, course) => count + course.data.levels.reduce((sum, level) => sum + level.topics.length, 0), 0),
+    "The combined course-topic index must include every language and framework topic",
+  );
+  for (const framework of FRAMEWORKS) {
+    for (const level of framework.data.levels) {
+      for (const topic of level.topics) {
+        assert.equal(findCourseTopic(framework.key, topic.id)?.topic.id, topic.id, "Saved-topic lookup must resolve " + framework.key + "/" + topic.id);
+      }
+    }
+  }
 
   for (const language of LANGUAGES) {
     const levelKeys = new Set();
@@ -173,15 +192,97 @@ async function checkContentCoverage() {
     );
   }
 
+
+  for (const framework of FRAMEWORKS) {
+    const levelKeys = new Set();
+    const topicIds = new Set();
+
+    assert.ok(
+      framework.data.levels?.length === 3,
+      framework.label + " must have Beginner, Intermediate, and Advanced levels",
+    );
+
+    for (const level of framework.data.levels) {
+      assert.ok(
+        ["L1", "L2", "L3"].includes(level.level) && !levelKeys.has(level.level),
+        framework.label + " has an invalid or duplicate level",
+      );
+      levelKeys.add(level.level);
+
+      const quiz = QUIZZES[framework.key]?.[level.level];
+      assert.ok(quiz?.questions?.length, framework.label + " " + level.level + " quiz is missing");
+
+      for (const question of quiz.questions) {
+        assert.equal(question.options.length, 4, framework.label + " quiz questions need four choices");
+        assert.equal(new Set(question.options).size, 4, framework.label + " quiz options must be unique");
+        assert.ok(
+          Number.isInteger(question.correct) &&
+            question.correct >= 0 &&
+            question.correct < question.options.length,
+          framework.label + " quiz question has an invalid answer",
+        );
+        assert.ok(
+          question.explanation?.trim().length >= 40,
+          framework.label + " quiz question needs explanatory feedback",
+        );
+        assert.ok(
+          level.topics.some((topic) => topic.id === question.topicId),
+          framework.label + " quiz question references a topic outside its level",
+        );
+      }
+
+      assert.equal(
+        quiz.passingScore,
+        getPassingScore(quiz.questions.length),
+        framework.label + " quiz must use the shared passing rule",
+      );
+
+      for (const topic of level.topics || []) {
+        assert.ok(topic.id && !topicIds.has(topic.id), framework.label + " has a missing or duplicate topic ID");
+        topicIds.add(topic.id);
+        assert.ok(PRACTICE[topic.id], "Missing practice for " + framework.key + "/" + topic.id);
+
+        const lessons = LESSONS[framework.key]?.[topic.id];
+        assert.ok(
+          Array.isArray(lessons) && lessons.length >= 2,
+          framework.key + "/" + topic.id + " needs at least two lessons",
+        );
+
+        for (const lesson of lessons) {
+          assert.ok(lesson.title?.trim(), framework.key + "/" + topic.id + " lesson needs a title");
+          assert.ok(
+            Array.isArray(lesson.body) && lesson.body.length >= 2 &&
+              lesson.body.every((paragraph) => typeof paragraph === "string" && paragraph.trim().length >= 70),
+            framework.key + "/" + topic.id + " lesson needs two substantial explanations",
+          );
+          assert.ok(lesson.example?.code?.trim(), framework.key + "/" + topic.id + " lesson needs a code example");
+          assert.ok(lesson.wrong?.code?.trim() && lesson.wrong?.why?.trim(), framework.key + "/" + topic.id + " lesson needs a counterexample");
+        }
+      }
+    }
+
+    assert.deepEqual(
+      [...levelKeys].sort(),
+      ["L1", "L2", "L3"],
+      framework.label + " must provide all three course levels",
+    );
+    assert.equal(topicIds.size, 9, framework.label + " must provide nine curriculum topics");
+    assert.deepEqual(
+      Object.keys(QUIZZES[framework.key] || {}).sort(),
+      ["L1", "L2", "L3"],
+      framework.label + " quiz levels must match its curriculum",
+    );
+  }
+
   for (const languageKey of Object.keys(QUIZZES)) {
-    assert.ok(languageKeys.has(languageKey), `Quiz data exists for unknown language ${languageKey}`);
+    assert.ok(courseKeys.has(languageKey), `Quiz data exists for unknown course ${languageKey}`);
   }
 
   // A language listed in LESSONS opts its topics into the chapter layout, so
   // every topic in that language must have lessons. Half-authored tracks fail
   // the check instead of silently rendering the old single-page layout.
   const topicIdsByLanguage = new Map(
-    LANGUAGES.map((language) => [
+    courses.map((language) => [
       language.key,
       new Set(
         (language.data.levels ?? []).flatMap((level) =>
@@ -192,7 +293,7 @@ async function checkContentCoverage() {
   );
 
   const levelByTopic = new Map(
-    LANGUAGES.map((language) => [
+    courses.map((language) => [
       language.key,
       new Map((language.data.levels ?? []).flatMap((level) =>
         (level.topics ?? []).map((topic) => [topic.id, level.level]),
@@ -206,8 +307,8 @@ async function checkContentCoverage() {
 
   for (const [languageKey, topics] of Object.entries(LESSONS)) {
     assert.ok(
-      languageKeys.has(languageKey),
-      `Lesson data exists for unknown language ${languageKey}`,
+      courseKeys.has(languageKey),
+      `Lesson data exists for unknown course ${languageKey}`,
     );
 
     const knownTopics = topicIdsByLanguage.get(languageKey);
@@ -325,7 +426,7 @@ async function checkContentCoverage() {
   }
 
   for (const [languageKey, topics] of Object.entries(LESSON_GUIDES)) {
-    assert.ok(languageKeys.has(languageKey), `Guides exist for unknown language ${languageKey}`);
+    assert.ok(courseKeys.has(languageKey), `Guides exist for unknown course ${languageKey}`);
     for (const [topicId, guides] of Object.entries(topics)) {
       assert.ok(LESSONS[languageKey]?.[topicId], `Guides reference missing lesson topic ${languageKey}/${topicId}`);
       assert.ok(Array.isArray(guides), `${languageKey}/${topicId} guides must be an array`);
@@ -433,7 +534,7 @@ async function checkContentCoverage() {
 
   for (const topicId of Object.keys(PRACTICE)) {
     assert.ok(
-      LANGUAGES.some((language) =>
+      courses.some((language) =>
         language.data.levels?.some((level) =>
           level.topics?.some((topic) => topic.id === topicId),
         ),
@@ -442,12 +543,19 @@ async function checkContentCoverage() {
     );
   }
 
-  for (const languageKey of ["rust", "sql"]) {
+  for (const languageKey of ["rust", "sql", "react", "vue", "svelte"]) {
     const level = "L1";
+    const course = courses.find(({ key }) => key === languageKey);
     const question = getAllQuestions().find(
       (item) => item._lang === languageKey && item._level === level,
     );
-    const topic = LANGUAGES.find(({ key }) => key === languageKey).data.levels[0].topics[0];
+    const topic = course.data.levels[0].topics[0];
+
+    await saveProgress(languageKey, level, topic.id);
+    assert.ok((await getProgress(languageKey))[level].includes(topic.id));
+    if (["react", "vue", "svelte"].includes(languageKey)) {
+      assert.ok(!(await getProgress("javascript"))[level].includes(topic.id), "Framework completion must not leak into core JavaScript progress");
+    }
 
     await saveQuizPassed(languageKey, level);
     assert.equal((await getQuizProgress(languageKey))[level], true);
@@ -471,7 +579,7 @@ async function checkContentCoverage() {
   }
 
   console.log(
-    `Content coverage passed: ${LANGUAGES.length} languages, ${Object.keys(PRACTICE).length} practice exercises, ${lessonCount} lessons (${wrongCount} wrong-code comparisons), ${guidedLessonCount} guided Beginner lesson steps, and quiz/progress/review flows.`,
+    `Content coverage passed: ${LANGUAGES.length} languages, ${FRAMEWORKS.length} framework tracks, ${Object.keys(PRACTICE).length} practice exercises, ${lessonCount} lessons (${wrongCount} wrong-code comparisons), ${guidedLessonCount} guided Beginner lesson steps, and quiz/progress/review flows.`,
   );
 }
 

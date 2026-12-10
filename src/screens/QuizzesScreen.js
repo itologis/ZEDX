@@ -7,9 +7,18 @@ import Screen from "../components/Screen";
 import SectionHead from "../components/SectionHead";
 import TopBar from "../components/TopBar";
 import { LANGUAGES } from "../data/languages";
+import { FRAMEWORKS } from "../data/frameworks";
 import { getMissedQuestions, getQuizProgress } from "../data/progress";
 import { QUIZZES } from "../data/quiz";
 import { TYPO, useTheme } from "../theme";
+
+const TRACKS = [
+  ...LANGUAGES,
+  ...FRAMEWORKS.map((framework) => ({
+    ...framework,
+    label: framework.label + " · JS",
+  })),
+];
 
 export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
   const { colors } = useTheme();
@@ -29,7 +38,7 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
       try {
         const [progress, missed] = await Promise.all([
           Promise.all(
-            LANGUAGES.map(async (lang) => [
+            TRACKS.map(async (lang) => [
               lang.key,
               await getQuizProgress(lang.key),
             ]),
@@ -55,7 +64,7 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
     };
   }, [reloadKey]);
 
-  const availableQuizzes = LANGUAGES.flatMap((lang) =>
+  const availableQuizzes = TRACKS.flatMap((lang) =>
     lang.data.levels
       .filter((level) => QUIZZES[lang.key]?.[level.level])
       .map((level) => ({ ...level, languageKey: lang.key })),
@@ -65,8 +74,8 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
   ).length;
   const filteredLanguages =
     selectedLanguage === "all"
-      ? LANGUAGES
-      : LANGUAGES.filter((lang) => lang.key === selectedLanguage);
+      ? TRACKS
+      : TRACKS.filter((lang) => lang.key === selectedLanguage);
 
   const reviewDisabled = loading || loadError || missedCount === 0;
 
@@ -86,7 +95,7 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
           Examinations
         </Text>
         <Text style={[TYPO.lede, styles.lede, { color: colors.body }]}>
-          Choose a language and level to test what you have learned.
+          Choose a language or framework and level to test what you have learned.
         </Text>
 
         <SectionHead
@@ -99,11 +108,11 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filterContent}
-          accessibilityLabel="Filter quizzes by language"
+          accessibilityLabel="Filter quizzes by language or framework"
         >
           {[
             { key: "all", label: "All" },
-            ...LANGUAGES.map((lang) => ({ key: lang.key, label: lang.label })),
+            ...TRACKS.map((lang) => ({ key: lang.key, label: lang.label })),
           ].map((filter) => {
             const selected = selectedLanguage === filter.key;
 
@@ -224,7 +233,7 @@ export default function QuizzesScreen({ onOpenQuiz, onOpenReview }) {
                         <View
                           style={[
                             styles.swatch,
-                            { backgroundColor: colors.lang[lang.key] },
+                            { backgroundColor: colors.lang[lang.key] || colors.lang.javascript },
                           ]}
                         />
                         <Text

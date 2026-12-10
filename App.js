@@ -1,3 +1,4 @@
+import "@expo/metro-runtime";
 import { IBMPlexMono_400Regular } from "@expo-google-fonts/ibm-plex-mono/400Regular";
 import { IBMPlexMono_500Medium } from "@expo-google-fonts/ibm-plex-mono/500Medium";
 import { IBMPlexMono_600SemiBold } from "@expo-google-fonts/ibm-plex-mono/600SemiBold";
@@ -37,7 +38,8 @@ import BottomNav from "./src/components/BottomNav";
 import FadeIn from "./src/components/FadeIn";
 import PageTransition from "./src/components/PageTransition";
 
-import { LANGUAGES, findTopic } from "./src/data/languages";
+import { LANGUAGES, getCourse } from "./src/data/languages";
+import { FRAMEWORKS, FRAMEWORK_MAP } from "./src/data/frameworks";
 import {
   getMissedQuestions,
   hasCompletedAssessment,
@@ -70,6 +72,9 @@ const LOCAL_RECORD_KEY = "zedx_snapshot_cache_v2";
 
 // { html: { key, label, data }, css: {...}, ... }
 const DATA_MAP = Object.fromEntries(LANGUAGES.map((l) => [l.key, l]));
+const COURSE_MAP = Object.fromEntries(
+  [...LANGUAGES, ...FRAMEWORKS].map((course) => [course.key, course]),
+);
 
 function Root() {
   const { colors, isDark } = useTheme();
@@ -107,8 +112,8 @@ function Root() {
     navigate({ name: "frameworks", languageKey }, dir);
   }, [navigate]);
 
-  const goFrameworkDetail = useCallback((languageKey, frameworkKey) => {
-    navigate({ name: "framework-detail", languageKey, frameworkKey }, "forward");
+  const goFrameworkDetail = useCallback((languageKey, frameworkKey, dir = "forward") => {
+    navigate({ name: "framework-detail", languageKey, frameworkKey }, dir);
   }, [navigate]);
 
   const goLevels = useCallback((languageKey, dir = "forward") => {
@@ -125,14 +130,17 @@ function Root() {
     let topic = topicOrId;
 
     if (typeof topicOrId !== "object") {
-      const found = findTopic(languageKey, topicOrId);
-      if (!found) return;
+      const course = getCourse(languageKey);
+      const level = course?.data.levels?.find((item) =>
+        item.topics?.some((entry) => entry.id === topicOrId),
+      );
+      const found = level?.topics?.find((entry) => entry.id === topicOrId);
+      if (!found || !level) return;
 
       topic = {
-        ...found.topic,
-        _level: found.level,
-        _onComplete: () =>
-          saveProgress(languageKey, found.level, found.topic.id),
+        ...found,
+        _level: level.level,
+        _onComplete: () => saveProgress(languageKey, level.level, found.id),
       };
     }
 
@@ -254,7 +262,7 @@ function Root() {
   };
 
   let content = null;
-  const language = screen.languageKey ? DATA_MAP[screen.languageKey] : null;
+  const language = screen.languageKey ? COURSE_MAP[screen.languageKey] : null;
 
   if (screen.name === "home") {
     content = (
@@ -325,7 +333,9 @@ function Root() {
       <FrameworkDetailScreen
         frameworkKey={screen.frameworkKey}
         onBack={() => goFrameworks(language.key, "back")}
+        onJavaScript={() => goIntro(language.key, "back")}
         onHome={() => handleNavigate("home", "back")}
+        onStartCourse={() => goLevels(screen.frameworkKey, "forward")}
       />
     );
   } else if (screen.name === "assessment" && language) {
@@ -344,7 +354,11 @@ function Root() {
         languageData={language.data}
         languageKey={language.key}
         languageLabel={language.label}
-        onBack={() => goIntro(language.key, "back")}
+        onBack={() =>
+          FRAMEWORK_MAP[language.key]
+            ? goFrameworkDetail("javascript", language.key, "back")
+            : goIntro(language.key, "back")
+        }
         onHome={() => handleNavigate("home", "back")}
         onOpenTopic={(topic) => goTopic(language.key, topic, "levels")}
         onOpenQuiz={(languageKey, levelId) =>
@@ -362,7 +376,11 @@ function Root() {
         backLabel={screen.from === "levels" ? "← Topics" : "← Back"}
         onBack={closeTopic}
         onHome={() => handleNavigate("home", "back")}
-        onIntro={() => goIntro(language.key, "back")}
+        onIntro={() =>
+          FRAMEWORK_MAP[language.key]
+            ? goFrameworkDetail("javascript", language.key, "back")
+            : goIntro(language.key, "back")
+        }
         onLevels={() => goLevels(language.key, "back")}
       />
     );

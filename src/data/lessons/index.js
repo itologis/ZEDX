@@ -10,10 +10,20 @@ import { FOUNDATION_LESSON_GUIDES } from "../lessonGuidesFoundations";
 import { BEGINNER_REMAINDER_GUIDES } from "../lessonGuidesBeginnerRemainder";
 import { PROMOTED_BEGINNER_GUIDES } from "../lessonGuidesPromoted";
 import { RUST_LESSON_GUIDES } from "../lessonGuidesRust";
+import { FRAMEWORK_LESSONS } from "./frameworks";
 
-// One file per language, keyed by topic id. A language listed here must cover
+// One file per learning track, keyed by topic id. Each track must cover
 // every one of its topics — the content check enforces it.
-export const LESSONS = { css, html, java, javascript, python, rust, sql };
+export const LESSONS = {
+  css,
+  html,
+  java,
+  javascript,
+  python,
+  rust,
+  sql,
+  ...FRAMEWORK_LESSONS,
+};
 
 export const LESSON_GUIDES = Object.fromEntries(
   Object.keys(INTRO_LESSON_GUIDES).map((languageKey) => [

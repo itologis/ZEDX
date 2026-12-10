@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import Breadcrumbs from "../components/Breadcrumbs";
@@ -5,31 +6,9 @@ import FieldLabel from "../components/FieldLabel";
 import PressableScale from "../components/PressableScale";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
+import { FRAMEWORKS } from "../data/frameworks";
+import { getProgress } from "../data/progress";
 import { TYPO, useTheme } from "../theme";
-
-const FRAMEWORKS = [
-  {
-    key: "react",
-    name: "React",
-    kind: "UI library",
-    summary: "Build interfaces from small, reusable components.",
-    focus: "Components · JSX · State",
-  },
-  {
-    key: "vue",
-    name: "Vue",
-    kind: "Progressive framework",
-    summary: "Build interfaces with approachable templates and reactive state.",
-    focus: "Templates · Reactivity · Components",
-  },
-  {
-    key: "svelte",
-    name: "Svelte",
-    kind: "UI framework",
-    summary: "Build expressive interfaces with a compiler-first approach.",
-    focus: "Components · Runes · Composition",
-  },
-];
 
 export default function FrameworksScreen({
   languageLabel = "JavaScript",
@@ -38,20 +17,44 @@ export default function FrameworksScreen({
   onSelectFramework,
 }) {
   const { colors } = useTheme();
+  const [progress, setProgress] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+
+    Promise.all(
+      FRAMEWORKS.map(async (framework) => [
+        framework.key,
+        await getProgress(framework.key),
+      ]),
+    )
+      .then((entries) => {
+        if (mounted) setProgress(Object.fromEntries(entries));
+      })
+      .catch((error) => console.error("Could not load framework progress:", error))
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <Screen>
       <TopBar
-        left={`← ${languageLabel}`}
+        left={"\u2190 " + languageLabel}
         onLeft={onBack}
-        leftLabel={`Back to ${languageLabel}`}
-        right="03 paths"
+        leftLabel={"Back to " + languageLabel}
+        right={FRAMEWORKS.length + " courses"}
       />
       <Breadcrumbs
         items={[
           { label: "Home", onPress: onHome },
           { label: languageLabel, onPress: onBack },
-          { label: "Frameworks" },
+          { label: "Frameworks & Libraries" },
         ]}
       />
 
@@ -61,7 +64,7 @@ export default function FrameworksScreen({
         showsVerticalScrollIndicator={false}
       >
         <Text style={[TYPO.label, { color: colors.muted }]}>
-          JAVASCRIPT / ECOSYSTEM
+          JAVASCRIPT / LEARNING PATHS
         </Text>
         <Text style={[TYPO.title, styles.title, { color: colors.ink }]}>
           Frameworks
@@ -70,114 +73,77 @@ export default function FrameworksScreen({
           & Libraries
         </Text>
         <Text style={[TYPO.lede, styles.lede, { color: colors.body }]}>
-          Go beyond the language itself. Explore the tools used to build modern
-          interfaces, each with its own learning path.
+          Learn the ecosystems built around JavaScript. Each course has its own
+          lessons, practice, quizzes, and saved progress.
         </Text>
 
-        <FieldLabel style={styles.section}>Available paths</FieldLabel>
+        <FieldLabel style={styles.section}>Available courses</FieldLabel>
 
-        {FRAMEWORKS.map((framework, index) => (
-          <PressableScale
-            key={framework.key}
-            accessibilityRole="button"
-            accessibilityLabel={`Open ${framework.name} course preview`}
-            accessibilityHint="Opens a sample course overview."
-            onPress={() => onSelectFramework(framework.key)}
-            style={[
-              styles.frameworkRow,
-              { borderBottomColor: colors.rule },
-            ]}
-          >
-            <Text style={[TYPO.tiny, styles.number, { color: colors.muted }]}>
-              {String(index + 1).padStart(2, "0")}
-            </Text>
-            <View style={styles.frameworkCopy}>
-              <View style={styles.frameworkHeading}>
-                <Text style={[TYPO.h2, { color: colors.ink }]}>
-                  {framework.name}
+        {FRAMEWORKS.map((framework, index) => {
+          const levels = framework.data.levels || [];
+          const total = levels.reduce(
+            (sum, level) => sum + (level.topics?.length || 0),
+            0,
+          );
+          const completed = levels.reduce(
+            (sum, level) =>
+              sum +
+              (level.topics || []).filter((topic) =>
+                (progress[framework.key]?.[level.level] || []).includes(topic.id),
+              ).length,
+            0,
+          );
+
+          return (
+            <PressableScale
+              key={framework.key}
+              accessibilityRole="button"
+              accessibilityLabel={"Open " + framework.label + " course"}
+              onPress={() => onSelectFramework(framework.key)}
+              style={[
+                styles.frameworkRow,
+                { borderBottomColor: colors.rule },
+              ]}
+            >
+              <Text style={[TYPO.tiny, styles.number, { color: colors.muted }]}>
+                {String(index + 1).padStart(2, "0")}
+              </Text>
+              <View style={styles.frameworkCopy}>
+                <View style={styles.frameworkHeading}>
+                  <Text style={[TYPO.h2, { color: colors.ink }]}>
+                    {framework.label}
+                  </Text>
+                  <Text style={[TYPO.meta, { color: colors.muted }]}>
+                    {framework.kind}
+                  </Text>
+                </View>
+                <Text style={[TYPO.small, styles.summary, { color: colors.body }]}>
+                  {framework.summary}
                 </Text>
-                <Text style={[TYPO.meta, { color: colors.muted }]}>
-                  {framework.kind}
+                <Text style={[TYPO.tiny, styles.focus, { color: colors.muted }]}>
+                  {framework.focus}
+                </Text>
+                <Text style={[TYPO.meta, styles.progress, { color: colors.accent }]}>
+                  {loading
+                    ? "Loading progress..."
+                    : completed + " of " + total + " topics completed"}
                 </Text>
               </View>
-              <Text
-                style={[
-                  TYPO.small,
-                  styles.summary,
-                  { color: colors.body },
-                ]}
-              >
-                {framework.summary}
-              </Text>
-              <Text
-                style={[
-                  TYPO.tiny,
-                  styles.focus,
-                  { color: colors.muted },
-                ]}
-              >
-                {framework.focus}
-              </Text>
-            </View>
-            <Text style={[styles.arrow, { color: colors.ink }]}>→</Text>
-          </PressableScale>
-        ))}
+              <Text style={[styles.arrow, { color: colors.ink }]}>{"\u2192"}</Text>
+            </PressableScale>
+          );
+        })}
 
-        <FieldLabel style={styles.section}>How the paths fit</FieldLabel>
-        <View style={styles.steps}>
-          <View
-            style={[
-              styles.step,
-              { borderBottomColor: colors.rule },
-            ]}
-          >
-            <Text style={[TYPO.tiny, { color: colors.muted }]}>01</Text>
-            <View style={styles.stepCopy}>
-              <Text style={[TYPO.item, { color: colors.ink }]}>
-                Core JavaScript
-              </Text>
-              <Text style={[TYPO.small, { color: colors.body }]}>
-                Learn the language and its foundations.
-              </Text>
-            </View>
-          </View>
-          <View
-            style={[
-              styles.step,
-              { borderBottomColor: colors.rule },
-            ]}
-          >
-            <Text style={[TYPO.tiny, { color: colors.muted }]}>02</Text>
-            <View style={styles.stepCopy}>
-              <Text style={[TYPO.item, { color: colors.ink }]}>
-                Framework paths
-              </Text>
-              <Text style={[TYPO.small, { color: colors.body }]}>
-                Study one ecosystem in its own dedicated course.
-              </Text>
-            </View>
-          </View>
-          <View
-            style={[
-              styles.step,
-              { borderBottomColor: colors.rule },
-            ]}
-          >
-            <Text style={[TYPO.tiny, { color: colors.muted }]}>03</Text>
-            <View style={styles.stepCopy}>
-              <Text style={[TYPO.item, { color: colors.ink }]}>
-                Build projects
-              </Text>
-              <Text style={[TYPO.small, { color: colors.body }]}>
-                Apply the concepts in progressively larger applications.
-              </Text>
-            </View>
-          </View>
+        <View style={[styles.note, { borderTopColor: colors.ruleStrong }]}>
+          <Text style={[TYPO.label, { color: colors.accent }]}>
+            Separate learning tracks
+          </Text>
+          <Text style={[TYPO.small, styles.noteText, { color: colors.body }]}>
+            Framework progress is stored separately from core JavaScript, so
+            completing a React, Vue, or Svelte topic will not change your
+            JavaScript course progress.
+          </Text>
         </View>
-
-        <Text style={[TYPO.tiny, styles.footer, { color: colors.muted }]}>
-          PROTOTYPE · COURSE CONTENT IS NOT CONNECTED YET
-        </Text>
       </ScrollView>
     </Screen>
   );
@@ -207,14 +173,12 @@ const styles = StyleSheet.create({
   },
   summary: { marginTop: 7 },
   focus: { marginTop: 10 },
+  progress: { marginTop: 9 },
   arrow: { fontSize: 24, lineHeight: 28, paddingHorizontal: 4 },
-  steps: { marginTop: 4 },
-  step: {
-    flexDirection: "row",
-    paddingVertical: 13,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#00000020",
+  note: {
+    marginTop: 30,
+    paddingTop: 17,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
-  stepCopy: { flex: 1, paddingLeft: 18 },
-  footer: { marginTop: 28, lineHeight: 17 },
+  noteText: { marginTop: 10, lineHeight: 21 },
 });

@@ -15,7 +15,7 @@ import RichText from "../components/RichText";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
 import WrongCode from "../components/WrongCode";
-import { getLanguage } from "../data/languages";
+import { getCourse } from "../data/languages";
 import { getLessons } from "../data/lessons";
 import { PRACTICE } from "../data/practice";
 import {
@@ -154,7 +154,7 @@ export default function TopicScreen({
   const [lessonDirection, setLessonDirection] = useState("up");
   const scrollRef = useRef(null);
 
-  const language = getLanguage(languageKey);
+  const language = getCourse(languageKey);
 
   const placement = useMemo(() => {
     if (!language) return null;

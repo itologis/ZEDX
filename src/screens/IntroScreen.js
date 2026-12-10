@@ -7,6 +7,7 @@ import FieldLabel from "../components/FieldLabel";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
 import { TYPO, useTheme } from "../theme";
+import { FRAMEWORKS } from "../data/frameworks";
 
 const countTopics = (data) =>
   data?.levels?.reduce((sum, level) => sum + (level.topics?.length || 0), 0) ||
@@ -138,7 +139,7 @@ export default function IntroScreen({
                     { color: colors.accent },
                   ]}
                 >
-                  03 paths to explore
+                  {String(FRAMEWORKS.length).padStart(2, "0")} courses available
                 </Text>
               </View>
               <Text style={[styles.frameworkArrow, { color: colors.ink }]}>
