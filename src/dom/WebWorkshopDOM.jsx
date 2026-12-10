@@ -60,7 +60,7 @@ function makePreviewDocument(files) {
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">' +
     bridge +
     headContent +
-    "<style>" + safeCss + "</style>" +
+    "<style>" + safeCss + "\nhtml, body, * { scrollbar-width: none; -ms-overflow-style: none; } html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }" + "</style>" +
     "</head><body>" +
     bodyContent +
     "<script>" + safeJavaScript + "\n//# sourceURL=zedx-workshop.js\n</script>" +

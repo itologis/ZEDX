@@ -325,7 +325,7 @@ export default function SQLStudioScreen({ onBack }) {
               </Text>
               {result.columns.length ? (
                 result.rows.length ? (
-                  <ScrollView horizontal showsHorizontalScrollIndicator>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                     <View style={[styles.resultTable, { borderColor: colors.ruleStrong }]}>
                       <View style={[styles.resultRow, styles.resultHeader, { borderBottomColor: colors.ruleStrong, backgroundColor: colors.plate }]}>
                         {result.columns.map((column) => (

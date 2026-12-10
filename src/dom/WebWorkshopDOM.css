@@ -6,9 +6,27 @@
   gap: 12px;
   padding: 14px 16px 24px;
   overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   color: var(--ink);
   background: var(--paper);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+.workshopRoot *,
+.workshopRoot *::before,
+.workshopRoot *::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.workshopRoot::-webkit-scrollbar,
+.workshopRoot *::-webkit-scrollbar,
+.workshopRoot *::-webkit-scrollbar-track,
+.workshopRoot *::-webkit-scrollbar-thumb {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .workshopHeader, .panelHeader, .toolbar, .fileTabs, .consoleHeader {
   display: flex;
