@@ -7,7 +7,6 @@ export const BEGINNER_TOPIC_MOVES = Object.freeze({
   java: ["j10", "j16", "j17", "j18"],
   python: ["p6", "p16", "p17", "p18"],
   javascript: ["js6", "js8", "js9", "js17"],
-  rust: ["r7", "r8", "r9"],
   sql: ["sql6"],
 });
 
