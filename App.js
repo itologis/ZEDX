@@ -57,7 +57,13 @@ const FONT_MAP = {
   IBMPlexMono_600SemiBold,
 };
 
-const SHOW_DEV_TOOLS = true;
+// EAS sets this marker from the selected build profile. The production
+// profile is an explicit deny, even if SHOW_DEV_TOOLS is accidentally set.
+const BUILD_PROFILE = process.env.EXPO_PUBLIC_BUILD_PROFILE;
+const SHOW_DEV_TOOLS =
+  __DEV__ ||
+  (BUILD_PROFILE !== "production" &&
+    process.env.EXPO_PUBLIC_SHOW_DEV_TOOLS === "1");
 const LOCAL_RECORD_KEY = "zedx_snapshot_cache_v2";
 
 // { html: { key, label, data }, css: {...}, ... }

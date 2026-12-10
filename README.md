@@ -105,4 +105,5 @@ ZEDX is distributed under the [MIT License](LICENSE). You may use, modify, and r
 
 ## Notes
 
-- The project was renamed from **SyntaxLibrary** to **ZEDX** on 2026-11-02 — app name, slug, package name, folder, brand, and the icon, favicon, and splash assets. The `app.json` URL scheme, the Android package, and the EAS `projectId` still use the old identifiers. Changing those affects deep links, the Play identity, and the EAS link, so it's kept as a separate decision.
+- The project was renamed from **SyntaxLibrary** to **ZEDX** on 2026-11-02 — app name, slug, package name, folder, brand, and the icon, favicon, and splash assets. The rename is now complete: the Expo `slug`, URL `scheme`, Android package, and iOS bundle identifier all read `zedx` / `com.lumin0us.zedx`. The EAS `projectId` is an opaque UUID that predates the rename; it is not a name, so it stays as it is because replacing it would break the EAS project link.
+- The Home screen has a **dev tools** panel (open any language's assessment, reset assessment data, store a local test record). It is a real feature, so it is kept — but it only renders in Expo dev builds, or in an internal build started with `EXPO_PUBLIC_SHOW_DEV_TOOLS=1`. Public release builds never show it.
