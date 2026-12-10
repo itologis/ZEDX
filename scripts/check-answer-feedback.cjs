@@ -51,6 +51,16 @@ const checks = [
       /<FadeIn key=\{current\}/.test(quiz),
   ],
   [
+    "Level quizzes and missed-question reviews share the two-thirds passing threshold",
+    quiz.includes("getPassingScore") &&
+      /const passingScore = getPassingScore\(total\);/.test(quiz) &&
+      !/Math\.ceil\(total \* 0\.6\)/.test(quiz),
+  ],
+  [
+    "Placement assessment fallback uses the shared two-thirds passing threshold",
+    /quizData\?\.passingScore \?\? getPassingScore\(total\)/.test(assessment),
+  ],
+  [
     "Placement assessment keeps answers editable and does not reveal correctness early",
     /setSelectedOption\(index\)/.test(assessment) &&
       /handleOptionSelect\(index\)/.test(assessment) &&
