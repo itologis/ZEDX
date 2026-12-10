@@ -289,7 +289,7 @@ export const LESSON_GUIDES = {
     ],
   },
   rust: {},
-  sql: {  sql: {
+  sql: {
     sql1: [
       {
         goal: "Read a basic SELECT query and predict which columns and rows appear in its result.",
