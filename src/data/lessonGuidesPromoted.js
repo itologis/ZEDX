@@ -1123,7 +1123,7 @@ export const PROMOTED_BEGINNER_GUIDES = {
       ),
     ],
   },
-  sql: {  sql: {
+  sql: {
     sql6: [
       guide(
         "Create a table by naming its columns and choosing data types for their values.",
