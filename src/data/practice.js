@@ -559,7 +559,7 @@ export const PRACTICE = {
   // ---------------- RUST ----------------
   r1: p(
     "Which function is the entry point of a Rust binary?",
-    "fn ____() {\\n    println!(\\"Hello, world!\\");\\n}",
+    "fn ____() {\n    println!(\"Hello, world!\");\n}",
     "main",
     ["start", "run"],
     "A standard Rust binary begins execution in fn main().",
@@ -587,21 +587,21 @@ export const PRACTICE = {
   ),
   r5: p(
     "Which keyword declares a Rust function?",
-    "____ greet(name: &str) { println!(\\"Hello, {name}\\"); }",
+    "____ greet(name: &str) { println!(\"Hello, {name}\"); }",
     "fn",
     ["func", "function"],
     "Rust uses fn to declare functions, followed by typed parameters and a function body.",
   ),
   r6: p(
     "Which range includes the ending value 5?",
-    "for number in 1____5 { println!(\\"{number}\\"); }",
+    "for number in 1____5 { println!(\"{number}\"); }",
     "..=",
     ["..", "..."],
     "The inclusive range operator ..= includes its right endpoint. The range 1..5 stops before 5.",
   ),
   r7: p(
     "What normally happens when a String is assigned to another binding?",
-    "let first = String::from(\\"hello\\");\\nlet second = ____;",
+    "let first = String::from(\"hello\");\nlet second = ____;",
     "first",
     ["copy(first)", "borrow(first)"],
     "Assigning a String by value moves ownership to the new binding. The old binding can no longer use that String.",
@@ -706,7 +706,7 @@ export const PRACTICE = {
   ),
   r22: p(
     "Which operator propagates an error from a Result-returning function?",
-    "let text = std::fs::read_to_string(\\"notes.txt\\")____;",
+    "let text = std::fs::read_to_string(\"notes.txt\")____;",
     "?",
     ["!", "->"],
     "The question mark operator returns an error to the caller when the function's return type supports that error.",
