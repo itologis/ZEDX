@@ -137,7 +137,7 @@ The strengthened SHS rollout is phased. DepEd states that Grade 12 learners in n
 - Every new topic has one practice exercise.
 - Every Beginner topic has a topic-tagged L1 question; every Intermediate topic has topic-tagged L2 coverage. Each L2 pool contains eight questions per language, and passing scores use the two-thirds rule.
 - Run `npm run check:content`, `npm run check:answers`, lint, and `git diff --check` before review.
-- Keep this work on `feat/curriculum-expansion`; do not push or merge until the user reviews the changes.
+- Keep this work on `feature/replace-php-with-rust`; review the pull request and CI results before merging.
 
 
 ## Final implementation status
@@ -172,7 +172,7 @@ Validation completed successfully:
 - JavaScript syntax checks for data and test files
 - git diff --check
 
-The changes remain uncommitted on feat/curriculum-expansion. Nothing has been pushed or merged.
+The Rust curriculum replacement is prepared on `feature/replace-php-with-rust` for review. Nothing has been merged.
 
 ## Beginner readiness follow-up
 
