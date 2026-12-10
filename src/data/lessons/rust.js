@@ -345,6 +345,17 @@ export default {
       "impl Counter {\n    fn current(self) -> i32 { self.value }\n}\nlet counter = Counter { value: 4 };\nprintln!(\"{}\", counter.current());\nprintln!(\"{}\", counter.current());",
       "The method takes ownership of self, so the first call consumes counter. Use &self for a read-only method that should be called repeatedly.",
     ),
+    lesson(
+      "Update fields and use struct update syntax",
+      [
+        "Struct fields can be changed through a mutable instance with dot syntax. A mutable instance can update a bool, number, or owned field while still following the ownership rules for each field.",
+        "Struct update syntax with [[..existing]] fills omitted fields from another instance. Fields that do not implement Copy may move, so the original instance might no longer be fully usable afterward.",
+      ],
+      "struct User { name: String, active: bool }\\nlet mut user = User { name: String::from(\\"Ada\\"), active: true };\\nuser.active = false;",
+      "A mutable instance allows the active field to change.",
+      "let user = User { name: String::from(\\"Ada\\"), active: true };\\nuser.active = false;",
+      "The instance is immutable. Declare it with let mut user when a field needs to change.",
+    ),
   ],
   r11: [
     lesson(
@@ -368,6 +379,17 @@ export default {
       "Each declared status has a matching arm.",
       "match current {\n    Status::Ready => println!(\"Ready\"),\n    Status::Waiting => println!(\"Waiting\"),\n}",
       "The match is not exhaustive because Status::Failed is unhandled. Add an arm for that variant or a suitable wildcard arm.",
+    ),
+    lesson(
+      "Use if let for one pattern",
+      [
+        "match is useful when every enum variant needs its own behavior. When code cares about only one case, [[if let]] can be shorter and keep the successful pattern close to the action.",
+        "An if let pattern can bind the data inside a variant. Add else when the other cases need a fallback; otherwise, unmatched values are simply ignored.",
+      ],
+      "if let Status::Failed(reason) = status {\\n    println!(\\"{reason}\\");\\n}",
+      "The reason is bound only when the value is Failed.",
+      "if let Status::Failed(reason) = status {\\n    println!(\\"{reason}\\");\\n} else {\\n    println!(\\"{reason}\\");\\n}",
+      "reason is introduced by the if let pattern and is not available in the else branch. Use a match when both branches need separate bound values.",
     ),
   ],
   r12: [
@@ -393,6 +415,17 @@ export default {
       "let mut visits = HashMap::new();\nvisits.insert(String::from(\"home\"), 1);\nprintln!(\"{}\", visits[&String::from(\"missing\")]);",
       "Indexing a missing key panics. Use get when absence is possible and handle the returned Option.",
     ),
+    lesson(
+      "Iterate over a HashMap",
+      [
+        "A HashMap can be traversed with a for loop. Iterating by shared reference gives access to each key and value without moving the collection out of its owner.",
+        "The map does not promise an iteration order. When output needs a predictable order, collect and sort the entries before displaying the results.",
+      ],
+      "for (name, score) in &scores {\\n    println!(\\"{name}: {score}\\");\\n}",
+      "The loop borrows the map and reads each key-value pair.",
+      "for (name, score) in scores {\\n    println!(\\"{name}: {score}\\");\\n}\\nprintln!(\\"{}\\", scores.len());",
+      "Iterating by value consumes the map. Use &scores when it must remain available after the loop.",
+    ),
   ],
   r13: [
     lesson(
@@ -416,6 +449,17 @@ export default {
       "The function returns a parse error instead of hiding it.",
       "fn parse_count(text: &str) -> u32 {\n    let count = text.parse::<u32>()?;\n    count\n}",
       "The ? operator needs a function return type that can carry the error. Return Result<u32, ParseIntError> or handle the error locally.",
+    ),
+    lesson(
+      "Transform or inspect Result values",
+      [
+        "Result provides methods for common success and error handling. [[map]] transforms the successful value, while [[map_err]] transforms the error. These methods keep the Result shape intact instead of immediately extracting a value.",
+        "Use [[unwrap_or]] when a fallback is appropriate, and use match when success and failure need different actions. Do not discard an error simply to silence a warning.",
+      ],
+      "let parsed = \\"42\\".parse::<u32>();\\nlet doubled = parsed.map(|value| value * 2);\\nprintln!(\\"{doubled:?}\\");",
+      "map transforms the successful value and preserves any parse error.",
+      "let parsed = \\"not a number\\".parse::<u32>();\\nlet value = parsed.unwrap();",
+      "Parsing can fail, so unwrap may panic. Handle the Result or provide a deliberate fallback instead.",
     ),
   ],
   r14: [
@@ -441,6 +485,17 @@ export default {
       "mod account { pub struct User { name: String } }\nuse account::User;\nlet user = User { name: String::from(\"Ada\") };",
       "The field name is private, so outside code cannot construct User with a struct literal. Provide a public constructor or make the field public if that is intended.",
     ),
+    lesson(
+      "Split a module across files",
+      [
+        "A module can be declared in its own file instead of being written inline. For example, [[mod account;]] in main.rs loads account.rs or account/mod.rs from the source folder.",
+        "The module's visibility rules still apply when it moves to another file. Use pub only for items intended to be accessible outside the module, and keep internal helpers private.",
+      ],
+      "src/main.rs\\nmod account;\\n\\nfn main() { account::open(); }\\n\\nsrc/account.rs\\npub fn open() { println!(\\"Account opened\\"); }",
+      "The module declaration loads a separate source file.",
+      "src/main.rs\\nmod account;\\n\\nsrc/account.rs\\nfn open() {}",
+      "open is private inside account, so main cannot call it. Mark the function pub when it is part of the module's public interface.",
+    ),
   ],
   r15: [
     lesson(
@@ -465,6 +520,17 @@ export default {
       "fn show<T>(value: T) {\n    println!(\"{value}\");\n}",
       "The generic T has no Display bound, so the compiler cannot assume it supports formatting. Add T: std::fmt::Display.",
     ),
+    lesson(
+      "Derive common traits",
+      [
+        "Rust's [[derive]] attribute can automatically implement common traits when a type's fields support them. Debug enables diagnostic formatting, while Clone provides an explicit way to duplicate a value.",
+        "Deriving a trait is not a replacement for understanding its behavior. Choose only traits that make sense for the type, and implement one manually when its default behavior is not appropriate.",
+      ],
+      "#[derive(Debug, Clone)]\\nstruct Book { title: String }\\nlet original = Book { title: String::from(\\"Dune\\") };\\nlet copy = original.clone();\\nprintln!(\\"{copy:?}\\");",
+      "The derived traits support cloning and debug formatting.",
+      "struct Book { title: String }\\nlet book = Book { title: String::from(\\"Dune\\") };\\nprintln!(\\"{book:?}\\");",
+      "Book does not implement Debug automatically. Add #[derive(Debug)] or write a manual Debug implementation before using debug formatting.",
+    ),
   ],
   r16: [
     lesson(
@@ -488,6 +554,17 @@ export default {
       "One generic struct can store a pair of integers, strings, or other types.",
       "struct Pair<T> { first: T, second: u32 }\nlet pair: Pair<String> = Pair { first: String::from(\"a\"), second: String::from(\"b\") };",
       "The second field is declared as u32, but the struct literal supplies a String. Keep the field values consistent with the declared types.",
+    ),
+    lesson(
+      "Write where clauses for readable constraints",
+      [
+        "A generic function can require more than one trait. Inline bounds are useful for short signatures, but several bounds can make a line difficult to scan. A [[where]] clause moves the requirements below the function signature.",
+        "Trait bounds are compile-time promises about the operations a type supports. They do not add methods to a type or convert a value; they let the compiler verify the generic implementation.",
+      ],
+      "fn show<T>(value: T)\\nwhere\\n    T: std::fmt::Debug,\\n{\\n    println!(\\"{value:?}\\");\\n}",
+      "The where clause requires T to support debug formatting.",
+      "fn show<T>(value: T) { println!(\\"{value:?}\\"); }",
+      "The function uses Debug formatting without requiring T: Debug. Add the trait bound so the compiler knows that every allowed T supports it.",
     ),
   ],
   r17: [
