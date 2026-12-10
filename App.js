@@ -57,7 +57,11 @@ const FONT_MAP = {
   IBMPlexMono_600SemiBold,
 };
 
-const SHOW_DEV_TOOLS = true;
+// The dev tools panel is a real feature, but it must never reach a public
+// build. It shows in Expo dev builds, and in any internal build that sets
+// EXPO_PUBLIC_SHOW_DEV_TOOLS=1 (useful for EAS preview/development profiles).
+const SHOW_DEV_TOOLS =
+  __DEV__ || process.env.EXPO_PUBLIC_SHOW_DEV_TOOLS === "1";
 const LOCAL_RECORD_KEY = "zedx_snapshot_cache_v2";
 
 // { html: { key, label, data }, css: {...}, ... }
