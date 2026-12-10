@@ -9,7 +9,7 @@ import OptionRow from "../components/OptionRow";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
 import { recordQuizAnswer } from "../data/progress";
-import { QUIZZES, shuffle, shuffleOptions } from "../data/quiz";
+import { getPassingScore, QUIZZES, shuffle, shuffleOptions } from "../data/quiz";
 import { TYPO, useTheme } from "../theme";
 
 const prepare = (questions) => shuffle(questions).map(shuffleOptions);
@@ -53,9 +53,7 @@ export default function QuizScreen({
   }
 
   const total = questions.length;
-  const passingScore = isReview
-    ? Math.ceil(total * 0.6)
-    : quizData.passingScore || Math.ceil(total * 0.6);
+  const passingScore = getPassingScore(total);
   const question = questions[current];
   const answered = selected !== null;
 
