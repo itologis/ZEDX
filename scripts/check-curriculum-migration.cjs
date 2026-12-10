@@ -153,15 +153,15 @@ async function run() {
   assert.equal(getJson("missed_questions").length, 1);
 
   // Concurrent requests for the same language share a single migration.
-  setJson("progress_rust", { L1: ["r1"], L2: ["r7", "r10"], L3: [] });
+  setJson("progress_java", { L1: ["j1"], L2: ["j10", "j11"], L3: [] });
   const concurrent = await Promise.all([
-    migrateCurriculumProgress("rust"),
+    migrateCurriculumProgress("java"),
     migrateCurriculumProgress("rust"),
     migrateCurriculumProgress("rust"),
   ]);
   assert.deepEqual(concurrent, [true, true, true]);
-  assert.deepEqual(getJson("progress_rust").L1, ["r1", "r7"]);
-  assert.deepEqual(getJson("progress_rust").L2, ["r10"]);
+  assert.deepEqual(getJson("progress_java").L1, ["j1", "j10"]);
+  assert.deepEqual(getJson("progress_java").L2, ["j11"]);
 
   // If the marker write fails after progress is saved, a retry completes safely.
   setJson("progress_sql", { L1: ["sql1"], L2: ["sql6", "sql7"], L3: [] });
