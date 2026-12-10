@@ -590,6 +590,17 @@ export default {
       "fn longer<'a>(a: &str, b: &str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}",
       "The output lifetime 'a is not connected to either input. Annotate both inputs with &'a str so the returned reference is tied to their valid scope.",
     ),
+    lesson(
+      "Use lifetimes in structs that hold references",
+      [
+        "A struct that stores a reference must describe how long that reference is allowed to remain valid. A lifetime parameter such as [[<'a>]] connects the stored borrow to the lifetime of the data supplied by the caller.",
+        "The annotation does not make data live longer. It restricts how long the struct value can be used so the compiler can ensure the borrowed text remains valid whenever the struct is accessed.",
+      ],
+      "struct Excerpt<'a> { text: &'a str }\\nlet novel = String::from(\\"A long story\\");\\nlet part = Excerpt { text: &novel };",
+      "The Excerpt cannot outlive the String it borrows from.",
+      "struct Excerpt { text: &str }",
+      "A struct field that stores a reference needs a lifetime parameter in its type. Add <'a> and write text: &'a str.",
+    ),
   ],
   r18: [
     lesson(
@@ -613,6 +624,17 @@ export default {
       "The iterator transforms, filters, then collects the results.",
       "let values = vec![1, 2, 3];\nlet doubled = values.iter().map(|value| value * 2);\nprintln!(\"{:?}\", doubled);",
       "map returns an iterator adapter, not a ready-made vector. Use collect when you need to materialize the results into a collection.",
+    ),
+    lesson(
+      "Choose how an iterator borrows or consumes a collection",
+      [
+        "Calling [[iter()]] creates an iterator that borrows each item, so the original collection remains available. Calling [[into_iter()]] consumes the collection and yields its items by value when the collection's IntoIterator implementation does so.",
+        "Choose the form based on ownership needs. Borrow when code only needs to inspect values; consume when the collection is no longer needed and ownership of its elements should move into the loop or pipeline.",
+      ],
+      "let names = vec![String::from(\\"Ada\\")];\\nfor name in names.iter() { println!(\\"{name}\\"); }\\nprintln!(\\"{} names\\", names.len());",
+      "iter borrows the values, so names remains available afterward.",
+      "let names = vec![String::from(\\"Ada\\")];\\nfor name in names.into_iter() { println!(\\"{name}\\"); }\\nprintln!(\\"{} names\\", names.len());",
+      "into_iter consumes the vector, so names cannot be used after the loop. Use iter when the collection must remain available.",
     ),
   ],
   r19: [
@@ -638,6 +660,17 @@ export default {
       "use std::rc::Rc;\nlet first = Rc::new(String::from(\"shared\"));\nstd::thread::spawn(move || println!(\"{first}\"));",
       "Rc is not thread-safe and cannot be sent between threads. Use Arc for shared ownership that crosses thread boundaries.",
     ),
+    lesson(
+      "Use interior mutability with RefCell",
+      [
+        "Interior mutability allows a value to be changed through a shared outer reference when the type performs its own access checks. [[RefCell<T>]] checks borrowing rules at runtime instead of compile time.",
+        "RefCell is useful in a single-threaded design that needs controlled mutation through shared references. If conflicting borrows occur, the program panics at runtime, so ordinary references remain preferable when they work.",
+      ],
+      "use std::cell::RefCell;\\nlet value = RefCell::new(5);\\n*value.borrow_mut() += 1;\\nprintln!(\\"{}\\", value.borrow());",
+      "RefCell checks the borrow when borrow or borrow_mut is called.",
+      "let value = std::cell::RefCell::new(5);\\nlet first = value.borrow_mut();\\nlet second = value.borrow_mut();",
+      "RefCell does not allow two active mutable borrows. The second borrow_mut call panics while the first guard is still alive.",
+    ),
   ],
   r20: [
     lesson(
@@ -661,6 +694,17 @@ export default {
       "Arc shares the lock; Mutex protects the inner integer.",
       "let total = std::sync::Mutex::new(0);\nstd::thread::spawn(|| { *total.lock().unwrap() += 1; });",
       "The spawned closure tries to borrow a local value that may not live long enough and is not shared with the thread. Use Arc<Mutex<T>> and move a cloned Arc into the closure.",
+    ),
+    lesson(
+      "Send messages between threads",
+      [
+        "Shared mutable state is not the only way to coordinate threads. A channel sends owned values from one thread to another, allowing the receiver to process messages without directly sharing the sender's data.",
+        "The standard library's [[mpsc]] channel supports multiple producers and one consumer. Sending transfers ownership of a message, and receiving can block until a value arrives or all senders are dropped.",
+      ],
+      "use std::sync::mpsc;\\nuse std::thread;\\nlet (sender, receiver) = mpsc::channel();\\nthread::spawn(move || sender.send(String::from(\\"ready\\")).unwrap());\\nlet message = receiver.recv().unwrap();",
+      "The worker sends an owned String to the receiving thread.",
+      "let (sender, receiver) = std::sync::mpsc::channel();\\nsender.send(String::from(\\"ready\\"));\\nlet message = receiver;",
+      "receiver is the receiving end, not the received message. Call recv() to obtain a Result containing the next sent value.",
     ),
   ],
   r21: [
@@ -686,6 +730,17 @@ export default {
       "async fn load_pair() -> (String, String) {\n    let first = load_message();\n    let second = load_message();\n    (first, second)\n}",
       "The variables hold Future values, not the String results. Await each future when the completed values are needed.",
     ),
+    lesson(
+      "Run async code with a runtime",
+      [
+        "Rust's standard library defines futures but does not provide a general-purpose async executor. An application normally chooses a runtime crate to schedule tasks and provide asynchronous timers, networking, and I/O.",
+        "The entry point and task APIs depend on the runtime. This example uses Tokio, so the dependency and feature flags must be added to Cargo.toml before it can compile.",
+      ],
+      'Cargo.toml\\n[dependencies]\\ntokio = { version = "1", features = ["macros", "rt-multi-thread"] }\\n\\n// src/main.rs\\n#[tokio::main]\\nasync fn main() {\\n    println!("runtime ready");\\n}',
+      "Tokio supplies the executor used by the async main function.",
+      "async fn main() { println!(\\"runtime ready\\"); }",
+      "An ordinary Rust binary does not automatically execute an async main function. Use a runtime-provided entry point or explicitly run the future with an executor.",
+    ),
   ],
   r22: [
     lesson(
@@ -710,6 +765,17 @@ export default {
       "fn save_notes(text: &str) -> Result<(), std::io::Error> {\n    std::fs::write(\"notes.txt\", text);\n    Ok(())\n}",
       "The write result is ignored, so the function reports success even when writing failed. Use ? or explicitly inspect the Result.",
     ),
+    lesson(
+      "Read large files line by line",
+      [
+        "Reading a whole file into one String is convenient for small text files, but it may use substantial memory for a very large file. [[BufRead]] provides buffered reading so a program can process input incrementally.",
+        "Use [[BufReader]] with a File and iterate over its lines. Each line is returned as a Result because reading from a device or file can fail partway through the operation.",
+      ],
+      "use std::fs::File;\\nuse std::io::{self, BufRead, BufReader};\\nfn read_lines() -> io::Result<()> {\\n    let file = File::open(\\"notes.txt\\")?;\\n    for line in BufReader::new(file).lines() { println!(\\"{}\\", line?); }\\n    Ok(())\\n}",
+      "Buffered reading handles one line at a time and propagates I/O errors.",
+      "let file = std::fs::File::open(\\"notes.txt\\");\\nlet reader = std::io::BufReader::new(file);",
+      "File::open returns a Result, not a File directly. Handle the result or use ? inside a function with a compatible Result return type.",
+    ),
   ],
   r23: [
     lesson(
@@ -733,6 +799,17 @@ export default {
       "A manifest dependency plus common Cargo checks.",
       '[dependencies]\nserde = "latest"',
       "latest is not a semantic version requirement that Cargo can resolve as a version number. Use a version requirement such as 1 and review the resolved lockfile.",
+    ),
+    lesson(
+      "Separate unit and integration tests",
+      [
+        "Unit tests are commonly placed in a [[#[cfg(test)]]] module near the code they exercise. They can access private items in the parent module, which makes them useful for checking internal behavior.",
+        "Integration tests live in the project's tests directory and use the public interface like an external caller. Run both kinds with cargo test, and keep tests focused on observable behavior rather than implementation details.",
+      ],
+      "pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\\n#[cfg(test)]\\nmod tests {\\n    use super::*;\\n    #[test]\\n    fn adds_values() { assert_eq!(add(2, 3), 5); }\\n}",
+      "A unit test module can use super to access the parent module's items.",
+      "#[test]\\nfn adds_values() { assert_eq!(add(2, 3), 6); }",
+      "The expected result is incorrect for 2 + 3. A test should encode the intended behavior rather than adjusting the expected value to silence a failure.",
     ),
   ],
 };
