@@ -153,15 +153,15 @@ async function run() {
   assert.equal(getJson("missed_questions").length, 1);
 
   // Concurrent requests for the same language share a single migration.
-  setJson("progress_php", { L1: ["php1"], L2: ["php6", "php7"], L3: [] });
+  setJson("progress_rust", { L1: ["r1"], L2: ["r7", "r10"], L3: [] });
   const concurrent = await Promise.all([
-    migrateCurriculumProgress("php"),
+    migrateCurriculumProgress("rust"),
     migrateCurriculumProgress("php"),
     migrateCurriculumProgress("php"),
   ]);
   assert.deepEqual(concurrent, [true, true, true]);
-  assert.deepEqual(getJson("progress_php").L1, ["php1", "php6"]);
-  assert.deepEqual(getJson("progress_php").L2, ["php7"]);
+  assert.deepEqual(getJson("progress_rust").L1, ["r1", "r7"]);
+  assert.deepEqual(getJson("progress_php").L2, ["r10"]);
 
   // If the marker write fails after progress is saved, a retry completes safely.
   setJson("progress_sql", { L1: ["sql1"], L2: ["sql6", "sql7"], L3: [] });
@@ -228,11 +228,11 @@ async function run() {
   assert.equal((await getQuizProgress("java")).L1, false);
 
   // Failed quiz-map reads must not erase passes saved for other levels.
-  setJson("quiz_php", { L1: true, L2: true });
-  setJson("quiz_versions_php", { L1: 1, L2: 2 });
+  setJson("quiz_rust", { L1: true, L2: true });
+  setJson("quiz_versions_rust", { L1: 1, L2: 2 });
   failNextReadFor = "quiz_php";
   console.error = () => {};
-  assert.equal(await saveQuizPassed("php", "L3"), false);
+  assert.equal(await saveQuizPassed("rust", "L3"), false);
   console.error = originalConsoleError;
   assert.deepEqual(getJson("quiz_php"), { L1: true, L2: true });
   assert.deepEqual(getJson("quiz_versions_php"), { L1: 1, L2: 2 });
