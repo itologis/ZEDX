@@ -1352,243 +1352,45 @@ const RAW = {
       ],
     },
   },
-  php: {
+  rust: {
     L1: {
       questions: [
-        {
-                "topicId": "php1",
-                "question": "Which opening tag begins a standard PHP block?",
-                "options": [
-                        "<?php",
-                        "<php>",
-                        "<?",
-                        "<script php>"
-                ],
-                "correct": 0,
-                "explanation": "The <?php opening tag starts a PHP code block in a standard PHP file."
-        },
-        {
-                "topicId": "php2",
-                "question": "Which character begins the name of a PHP variable?",
-                "options": [
-                        "$",
-                        "#",
-                        "@",
-                        "%"
-                ],
-                "correct": 0,
-                "explanation": "PHP variable names begin with a dollar sign."
-        },
-        {
-                "topicId": "php16",
-                "question": "Which operator calculates the remainder after division in PHP?",
-                "options": [
-                        "%",
-                        "/",
-                        "**",
-                        "."
-                ],
-                "correct": 0,
-                "explanation": "The percent operator returns the remainder after division."
-        },
-        {
-                "topicId": "php3",
-                "question": "Which keyword begins a conditional statement in PHP?",
-                "options": [
-                        "if",
-                        "when",
-                        "case-only",
-                        "check"
-                ],
-                "correct": 0,
-                "explanation": "if begins a conditional statement and is followed by a condition in parentheses."
-        },
-        {
-                "topicId": "php4",
-                "question": "Which loop repeats while a condition remains true?",
-                "options": [
-                        "while",
-                        "switch",
-                        "try",
-                        "include"
-                ],
-                "correct": 0,
-                "explanation": "while repeats its block as long as its condition evaluates to true."
-        },
-        {
-                "topicId": "php5",
-                "question": "Which keyword declares a named function in PHP?",
-                "options": [
-                        "function",
-                        "def",
-                        "method",
-                        "lambda"
-                ],
-                "correct": 0,
-                "explanation": "function introduces a named function declaration in PHP."
-        },
-        {
-                "topicId": "php6",
-                "question": "Which expression reads the first value from an indexed PHP array named colors?",
-                "options": [
-                        "$colors[0]",
-                        "$colors[1]",
-                        "$colors.first()",
-                        "$colors->0"
-                ],
-                "correct": 0,
-                "explanation": "Indexed PHP arrays commonly start at key 0, so $colors[0] reads the first item."
-        },
-        {
-                "topicId": "php8",
-                "question": "Which operator joins two strings in PHP?",
-                "options": [
-                        ".",
-                        "+",
-                        "&&",
-                        "::"
-                ],
-                "correct": 0,
-                "explanation": "PHP uses the dot operator for string concatenation."
-        }
-],
+        { topicId: "r1", question: "Which function is the entry point of a Rust binary?", options: ["main()","start()","run()","begin()"], correct: 0, explanation: "A standard Rust binary starts execution in its main function. Other functions may be called from main, but they do not replace this entry point." },
+        { topicId: "r2", question: "Which keyword allows a Rust binding to be reassigned?", options: ["mut","var","change","let mutability"], correct: 0, explanation: "Rust bindings are immutable by default. Add mut after let when a binding needs to be reassigned." },
+        { topicId: "r3", question: "Which Rust type stores true or false?", options: ["bool","char","u8","String"], correct: 0, explanation: "The bool type represents either true or false. char stores one Unicode scalar value, while u8 is an unsigned integer." },
+        { topicId: "r4", question: "Which operator checks equality between two values?", options: ["==","=","=>","!="], correct: 0, explanation: "The double equals operator compares values for equality. A single equals sign assigns a value to a binding." },
+        { topicId: "r5", question: "Which keyword declares a Rust function?", options: ["fn","func","function","def"], correct: 0, explanation: "Rust uses fn to declare a function. Parameter types and an optional return type appear in its signature." },
+        { topicId: "r6", question: "Which range includes the final value 3?", options: ["1..=3","1..3","1...3","1:3"], correct: 0, explanation: "The inclusive range operator ..= includes its right endpoint. The ordinary .. range stops before that value." },
+        { topicId: "r7", question: "What happens when a String is assigned to another binding by value?", options: ["Ownership moves to the new binding","Both bindings own the same String","The String is automatically cloned","The program converts it to &str"], correct: 0, explanation: "String does not implement Copy, so assigning it by value moves ownership to the new binding. The old binding can no longer use it." },
+        { topicId: "r8", question: "Which expression creates a shared reference to value?", options: ["&value","&mut value","*value","move value"], correct: 0, explanation: "The ampersand creates a shared borrow. A mutable borrow uses &mut and must follow Rust exclusive-access rules." },
+        { topicId: "r9", question: "Which collection is designed as a growable sequence?", options: ["Vec<T>","HashMap<K, V>","Option<T>","Box<T>"], correct: 0, explanation: "Vec<T> stores a growable sequence of values of one element type. HashMap stores key-value pairs, while Option represents a possible value." }
+      ],
     },
     L2: {
       questions: [
-        {
-                "topicId": "php7",
-                "question": "How do you read the value stored under the key \"city\" in an associative array named profile?",
-                "options": [
-                        "$profile[\"city\"]",
-                        "$profile.city()",
-                        "$profile->city",
-                        "$profile(\"city\")"
-                ],
-                "correct": 0,
-                "explanation": "Square brackets with the key retrieve a value from an associative array."
-        },
-        {
-                "topicId": "php9",
-                "question": "Which superglobal normally contains values submitted by a form using method=\"post\"?",
-                "options": [
-                        "$_POST",
-                        "$_GET",
-                        "$_SERVER",
-                        "$_FILES"
-                ],
-                "correct": 0,
-                "explanation": "$_POST contains values submitted in the request body by a form using method POST."
-        },
-        {
-                "topicId": "php9",
-                "question": "Why should form input be validated on the server even when HTML has required and type attributes?",
-                "options": [
-                        "Clients can bypass browser checks",
-                        "The browser encrypts every value",
-                        "HTML attributes are stored in SQL",
-                        "Server code cannot read input"
-                ],
-                "correct": 0,
-                "explanation": "Browser validation improves feedback but can be bypassed, so the server must validate incoming data too."
-        },
-        {
-                "topicId": "php10",
-                "question": "Which statement includes a file and prevents it from being included again if it was already loaded?",
-                "options": [
-                        "require_once",
-                        "include_again",
-                        "import_once",
-                        "load_once"
-                ],
-                "correct": 0,
-                "explanation": "require_once includes the file and prevents the same file from being included again during the request."
-        },
-        {
-                "topicId": "php17",
-                "question": "Which keyword declares a constant inside a PHP class?",
-                "options": [
-                        "const",
-                        "var",
-                        "let",
-                        "global"
-                ],
-                "correct": 0,
-                "explanation": "Class constants are declared with const and accessed using the scope-resolution operator."
-        },
-        {
-                "topicId": "php18",
-                "question": "When should header() normally be called?",
-                "options": [
-                        "Before response output is sent",
-                        "After the page's HTML is printed",
-                        "Only inside a CSS file",
-                        "After the browser closes"
-                ],
-                "correct": 0,
-                "explanation": "HTTP headers must be sent before response body output is committed."
-        },
-        {
-                "topicId": "php19",
-                "question": "Which function parses JSON text into a PHP value?",
-                "options": [
-                        "json_decode()",
-                        "json_encode()",
-                        "json_read()",
-                        "parse_json()"
-                ],
-                "correct": 0,
-                "explanation": "json_decode parses JSON text into a PHP value such as an array or object."
-        },
-        {
-                "topicId": "php7",
-                "question": "Which function checks whether an array key exists even when its value is null?",
-                "options": [
-                        "array_key_exists()",
-                        "count()",
-                        "sort()",
-                        "strlen()"
-                ],
-                "correct": 0,
-                "explanation": "array_key_exists checks for the key itself, including when the stored value is null."
-        }
-],
+        { topicId: "r10", question: "Which keyword defines a custom type with named fields?", options: ["struct","enum","trait","impl"], correct: 0, explanation: "struct defines a type with named fields. An impl block adds methods or associated functions to that type." },
+        { topicId: "r11", question: "Which construct checks enum variants with patterns?", options: ["match","for","while","mod"], correct: 0, explanation: "match compares a value against patterns and must handle every possible enum variant unless a wildcard arm covers the rest." },
+        { topicId: "r12", question: "Which standard collection stores key-value pairs?", options: ["HashMap","Vec","String","Box"], correct: 0, explanation: "HashMap stores values under keys and provides lookup methods such as get. Its iteration order is not guaranteed." },
+        { topicId: "r13", question: "Which Result variant represents a successful value?", options: ["Ok","Err","Some","None"], correct: 0, explanation: "Ok carries a successful Result value. Err carries an error, while Some and None are variants of Option." },
+        { topicId: "r14", question: "Which keyword exposes an item outside its private module boundary?", options: ["pub","use","mod","self"], correct: 0, explanation: "pub makes a Rust item public beyond its current private boundary. use brings a path into scope but does not make it public." },
+        { topicId: "r15", question: "What does a trait describe?", options: ["Shared behavior a type can implement","A growable collection","A module file","A heap allocation"], correct: 0, explanation: "A trait declares behavior that types can implement. Generic functions can use trait bounds to require that behavior." },
+        { topicId: "r16", question: "Which syntax introduces a generic type parameter in a function?", options: ["<T>","[T]","(T)","{T}"], correct: 0, explanation: "Angle brackets introduce generic parameters such as T. The compiler checks each concrete type used with the generic function." },
+        { topicId: "r10", question: "Which method receiver borrows a struct immutably?", options: ["&self","self","&mut self","mut self"], correct: 0, explanation: "&self gives a method read-only access to its instance without taking ownership. A mutable receiver is written &mut self." }
+      ],
     },
     L3: {
       questions: [
-        q(
-          "What is a class in PHP?",
-          ["A reusable template for objects", "A loop statement", "A SQL query", "A CSS rule"],
-          0,
-          "A class is a blueprint from which objects are created.",
-        ),
-        q(
-          "Which keyword creates an instance of a class?",
-          ["new", "instanceof", "extends", "include"],
-          0,
-          "The new keyword instantiates an object from a class.",
-        ),
-        q(
-          "What does try/catch do?",
-          ["Skips code execution", "Handles thrown exceptions", "Creates arrays", "Starts a loop"],
-          1,
-          "try/catch catches exceptions and interrupts normal error flow.",
-        ),
-        q(
-          "Which statement is used to include a file only once?",
-          ["include_once", "copy_once", "require_if", "load_once"],
-          0,
-          "include_once prevents the same file from being included multiple times.",
-        ),
-        q(
-          "What is the purpose of a prepared statement in PDO?",
-          ["To speed up HTML rendering", "To protect against SQL injection", "To draw a database diagram", "To rename variables"],
-          1,
-          "Prepared statements separate SQL code from user input, reducing injection risk.",
-        ),
+        { topicId: "r17", question: "What do explicit lifetime annotations describe?", options: ["Relationships between references","How long a variable stays on disk","How many values a vector stores","The number of CPU threads"], correct: 0, explanation: "Lifetime annotations describe relationships between borrows so the compiler can verify that references do not outlive the data they reference." },
+        { topicId: "r18", question: "Which iterator method transforms each item into a new value?", options: ["map","filter","take","inspect"], correct: 0, explanation: "map applies a transformation to each item in an iterator. filter keeps matching items, while collect builds a collection from iterator output." },
+        { topicId: "r19", question: "Which smart pointer provides single ownership of heap-allocated data?", options: ["Box<T>","Rc<T>","Arc<T>","Mutex<T>"], correct: 0, explanation: "Box<T> owns a heap allocation. Rc and Arc provide shared ownership through reference counting, while Mutex provides synchronized access." },
+        { topicId: "r20", question: "Which type supports shared ownership across threads?", options: ["Arc<T>","Rc<T>","Cell<T>","RefCell<T>"], correct: 0, explanation: "Arc uses atomic reference counting and can share ownership across threads. Rc is limited to single-threaded use." },
+        { topicId: "r21", question: "What does an async Rust function return when called?", options: ["A Future","A new operating-system thread","A Mutex guard","A completed value immediately"], correct: 0, explanation: "An async function returns a Future. An executor or async runtime polls the future so its work can make progress." },
+        { topicId: "r22", question: "What does the question mark operator do with a Result?", options: ["Returns an error early to the caller","Converts every error to zero","Panics on every error","Retries the operation"], correct: 0, explanation: "The ? operator propagates an error from a function when its return type supports that error, keeping successful code paths concise." },
+        { topicId: "r23", question: "Which Cargo command executes the project's tests?", options: ["cargo test","cargo fmt","cargo clean","cargo new"], correct: 0, explanation: "cargo test compiles and runs the project's tests. cargo fmt formats code, while cargo new creates a new project." }
       ],
     },
   },
-  sql: {
+  sql: {  sql: {
     L1: {
       questions: [
         {
@@ -1810,7 +1612,6 @@ RAW["css"].L3.questions.push({"question":"What is the argument order for clamp()
 RAW["java"].L3.questions.push({"question":"Which interface represents a collection of unique elements?","options":["Set","List","Map","Iterator"],"correct":0,"explanation":"Set represents elements without duplicates."}, {"question":"Why is try-with-resources useful for file operations?","options":["It closes resources automatically","It sorts file contents","It prevents all I/O errors","It changes files into folders"],"correct":0,"explanation":"Resources declared in try-with-resources are closed automatically when the block ends."}, {"question":"Which Swing method sizes a window to fit its preferred component sizes?","options":["pack()","bundle()","resizeAll()","layoutNow()"],"correct":0,"explanation":"pack() asks the layout manager and components for preferred sizes and sizes the window accordingly."}, {"question":"What does a sequence diagram emphasize?","options":["Messages exchanged between participants over time","The database's physical size","Only class inheritance","The interface color palette"],"correct":0,"explanation":"A sequence diagram models the order of interactions between participants in a scenario."}, {"question":"Why bind external values with PreparedStatement setters?","options":["To separate values from SQL structure","To run queries without a database","To grant database privileges","To convert SELECT into UPDATE"],"correct":0,"explanation":"Parameter binding separates data from SQL syntax and helps prevent SQL injection."}, {"question":"Which utility is designed as a reusable meeting point for a fixed group of threads?","options":["CyclicBarrier","CountDownLatch","HashMap","PreparedStatement"],"correct":0,"explanation":"CyclicBarrier coordinates a fixed number of threads at a common phase boundary and can be reused."});
 RAW["python"].L3.questions.push({"question":"What is a Python module?","options":["A Python file that can be imported","A virtual machine","A list of packages only","A database table"],"correct":0,"explanation":"A module is commonly a Python source file that defines reusable names."}, {"question":"Why use a virtual environment for a Python project?","options":["To isolate project dependencies","To compile Python into Java bytecode","To replace the operating system","To make all packages global"],"correct":0,"explanation":"An environment isolates installed packages so projects can use different dependency versions."}, {"question":"Do ordinary Python type hints automatically enforce types at runtime?","options":["No, they are mainly for tools and documentation","Yes, every assignment is checked","Only strings are checked","Only classes are checked"],"correct":0,"explanation":"Python does not automatically enforce ordinary type annotations during normal execution."}, {"question":"What is a unit test designed to check?","options":["A small unit of behavior in isolation","The entire operating system","Only interface colors","The internet connection"],"correct":0,"explanation":"A unit test checks a small function or component independently from unrelated parts."});
 RAW["javascript"].L3.questions.push({"question":"Which method converts valid JSON text into a JavaScript value?","options":["JSON.parse()","JSON.stringify()","JSON.encode()","JSON.read()"],"correct":0,"explanation":"JSON.parse() converts JSON text into JavaScript values."}, {"question":"Which statement about Web Storage values is correct?","options":["Values are stored as strings","Values are stored as JavaScript objects directly","Storage is shared by every website","Values expire after one second"],"correct":0,"explanation":"Web Storage stores string key-value pairs. Convert structured data to and from JSON."}, {"question":"Which callback is normally processed before a pending timer task?","options":["A resolved Promise then callback","A later setTimeout callback","A click next week","An unfinished network request"],"correct":0,"explanation":"Promise reaction callbacks are microtasks and are processed before the next task."}, {"question":"What is a typical purpose of WebSockets?","options":["Persistent two-way communication with a server","Styling a web page","Storing images in CSS","Replacing forms"],"correct":0,"explanation":"WebSockets provide a persistent full-duplex connection for real-time messages."});
-RAW["php"].L3.questions.push({"question":"Which value should be used to verify an uploaded file's actual content type?","options":["A server-side inspection of the temporary file","The browser-provided filename extension alone","The hidden form field","The original filename"],"correct":0,"explanation":"Inspect the temporary file on the server. Client-provided names and MIME types are not trustworthy."}, {"question":"What is Composer primarily used for in PHP projects?","options":["Managing dependencies and autoloading","Rendering CSS","Running SQL queries directly","Creating HTML forms"],"correct":0,"explanation":"Composer manages package dependencies and can generate autoload rules."}, {"question":"Which HTTP status code commonly indicates a resource was created?","options":["201","200","404","500"],"correct":0,"explanation":"201 Created indicates that the request successfully created a resource."}, {"question":"Which PHP function should create a password hash for storage?","options":["password_hash()","md5()","sha1()","base64_encode()"],"correct":0,"explanation":"password_hash() uses a password hashing algorithm designed for password storage."});
 RAW["sql"].L3.questions.push({"question":"Which constraint links a child table value to a key in another table?","options":["FOREIGN KEY","CHECK","DEFAULT","NOT NULL"],"correct":0,"explanation":"A foreign key enforces a relationship with a referenced key."}, {"question":"What is a database role?","options":["A named group of privileges","A table containing only passwords","A type of SQL join","A stored query result"],"correct":0,"explanation":"Roles group privileges so administrators can assign and manage permissions more easily."}, {"question":"Which keyword begins the executable section of a PL/SQL block?","options":["BEGIN","DECLARE","EXCEPTION","END"],"correct":0,"explanation":"BEGIN starts the executable statements; EXCEPTION is an optional error-handling section."}, {"question":"What causes a database trigger to run?","options":["A specified database event","A user opening a spreadsheet","A CSS animation","A Python import"],"correct":0,"explanation":"A trigger runs automatically when its declared event occurs, such as an insert or update."});
 // Shuffle the answer options once when the app starts
 export const QUIZZES = Object.fromEntries(
