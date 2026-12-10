@@ -1,3 +1,6 @@
+export const getPassingScore = (questionCount) =>
+  Math.ceil((questionCount * 2) / 3);
+
 const q = (question, options, correct, explanation) => ({
   question,
   options,
@@ -35,7 +38,6 @@ export const shuffleOptions = (item) => {
 const RAW = {
   css: {
     L1: {
-      passingScore: 5,
       questions: [
         {
                 "topicId": "c1",
@@ -124,7 +126,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "c3",
@@ -225,7 +226,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What does 'grid-template-columns: 1fr 1fr 1fr' do?",
@@ -288,7 +288,6 @@ const RAW = {
 
   html: {
     L1: {
-      passingScore: 7,
       questions: [
         {
                 "topicId": "h1",
@@ -413,7 +412,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "h16",
@@ -514,7 +512,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What is the purpose of the <canvas> tag?",
@@ -562,7 +559,6 @@ const RAW = {
 
   java: {
     L1: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "j1",
@@ -675,7 +671,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "j6",
@@ -776,7 +771,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What is the purpose of the 'synchronized' keyword?",
@@ -829,7 +823,6 @@ const RAW = {
 
   python: {
     L1: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "p1",
@@ -942,7 +935,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "p7",
@@ -1043,7 +1035,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What is a decorator in Python?",
@@ -1100,7 +1091,6 @@ const RAW = {
   },
   javascript: {
     L1: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "js1",
@@ -1213,7 +1203,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "js7",
@@ -1314,7 +1303,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What does object destructuring allow you to do?",
@@ -1366,7 +1354,6 @@ const RAW = {
   },
   php: {
     L1: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "php1",
@@ -1467,7 +1454,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "php7",
@@ -1568,7 +1554,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What is a class in PHP?",
@@ -1605,7 +1590,6 @@ const RAW = {
   },
   sql: {
     L1: {
-      passingScore: 4,
       questions: [
         {
                 "topicId": "sql6",
@@ -1682,7 +1666,6 @@ const RAW = {
 ],
     },
     L2: {
-      passingScore: 6,
       questions: [
         {
                 "topicId": "sql16",
@@ -1783,7 +1766,6 @@ const RAW = {
 ],
     },
     L3: {
-      passingScore: 3,
       questions: [
         q(
           "What is a subquery?",
@@ -1824,33 +1806,12 @@ const RAW = {
 
 
 RAW["html"].L3.questions.push({"question":"Which classic-script attribute runs as soon as the downloaded file is ready?","options":["async","defer","type=module","nomodule"],"correct":0,"explanation":"async scripts execute as soon as downloading completes, so their order is not guaranteed."}, {"question":"What does cloneNode(true) request?","options":["A deep copy including descendants","A shallow copy only","Deletion of the original","Execution of scripts"],"correct":0,"explanation":"The true argument requests a deep clone containing descendant nodes."}, {"question":"What does a named slot do in a web component?","options":["Places supplied child content at a named location","Loads a module","Opens a new tab","Stores browser data"],"correct":0,"explanation":"A named slot receives a light-DOM child whose slot attribute matches the slot name."}, {"question":"What does rel=\"noopener\" prevent?","options":["The opened page controlling its opener","Images loading lazily","Forms accepting empty values","CSS declarations cascading"],"correct":0,"explanation":"noopener prevents the destination page from using window.opener to manipulate the original page."});
-RAW["html"].L3.passingScore = Math.ceil(RAW["html"].L3.questions.length * 2 / 3);
-
-
 RAW["css"].L3.questions.push({"question":"What is the argument order for clamp()?","options":["Minimum, preferred, maximum","Preferred, minimum, maximum","Maximum, preferred, minimum","Minimum, maximum, preferred"],"correct":0,"explanation":"clamp() takes the minimum, preferred value, and maximum in that order."}, {"question":"Do transforms normally change an element's original layout space?","options":["No, they change its visual rendering","Yes, they always increase width","Yes, they remove it from flow","Only rotate changes layout"],"correct":0,"explanation":"Transforms affect visual rendering without changing the element's normal-flow layout position."}, {"question":"Which property references a named @keyframes sequence?","options":["animation-name","transition-name","keyframe-id","motion-source"],"correct":0,"explanation":"animation-name tells the browser which keyframe sequence to apply."}, {"question":"What do cascade layers organize?","options":["Priority order of groups of CSS rules","HTML document structure","JavaScript imports","Image download order"],"correct":0,"explanation":"Cascade layers establish an explicit order for CSS rule groups."});
-RAW["css"].L3.passingScore = Math.ceil(RAW["css"].L3.questions.length * 2 / 3);
-
-
 RAW["java"].L3.questions.push({"question":"Which interface represents a collection of unique elements?","options":["Set","List","Map","Iterator"],"correct":0,"explanation":"Set represents elements without duplicates."}, {"question":"Why is try-with-resources useful for file operations?","options":["It closes resources automatically","It sorts file contents","It prevents all I/O errors","It changes files into folders"],"correct":0,"explanation":"Resources declared in try-with-resources are closed automatically when the block ends."}, {"question":"Which Swing method sizes a window to fit its preferred component sizes?","options":["pack()","bundle()","resizeAll()","layoutNow()"],"correct":0,"explanation":"pack() asks the layout manager and components for preferred sizes and sizes the window accordingly."}, {"question":"What does a sequence diagram emphasize?","options":["Messages exchanged between participants over time","The database's physical size","Only class inheritance","The interface color palette"],"correct":0,"explanation":"A sequence diagram models the order of interactions between participants in a scenario."}, {"question":"Why bind external values with PreparedStatement setters?","options":["To separate values from SQL structure","To run queries without a database","To grant database privileges","To convert SELECT into UPDATE"],"correct":0,"explanation":"Parameter binding separates data from SQL syntax and helps prevent SQL injection."}, {"question":"Which utility is designed as a reusable meeting point for a fixed group of threads?","options":["CyclicBarrier","CountDownLatch","HashMap","PreparedStatement"],"correct":0,"explanation":"CyclicBarrier coordinates a fixed number of threads at a common phase boundary and can be reused."});
-RAW["java"].L3.passingScore = Math.ceil(RAW["java"].L3.questions.length * 2 / 3);
-
-
 RAW["python"].L3.questions.push({"question":"What is a Python module?","options":["A Python file that can be imported","A virtual machine","A list of packages only","A database table"],"correct":0,"explanation":"A module is commonly a Python source file that defines reusable names."}, {"question":"Why use a virtual environment for a Python project?","options":["To isolate project dependencies","To compile Python into Java bytecode","To replace the operating system","To make all packages global"],"correct":0,"explanation":"An environment isolates installed packages so projects can use different dependency versions."}, {"question":"Do ordinary Python type hints automatically enforce types at runtime?","options":["No, they are mainly for tools and documentation","Yes, every assignment is checked","Only strings are checked","Only classes are checked"],"correct":0,"explanation":"Python does not automatically enforce ordinary type annotations during normal execution."}, {"question":"What is a unit test designed to check?","options":["A small unit of behavior in isolation","The entire operating system","Only interface colors","The internet connection"],"correct":0,"explanation":"A unit test checks a small function or component independently from unrelated parts."});
-RAW["python"].L3.passingScore = Math.ceil(RAW["python"].L3.questions.length * 2 / 3);
-
-
 RAW["javascript"].L3.questions.push({"question":"Which method converts valid JSON text into a JavaScript value?","options":["JSON.parse()","JSON.stringify()","JSON.encode()","JSON.read()"],"correct":0,"explanation":"JSON.parse() converts JSON text into JavaScript values."}, {"question":"Which statement about Web Storage values is correct?","options":["Values are stored as strings","Values are stored as JavaScript objects directly","Storage is shared by every website","Values expire after one second"],"correct":0,"explanation":"Web Storage stores string key-value pairs. Convert structured data to and from JSON."}, {"question":"Which callback is normally processed before a pending timer task?","options":["A resolved Promise then callback","A later setTimeout callback","A click next week","An unfinished network request"],"correct":0,"explanation":"Promise reaction callbacks are microtasks and are processed before the next task."}, {"question":"What is a typical purpose of WebSockets?","options":["Persistent two-way communication with a server","Styling a web page","Storing images in CSS","Replacing forms"],"correct":0,"explanation":"WebSockets provide a persistent full-duplex connection for real-time messages."});
-RAW["javascript"].L3.passingScore = Math.ceil(RAW["javascript"].L3.questions.length * 2 / 3);
-
-
 RAW["php"].L3.questions.push({"question":"Which value should be used to verify an uploaded file's actual content type?","options":["A server-side inspection of the temporary file","The browser-provided filename extension alone","The hidden form field","The original filename"],"correct":0,"explanation":"Inspect the temporary file on the server. Client-provided names and MIME types are not trustworthy."}, {"question":"What is Composer primarily used for in PHP projects?","options":["Managing dependencies and autoloading","Rendering CSS","Running SQL queries directly","Creating HTML forms"],"correct":0,"explanation":"Composer manages package dependencies and can generate autoload rules."}, {"question":"Which HTTP status code commonly indicates a resource was created?","options":["201","200","404","500"],"correct":0,"explanation":"201 Created indicates that the request successfully created a resource."}, {"question":"Which PHP function should create a password hash for storage?","options":["password_hash()","md5()","sha1()","base64_encode()"],"correct":0,"explanation":"password_hash() uses a password hashing algorithm designed for password storage."});
-RAW["php"].L3.passingScore = Math.ceil(RAW["php"].L3.questions.length * 2 / 3);
-
-
 RAW["sql"].L3.questions.push({"question":"Which constraint links a child table value to a key in another table?","options":["FOREIGN KEY","CHECK","DEFAULT","NOT NULL"],"correct":0,"explanation":"A foreign key enforces a relationship with a referenced key."}, {"question":"What is a database role?","options":["A named group of privileges","A table containing only passwords","A type of SQL join","A stored query result"],"correct":0,"explanation":"Roles group privileges so administrators can assign and manage permissions more easily."}, {"question":"Which keyword begins the executable section of a PL/SQL block?","options":["BEGIN","DECLARE","EXCEPTION","END"],"correct":0,"explanation":"BEGIN starts the executable statements; EXCEPTION is an optional error-handling section."}, {"question":"What causes a database trigger to run?","options":["A specified database event","A user opening a spreadsheet","A CSS animation","A Python import"],"correct":0,"explanation":"A trigger runs automatically when its declared event occurs, such as an insert or update."});
-RAW["sql"].L3.passingScore = Math.ceil(RAW["sql"].L3.questions.length * 2 / 3);
-
-
 // Shuffle the answer options once when the app starts
 export const QUIZZES = Object.fromEntries(
   Object.entries(RAW).map(([lang, levels]) => [
@@ -1858,7 +1819,11 @@ export const QUIZZES = Object.fromEntries(
     Object.fromEntries(
       Object.entries(levels).map(([level, quiz]) => [
         level,
-        { ...quiz, questions: quiz.questions.map(shuffleOptions) },
+        {
+          ...quiz,
+          passingScore: getPassingScore(quiz.questions.length),
+          questions: quiz.questions.map(shuffleOptions),
+        },
       ]),
     ),
   ]),
