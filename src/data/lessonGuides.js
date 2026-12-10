@@ -288,65 +288,8 @@ export const LESSON_GUIDES = {
       },
     ],
   },
-  php: {
-    php1: [
-      {
-        goal: "Identify which parts of a PHP file are executed by the server and how echo sends output.",
-        body: [
-          "PHP is commonly used on a web server. When the server processes a PHP file, code between <?php and ?> is executed. Text outside those tags is treated as output and can be sent to the browser as part of the response.",
-          "echo writes text into that response. The browser receives the generated HTML or text, not the PHP source code itself. Finish PHP statements with semicolons. A PHP-only file can omit the closing tag at the end, which helps avoid accidental whitespace after the program.",
-        ],
-        walkthrough: [
-          { label: "Enter PHP mode", code: "<?php", detail: "This opening tag tells the PHP interpreter that the following content is PHP code." },
-          { label: "Send text to the response", code: "echo \"Hello, world\";", detail: "The server executes echo and includes Hello, world in the response sent to the browser." },
-          { label: "Understand what the browser receives", code: "Hello, world", detail: "The browser sees the output. It does not receive the PHP instructions that produced it." },
-        ],
-        check: {
-          question: "When a server runs echo \"Hello\"; inside a PHP block, what does the browser receive?",
-          options: ["The PHP source code", "The output text Hello", "A new PHP file"],
-          correct: 1,
-          explanation: "PHP executes on the server. echo writes its text into the response, so the browser receives the output rather than the server-side source code.",
-        },
-      },
-      {
-        goal: "Predict when a PHP string will insert a variable's value and when it will keep the dollar sign as text.",
-        body: [
-          "PHP double-quoted strings can interpolate simple variables. If $name contains Ada, the string \"Hello, $name\" becomes Hello, Ada. This is useful when building messages from data.",
-          "Single-quoted strings generally keep variable names as literal text, so 'Hello, $name' stays exactly that. Use braces when the variable boundary is unclear or when accessing a more complex expression. This difference is about how the string is parsed, not about whether the variable exists.",
-        ],
-        walkthrough: [
-          { label: "Store a value", code: "$name = \"Ada\";", detail: "The variable $name now contains the text Ada." },
-          { label: "Interpolate in double quotes", code: "echo \"Hello, $name\";", detail: "PHP replaces $name with its value. The output is Hello, Ada." },
-          { label: "Keep text literal with single quotes", code: "echo 'Hello, $name';", detail: "Single quotes do not interpolate ordinary variables. The output contains the literal characters $name." },
-        ],
-        check: {
-          question: "If $name contains Ada, what does echo 'Hi, $name'; output?",
-          options: ["Hi, Ada", "Hi, $name", "A syntax error"],
-          correct: 1,
-          explanation: "Single-quoted PHP strings keep the variable name as literal text. Use double quotes when you want simple variable interpolation.",
-        },
-      },
-      {
-        goal: "Use PHP's line and block comments, and distinguish PHP comments from HTML comments.",
-        body: [
-          "PHP supports // and # for comments that run to the end of the line. Use /* and */ for a block comment that can span several lines. The interpreter ignores comment text while executing the program.",
-          "HTML comments use <!-- and -->, but they are not PHP comment syntax. Outside PHP mode they become part of the HTML output. Inside a PHP block they are not a valid substitute for // or /* ... */ and can cause a parse error.",
-        ],
-        walkthrough: [
-          { label: "Write a line comment", code: "// Convert cents into currency units", detail: "PHP ignores the remainder of this line. The comment explains the reason for the calculation below." },
-          { label: "Run the actual statement", code: "$price = $cents / 100;", detail: "This assignment executes. The comment does not create or change the $cents variable." },
-          { label: "Use a block comment for several lines", code: "/*\n  Keep this fallback until\n  the new endpoint is ready.\n*/", detail: "The comment begins at /* and ends at */. Everything inside is ignored by PHP." },
-        ],
-        check: {
-          question: "Which syntax creates a PHP block comment?",
-          options: ["<!-- note -->", "/* note */", "// note //"],
-          correct: 1,
-          explanation: "PHP block comments begin with /* and end with */. HTML comments are for HTML markup, not PHP code.",
-        },
-      },
-    ],
-  },
-  sql: {
+  rust: {},
+  sql: {  sql: {
     sql1: [
       {
         goal: "Read a basic SELECT query and predict which columns and rows appear in its result.",
