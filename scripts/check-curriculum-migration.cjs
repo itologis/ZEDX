@@ -156,12 +156,12 @@ async function run() {
   setJson("progress_rust", { L1: ["r1"], L2: ["r7", "r10"], L3: [] });
   const concurrent = await Promise.all([
     migrateCurriculumProgress("rust"),
-    migrateCurriculumProgress("php"),
-    migrateCurriculumProgress("php"),
+    migrateCurriculumProgress("rust"),
+    migrateCurriculumProgress("rust"),
   ]);
   assert.deepEqual(concurrent, [true, true, true]);
   assert.deepEqual(getJson("progress_rust").L1, ["r1", "r7"]);
-  assert.deepEqual(getJson("progress_php").L2, ["r10"]);
+  assert.deepEqual(getJson("progress_rust").L2, ["r10"]);
 
   // If the marker write fails after progress is saved, a retry completes safely.
   setJson("progress_sql", { L1: ["sql1"], L2: ["sql6", "sql7"], L3: [] });
@@ -230,12 +230,12 @@ async function run() {
   // Failed quiz-map reads must not erase passes saved for other levels.
   setJson("quiz_rust", { L1: true, L2: true });
   setJson("quiz_versions_rust", { L1: 1, L2: 2 });
-  failNextReadFor = "quiz_php";
+  failNextReadFor = "quiz_rust";
   console.error = () => {};
   assert.equal(await saveQuizPassed("rust", "L3"), false);
   console.error = originalConsoleError;
-  assert.deepEqual(getJson("quiz_php"), { L1: true, L2: true });
-  assert.deepEqual(getJson("quiz_versions_php"), { L1: 1, L2: 2 });
+  assert.deepEqual(getJson("quiz_rust"), { L1: true, L2: true });
+  assert.deepEqual(getJson("quiz_versions_rust"), { L1: 1, L2: 2 });
 
   assert.equal(await saveQuizPassed("python", "L1"), true);
   assert.equal(getJson("quiz_versions_python").L1, QUIZ_POOL_VERSIONS.python.L1);
