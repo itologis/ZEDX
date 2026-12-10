@@ -284,7 +284,7 @@ export const FOUNDATION_LESSON_GUIDES = {
       ),
     ],
   },
-  sql: {  sql: {
+  sql: {
     sql2: [
       makeGuide(
         "Filter query results with WHERE by writing a condition that each row must satisfy.",
