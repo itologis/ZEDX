@@ -1375,7 +1375,7 @@ const RAW = {
         { topicId: "r14", question: "Which keyword exposes an item outside its private module boundary?", options: ["pub","use","mod","self"], correct: 0, explanation: "pub makes a Rust item public beyond its current private boundary. use brings a path into scope but does not make it public." },
         { topicId: "r15", question: "What does a trait describe?", options: ["Shared behavior a type can implement","A growable collection","A module file","A heap allocation"], correct: 0, explanation: "A trait declares behavior that types can implement. Generic functions can use trait bounds to require that behavior." },
         { topicId: "r16", question: "Which syntax introduces a generic type parameter in a function?", options: ["<T>","[T]","(T)","{T}"], correct: 0, explanation: "Angle brackets introduce generic parameters such as T. The compiler checks each concrete type used with the generic function." },
-        { topicId: "r10", question: "Which method receiver borrows a struct immutably?", options: ["&self","self","&mut self","mut self"], correct: 0, explanation: "&self gives a method read-only access to its instance without taking ownership. A mutable receiver is written &mut self." }
+        { question: "Which method receiver borrows a struct immutably?", options: ["&self","self","&mut self","mut self"], correct: 0, explanation: "&self gives a method read-only access to its instance without taking ownership. A mutable receiver is written &mut self." }
       ],
     },
     L3: {
@@ -1390,7 +1390,7 @@ const RAW = {
       ],
     },
   },
-  sql: {  sql: {
+  sql: {
     L1: {
       questions: [
         {
