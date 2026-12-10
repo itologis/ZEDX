@@ -8,39 +8,90 @@ import TopBar from "../components/TopBar";
 import { TYPO, useTheme } from "../theme";
 import { RUST_VISUALIZER_SCENARIOS } from "../data/rustVisualizer";
 
-function StateTag({ children, tone = "normal" }) {
+function ScenarioTab({ item, active, onPress }) {
   const { colors } = useTheme();
-  const color = tone === "accent" ? colors.accent : colors.muted;
 
   return (
-    <Text style={[TYPO.tiny, styles.stateTag, { color, borderColor: color }]}>
-      {children}
-    </Text>
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      accessibilityLabel={item.label + " example"}
+      onPress={onPress}
+      style={[
+        styles.scenarioTab,
+        {
+          borderColor: active ? colors.ruleStrong : colors.rule,
+          backgroundColor: active ? colors.plate : "transparent",
+        },
+      ]}
+    >
+      <Text style={[TYPO.label, { color: active ? colors.ink : colors.muted }]}>
+        {item.label}
+      </Text>
+    </PressableScale>
+  );
+}
+
+function Actor({ title, status, note, active }) {
+  const { colors } = useTheme();
+
+  return (
+    <View
+      style={[
+        styles.actor,
+        {
+          borderColor: active ? colors.accent : colors.rule,
+          backgroundColor: active ? colors.plate : "transparent",
+        },
+      ]}
+    >
+      <Text style={[TYPO.tiny, { color: colors.muted }]}>{title}</Text>
+      <Text style={[TYPO.code, styles.actorBinding, { color: colors.ink }]}>
+        name
+      </Text>
+      <Text
+        style={[
+          TYPO.small,
+          styles.actorStatus,
+          { color: active ? colors.accent : colors.body },
+        ]}
+      >
+        {status}
+      </Text>
+      <Text style={[TYPO.tiny, styles.actorNote, { color: colors.muted }]}>
+        {note}
+      </Text>
+    </View>
   );
 }
 
 export default function VisualLabScreen({ onBack }) {
   const { colors } = useTheme();
-  const [scenarioKey, setScenarioKey] = useState("borrow");
+  const [scenarioKey, setScenarioKey] = useState("move");
   const [stepIndex, setStepIndex] = useState(0);
-  const [showGotcha, setShowGotcha] = useState(false);
 
   const scenario =
     RUST_VISUALIZER_SCENARIOS.find((item) => item.key === scenarioKey) ||
     RUST_VISUALIZER_SCENARIOS[0];
   const step = scenario.steps[stepIndex];
-  const isFirstStep = stepIndex === 0;
-  const isLastStep = stepIndex === scenario.steps.length - 1;
+  const lastStep = stepIndex === scenario.steps.length - 1;
 
   const selectScenario = (key) => {
     setScenarioKey(key);
     setStepIndex(0);
-    setShowGotcha(false);
   };
 
-  const goToStep = (nextIndex) => {
-    setStepIndex(Math.max(0, Math.min(nextIndex, scenario.steps.length - 1)));
+  const goToStep = (index) => {
+    setStepIndex(Math.max(0, Math.min(index, scenario.steps.length - 1)));
   };
+
+  const mainActive =
+    step.mainStatus.includes("Owns") ||
+    step.mainStatus.includes("Still owns");
+  const functionActive =
+    step.functionStatus.includes("Owns") ||
+    step.functionStatus.includes("Borrows") ||
+    step.functionStatus.includes("Receives");
 
   return (
     <Screen>
@@ -59,76 +110,49 @@ export default function VisualLabScreen({ onBack }) {
 
         <View style={styles.intro}>
           <Text style={[TYPO.label, { color: colors.accent }]}>
-            CODE VISUALIZER / RUST
+            RUST / OWNERSHIP WALKTHROUGH
           </Text>
-          <Text style={[TYPO.title, styles.title, { color: colors.ink }]}>
-            See ownership happen.
+          <Text style={[TYPO.section, styles.title, { color: colors.ink }]}>
+            Where does the text go?
           </Text>
           <Text style={[TYPO.body, styles.lede, { color: colors.body }]}>
-            Move through a Rust example one statement at a time. Watch bindings,
-            ownership, and output change as the code progresses.
+            Follow one small program. Switch between two ways of giving a
+            function access to the same String.
           </Text>
           <Text style={[TYPO.tiny, styles.mode, { color: colors.muted }]}>
-            GUIDED TRACE · NO LIVE COMPILER
+            GUIDED EXAMPLE · PREPARED STEPS · NOT A LIVE COMPILER
           </Text>
         </View>
 
-        <View style={styles.scenarioHead}>
+        <View style={styles.choiceSection}>
           <Text style={[TYPO.label, { color: colors.muted }]}>
-            CHOOSE A CONCEPT
+            TWO WAYS TO CALL THE SAME FUNCTION
           </Text>
-          <Text style={[TYPO.meta, { color: colors.muted }]}>
-            {String(RUST_VISUALIZER_SCENARIOS.length).padStart(2, "0")} EXAMPLES
-          </Text>
-        </View>
-
-        <View style={styles.scenarioTabs}>
-          {RUST_VISUALIZER_SCENARIOS.map((item) => {
-            const active = item.key === scenarioKey;
-
-            return (
-              <PressableScale
+          <View style={styles.scenarioTabs}>
+            {RUST_VISUALIZER_SCENARIOS.map((item) => (
+              <ScenarioTab
                 key={item.key}
-                accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={item.label}
+                item={item}
+                active={item.key === scenarioKey}
                 onPress={() => selectScenario(item.key)}
-                style={[
-                  styles.scenarioTab,
-                  {
-                    backgroundColor: active ? colors.plate : "transparent",
-                    borderColor: active ? colors.ruleStrong : colors.rule,
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    TYPO.label,
-                    { color: active ? colors.ink : colors.muted },
-                  ]}
-                >
-                  {item.label}
-                </Text>
-              </PressableScale>
-            );
-          })}
+              />
+            ))}
+          </View>
+          <Text style={[TYPO.body, styles.description, { color: colors.body }]}>
+            {scenario.description}
+          </Text>
         </View>
-
-        <Text style={[TYPO.lede, styles.scenarioDescription, { color: colors.body }]}>
-          {scenario.description}
-        </Text>
 
         <View style={[styles.codePanel, { borderColor: colors.ruleStrong }]}>
           <View style={styles.panelHead}>
-            <Text style={[TYPO.label, { color: colors.muted }]}>RUST SAMPLE</Text>
+            <Text style={[TYPO.label, { color: colors.muted }]}>THE RUST CODE</Text>
             <Text style={[TYPO.meta, { color: colors.muted }]}>MAIN.RS</Text>
           </View>
           {scenario.code.map((line, index) => {
             const active = index + 1 === step.line;
-
             return (
               <View
-                key={index}
+                key={String(index)}
                 style={[
                   styles.codeLine,
                   {
@@ -140,7 +164,13 @@ export default function VisualLabScreen({ onBack }) {
                 <Text style={[TYPO.tiny, styles.lineNumber, { color: colors.muted }]}>
                   {String(index + 1).padStart(2, "0")}
                 </Text>
-                <Text style={[TYPO.code, styles.codeText, { color: active ? colors.ink : colors.code }]}>
+                <Text
+                  style={[
+                    TYPO.code,
+                    styles.codeText,
+                    { color: active ? colors.ink : colors.code },
+                  ]}
+                >
                   {line || " "}
                 </Text>
               </View>
@@ -148,196 +178,193 @@ export default function VisualLabScreen({ onBack }) {
           })}
         </View>
 
-        <View style={styles.stepSection}>
-          <View style={styles.stepMeta}>
-            <Text style={[TYPO.label, { color: colors.accent }]}>{step.label}</Text>
-            <Text style={[TYPO.meta, { color: colors.muted }]}>
-              STEP {stepIndex + 1} / {scenario.steps.length}
+        <View style={styles.lesson}>
+          <View style={styles.stepHeader}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              STEP {String(stepIndex + 1).padStart(2, "0")} / {scenario.steps.length}
             </Text>
+            <Text style={[TYPO.meta, { color: colors.muted }]}>{step.phase}</Text>
           </View>
           <Text style={[TYPO.h2, styles.stepTitle, { color: colors.ink }]}>
             {step.title}
           </Text>
-          <Text style={[TYPO.body, styles.stepDetail, { color: colors.body }]}>
-            {step.detail}
+          <Text style={[TYPO.body, styles.explanation, { color: colors.body }]}>
+            {step.explanation}
           </Text>
           <View style={[styles.progressTrack, { backgroundColor: colors.rule }]}>
             <View
               style={[
                 styles.progressFill,
                 {
-                  backgroundColor: colors.accent,
                   width: ((stepIndex + 1) / scenario.steps.length) * 100 + "%",
+                  backgroundColor: colors.accent,
                 },
               ]}
             />
           </View>
+          <View style={styles.stepDots}>
+            {scenario.steps.map((item, index) => (
+              <PressableScale
+                key={item.title}
+                accessibilityRole="button"
+                accessibilityLabel={"Go to step " + (index + 1)}
+                accessibilityState={{ selected: index === stepIndex }}
+                hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
+                onPress={() => goToStep(index)}
+                style={[
+                  styles.stepDot,
+                  {
+                    backgroundColor:
+                      index <= stepIndex ? colors.accent : colors.ruleStrong,
+                  },
+                ]}
+              />
+            ))}
+          </View>
         </View>
 
-        <View style={styles.section}>
-          <View style={styles.sectionHead}>
-            <Text style={[TYPO.label, { color: colors.muted }]}>BINDINGS</Text>
-            <Text style={[TYPO.meta, { color: colors.muted }]}>CURRENT STATE</Text>
+        <View style={styles.visualSection}>
+          <View style={styles.sectionHeading}>
+            <Text style={[TYPO.label, { color: colors.muted }]}>
+              WHO OWNS THE TEXT?
+            </Text>
+            <Text style={[TYPO.meta, { color: colors.muted }]}>
+              OWNERSHIP MAP
+            </Text>
           </View>
-          {step.variables.map((variable) => (
-            <View
-              key={variable.name}
-              style={[styles.variableRow, { borderBottomColor: colors.rule }]}
+          <View style={styles.actors}>
+            <Actor
+              title="MAIN PROGRAM"
+              status={step.mainStatus}
+              note={step.mainNote}
+              active={mainActive}
+            />
+            <Actor
+              title="GREET FUNCTION"
+              status={step.functionStatus}
+              note={step.functionNote}
+              active={functionActive}
+            />
+          </View>
+          <View
+            style={[
+              styles.valuePanel,
+              {
+                borderColor: step.valuePresent ? colors.ruleStrong : colors.rule,
+                backgroundColor: step.valuePresent ? colors.plate : "transparent",
+              },
+            ]}
+          >
+            <Text style={[TYPO.tiny, { color: colors.muted }]}>THE STRING VALUE</Text>
+            <Text
+              style={[
+                TYPO.h2,
+                styles.valueText,
+                { color: step.valuePresent ? colors.ink : colors.muted },
+              ]}
             >
-              <View style={styles.variableMain}>
-                <Text style={[TYPO.code, { color: colors.ink }]}>
-                  {variable.name}
-                </Text>
-                <Text style={[TYPO.small, styles.variableNote, { color: colors.muted }]}>
-                  {variable.note}
-                </Text>
-              </View>
-              <View style={styles.variableValue}>
-                <Text style={[TYPO.code, styles.variableValueText, { color: colors.body }]}>
-                  {variable.value}
-                </Text>
-                <StateTag
-                  tone={
-                    variable.tag.includes("OWNER") || variable.tag === "MUT OWNER"
-                      ? "accent"
-                      : "normal"
-                  }
-                >
-                  {variable.tag}
-                </StateTag>
-              </View>
-            </View>
-          ))}
-        </View>
-
-        <View style={styles.section}>
-          <View style={styles.sectionHead}>
-            <Text style={[TYPO.label, { color: colors.muted }]}>MEMORY MODEL</Text>
-            <Text style={[TYPO.meta, { color: colors.muted }]}>CONCEPTUAL</Text>
+              {step.valuePresent ? '"Ryuu"' : "No longer exists"}
+            </Text>
+            <Text style={[TYPO.small, { color: colors.muted }]}>
+              {step.valueOwner}
+            </Text>
           </View>
-          <View style={styles.memoryColumns}>
-            <View style={[styles.memoryPanel, { borderColor: colors.rule }]}>
-              <Text style={[TYPO.label, { color: colors.muted }]}>STACK</Text>
-              {step.stack.map((item) => (
-                <View key={item.name} style={styles.memoryItem}>
-                  <Text style={[TYPO.code, { color: colors.ink }]}>{item.name}</Text>
-                  <Text style={[TYPO.small, { color: colors.body }]}>{item.value}</Text>
-                  <Text style={[TYPO.tiny, { color: item.tag === "MOVED" ? colors.muted : colors.accent }]}>
-                    {item.tag}
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <View style={[styles.memoryPanel, { borderColor: colors.rule }]}>
-              <Text style={[TYPO.label, { color: colors.muted }]}>HEAP</Text>
-              {step.heap ? (
-                <>
-                  <View style={[styles.heapValue, { borderColor: colors.ruleStrong }]}>
-                    <Text style={[TYPO.code, { color: colors.ink }]}>{step.heap.value}</Text>
-                  </View>
-                  <Text style={[TYPO.tiny, styles.heapOwner, { color: colors.accent }]}>
-                    OWNER: {step.heap.owner}
-                  </Text>
-                  <Text style={[TYPO.small, styles.memoryNote, { color: colors.muted }]}>
-                    {step.heap.note}
-                  </Text>
-                </>
-              ) : (
-                <Text style={[TYPO.small, styles.noHeap, { color: colors.muted }]}>
-                  No heap allocation in this example. The i32 value is stored directly with its binding.
-                </Text>
-              )}
-            </View>
-          </View>
-          <Text style={[TYPO.tiny, styles.memoryFootnote, { color: colors.muted }]}>
-            Simplified teaching model. It does not display real memory addresses or exact compiler layout.
+          <Text style={[TYPO.small, styles.relationship, { color: colors.body }]}>
+            {step.relationship}
+          </Text>
+          <Text style={[TYPO.tiny, styles.mapNote, { color: colors.muted }]}>
+            A teaching diagram of ownership, not a literal memory layout.
           </Text>
         </View>
 
         <View style={[styles.outputPanel, { borderColor: colors.ruleStrong }]}>
           <View style={styles.panelHead}>
-            <Text style={[TYPO.label, { color: colors.muted }]}>STANDARD OUTPUT</Text>
-            <Text style={[TYPO.meta, { color: colors.muted }]}>STDOUT</Text>
+            <Text style={[TYPO.label, { color: colors.muted }]}>
+              WHAT THE PROGRAM PRINTS
+            </Text>
+            <Text style={[TYPO.meta, { color: colors.muted }]}>OUTPUT</Text>
           </View>
           {step.output.length > 0 ? (
             step.output.map((line, index) => (
-              <Text key={index} style={[TYPO.code, styles.outputLine, { color: colors.ink }]}>
+              <Text
+                key={String(index)}
+                style={[TYPO.code, styles.outputLine, { color: colors.ink }]}
+              >
                 {line}
               </Text>
             ))
           ) : (
             <Text style={[TYPO.small, { color: colors.muted }]}>
-              Nothing printed yet.
+              Nothing has been printed yet.
             </Text>
           )}
         </View>
 
+        {step.error ? (
+          <View
+            style={[
+              styles.errorPanel,
+              { borderColor: colors.accent, backgroundColor: colors.plate },
+            ]}
+          >
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              TRY THIS LINE
+            </Text>
+            <Text style={[TYPO.code, styles.errorCode, { color: colors.ink }]}>
+              {step.error.code}
+            </Text>
+            <Text style={[TYPO.body, styles.errorMessage, { color: colors.body }]}>
+              {step.error.message}
+            </Text>
+            <Text style={[TYPO.small, styles.errorFoot, { color: colors.muted }]}>
+              The shown example keeps this line commented out so the example
+              itself remains valid Rust.
+            </Text>
+          </View>
+        ) : null}
+
+        {lastStep && scenario.key === "borrow" ? (
+          <View style={[styles.successNote, { borderColor: colors.ruleStrong }]}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              BOTH PRINT STATEMENTS WORK
+            </Text>
+            <Text style={[TYPO.body, styles.successText, { color: colors.body }]}>
+              greet borrowed the text and returned. main still owns the String,
+              so it can print it again.
+            </Text>
+          </View>
+        ) : null}
+
         <View style={styles.takeaway}>
-          <Text style={[TYPO.label, { color: colors.accent }]}>KEY IDEA</Text>
+          <Text style={[TYPO.label, { color: colors.accent }]}>THE POINT</Text>
           <Text style={[TYPO.body, styles.takeawayText, { color: colors.body }]}>
             {scenario.takeaway}
           </Text>
         </View>
 
-        {scenario.gotcha ? (
-          <View style={[styles.gotcha, { borderColor: colors.rule }]}>
-            <PressableScale
-              accessibilityRole="button"
-              accessibilityState={{ expanded: showGotcha }}
-              onPress={() => setShowGotcha((value) => !value)}
-              style={styles.gotchaTrigger}
-            >
-              <Text style={[TYPO.label, { color: colors.ink }]}>
-                {showGotcha ? "HIDE" : "WHAT RUST PREVENTS"}
-              </Text>
-              <Text style={[TYPO.label, { color: colors.accent }]}>
-                {showGotcha ? "−" : "+"}
-              </Text>
-            </PressableScale>
-            {showGotcha ? (
-              <View style={styles.gotchaBody}>
-                <Text style={[TYPO.small, { color: colors.muted }]}>
-                  {scenario.gotcha.title}
-                </Text>
-                <View style={[styles.gotchaCode, { backgroundColor: colors.plate }]}>
-                  <Text style={[TYPO.code, { color: colors.ink }]}>
-                    {scenario.gotcha.code}
-                  </Text>
-                </View>
-                <Text style={[TYPO.body, styles.gotchaDetail, { color: colors.body }]}>
-                  {scenario.gotcha.detail}
-                </Text>
-              </View>
-            ) : null}
-          </View>
-        ) : null}
-
         <View style={styles.controls}>
           <Button
             variant="secondary"
-            disabled={isFirstStep}
+            disabled={stepIndex === 0}
             onPress={() => goToStep(stepIndex - 1)}
             style={styles.controlButton}
           >
             Previous
           </Button>
           <Button
-            onPress={() => goToStep(isLastStep ? 0 : stepIndex + 1)}
+            onPress={() => goToStep(lastStep ? 0 : stepIndex + 1)}
             style={styles.controlButton}
           >
-            {isLastStep ? "Replay" : "Next step"}
+            {lastStep ? "Start again" : "Next step"}
           </Button>
         </View>
         <PressableScale
           accessibilityRole="button"
-          accessibilityLabel="Reset this example"
-          onPress={() => {
-            setStepIndex(0);
-            setShowGotcha(false);
-          }}
+          accessibilityLabel="Restart this walkthrough"
+          onPress={() => goToStep(0)}
           style={styles.reset}
         >
-          <Text style={[TYPO.label, { color: colors.muted }]}>RESET EXAMPLE</Text>
+          <Text style={[TYPO.label, { color: colors.muted }]}>RESTART WALKTHROUGH</Text>
         </PressableScale>
       </ScrollView>
     </Screen>
@@ -346,34 +373,21 @@ export default function VisualLabScreen({ onBack }) {
 
 const styles = StyleSheet.create({
   scroll: { flex: 1 },
-  content: { paddingBottom: 44 },
-  intro: { paddingHorizontal: 24, paddingTop: 24, paddingBottom: 18 },
-  title: { marginTop: 12, maxWidth: 340 },
-  lede: { marginTop: 14, lineHeight: 24 },
+  content: { paddingBottom: 46 },
+  intro: { paddingHorizontal: 24, paddingTop: 22, paddingBottom: 18 },
+  title: { marginTop: 12, maxWidth: 360 },
+  lede: { marginTop: 12, maxWidth: 460 },
   mode: { marginTop: 14 },
-  scenarioHead: {
-    marginHorizontal: 24,
-    paddingBottom: 8,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "transparent",
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  scenarioTabs: {
-    flexDirection: "row",
-    gap: 7,
-    paddingHorizontal: 24,
-  },
+  choiceSection: { marginHorizontal: 24, marginTop: 8 },
+  scenarioTabs: { flexDirection: "row", gap: 10, marginTop: 10 },
   scenarioTab: {
     flex: 1,
-    minHeight: 42,
-    paddingHorizontal: 5,
+    minHeight: 46,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 2,
   },
-  scenarioDescription: { marginHorizontal: 24, marginTop: 12 },
+  description: { marginTop: 12, lineHeight: 22 },
   codePanel: {
     marginHorizontal: 24,
     marginTop: 24,
@@ -383,10 +397,10 @@ const styles = StyleSheet.create({
   },
   panelHead: {
     paddingHorizontal: 12,
-    paddingBottom: 12,
+    paddingBottom: 11,
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "space-between",
+    alignItems: "center",
   },
   codeLine: {
     flexDirection: "row",
@@ -395,69 +409,44 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderLeftWidth: 2,
   },
-  lineNumber: { width: 26, paddingTop: 4 },
+  lineNumber: { width: 27, paddingTop: 5 },
   codeText: { flex: 1, flexWrap: "wrap" },
-  stepSection: { marginHorizontal: 24, marginTop: 26 },
-  stepMeta: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
+  lesson: { marginHorizontal: 24, marginTop: 26 },
+  stepHeader: { flexDirection: "row", justifyContent: "space-between" },
   stepTitle: { marginTop: 10 },
-  stepDetail: { marginTop: 8 },
-  progressTrack: { height: 2, marginTop: 16 },
-  progressFill: { height: 2 },
-  section: { marginHorizontal: 24, marginTop: 28 },
-  sectionHead: {
+  explanation: { marginTop: 8, lineHeight: 25 },
+  progressTrack: { height: 3, marginTop: 18 },
+  progressFill: { height: 3 },
+  stepDots: { flexDirection: "row", gap: 8, marginTop: 12 },
+  stepDot: { width: 9, height: 9, borderRadius: 5 },
+  visualSection: { marginHorizontal: 24, marginTop: 30 },
+  sectionHeading: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingBottom: 9,
+    paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: "transparent",
   },
-  variableRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: 12,
-    paddingVertical: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  variableMain: { flex: 1, minWidth: 0 },
-  variableNote: { marginTop: 4 },
-  variableValue: { alignItems: "flex-end", maxWidth: "48%" },
-  variableValueText: { textAlign: "right" },
-  stateTag: {
-    marginTop: 6,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: 5,
-    paddingVertical: 3,
-  },
-  memoryColumns: { flexDirection: "row", gap: 10, marginTop: 4 },
-  memoryPanel: {
+  actors: { flexDirection: "row", gap: 10, marginTop: 4 },
+  actor: {
     flex: 1,
     minWidth: 0,
-    padding: 10,
+    padding: 12,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  memoryItem: {
-    paddingTop: 12,
-    marginTop: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "transparent",
-  },
-  heapValue: {
-    marginTop: 12,
-    minHeight: 42,
-    justifyContent: "center",
-    paddingHorizontal: 8,
+  actorBinding: { marginTop: 12 },
+  actorStatus: { marginTop: 8, lineHeight: 19 },
+  actorNote: { marginTop: 5, lineHeight: 16 },
+  valuePanel: {
+    alignItems: "center",
+    marginTop: 14,
+    paddingVertical: 16,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  heapOwner: { marginTop: 8 },
-  memoryNote: { marginTop: 6, lineHeight: 18 },
-  noHeap: { marginTop: 12, lineHeight: 19 },
-  memoryFootnote: { marginTop: 8, lineHeight: 16 },
+  valueText: { marginTop: 7, marginBottom: 4 },
+  relationship: { marginTop: 12, lineHeight: 22 },
+  mapNote: { marginTop: 8 },
   outputPanel: {
     marginHorizontal: 24,
     marginTop: 28,
@@ -466,41 +455,39 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   outputLine: { paddingHorizontal: 12, paddingVertical: 2 },
+  errorPanel: {
+    marginHorizontal: 24,
+    marginTop: 24,
+    padding: 14,
+    borderLeftWidth: 2,
+  },
+  errorCode: { marginTop: 10 },
+  errorMessage: { marginTop: 9 },
+  errorFoot: { marginTop: 7, lineHeight: 17 },
+  successNote: {
+    marginHorizontal: 24,
+    marginTop: 24,
+    paddingTop: 13,
+    paddingBottom: 13,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  successText: { marginTop: 8, lineHeight: 22 },
   takeaway: {
     marginHorizontal: 24,
-    marginTop: 28,
+    marginTop: 26,
     paddingLeft: 12,
     borderLeftWidth: 2,
     borderLeftColor: "transparent",
   },
-  takeawayText: { marginTop: 7, lineHeight: 22 },
-  gotcha: {
-    marginHorizontal: 24,
-    marginTop: 24,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  gotchaTrigger: {
-    minHeight: 48,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  gotchaBody: { paddingBottom: 14 },
-  gotchaCode: { marginTop: 10, padding: 10 },
-  gotchaDetail: { marginTop: 10, lineHeight: 22 },
-  controls: {
-    flexDirection: "row",
-    gap: 10,
-    marginHorizontal: 24,
-    marginTop: 28,
-  },
+  takeawayText: { marginTop: 8, lineHeight: 23 },
+  controls: { flexDirection: "row", gap: 10, marginHorizontal: 24, marginTop: 28 },
   controlButton: { flex: 1, minWidth: 0 },
   reset: {
     minHeight: 44,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 6,
+    marginTop: 5,
     alignSelf: "center",
     paddingHorizontal: 16,
   },

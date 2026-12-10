@@ -167,7 +167,7 @@ export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenVisual
               Rust ownership explorer
             </Text>
             <Text style={[TYPO.small, styles.visualizerDescription, { color: colors.muted }]}>
-              Step through moves, borrowing, and memory.
+              See what changes when a function takes or borrows your text.
             </Text>
           </View>
           <Text style={[styles.visualizerArrow, { color: colors.accent }]}>→</Text>
