@@ -8,7 +8,7 @@ import Screen from "../components/Screen";
 import SectionHead from "../components/SectionHead";
 import ThemeToggle from "../components/ThemeToggle";
 import TopBar from "../components/TopBar";
-import { LANGUAGES } from "../data/languages";
+import { LANGUAGES, getCourse } from "../data/languages";
 import { getLastTopic, getProgress } from "../data/progress";
 import { MAX_STAGGERED, STAGGER } from "../motion";
 import { TYPO, useTheme } from "../theme";
@@ -43,7 +43,7 @@ const findResume = async () => {
   const last = await getLastTopic();
   if (!last) return null;
 
-  const lang = LANGUAGES.find((item) => item.key === last.languageKey);
+  const lang = getCourse(last.languageKey);
   if (!lang) return null;
 
   const progress = await getProgress(lang.key);

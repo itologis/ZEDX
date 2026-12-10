@@ -1,3 +1,5 @@
+import { FRAMEWORK_QUIZZES } from "./frameworkQuizzes";
+
 export const getPassingScore = (questionCount) =>
   Math.ceil((questionCount * 2) / 3);
 
@@ -1603,6 +1605,9 @@ const RAW = {
     },
   },
 };
+
+// Framework tracks use the same quiz and review pipeline as language tracks.
+Object.assign(RAW, FRAMEWORK_QUIZZES);
 
 // Curriculum expansion: assess the newly added Intermediate and Advanced topics.
 

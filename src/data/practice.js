@@ -1,3 +1,5 @@
+import { FRAMEWORK_PRACTICE } from "./frameworkPractice";
+
 const p = (q, code, a, w, why) => ({ q, code, a, w, why });
 
 export const PRACTICE = {
@@ -1326,3 +1328,7 @@ export const PRACTICE = {
   "why": "A function returns a value through its RETURN type and RETURN statement."
 },
 };
+
+
+// Framework exercises use the same practice-completion storage as language topics.
+Object.assign(PRACTICE, FRAMEWORK_PRACTICE);

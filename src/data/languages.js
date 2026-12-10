@@ -5,6 +5,7 @@ import javascript from "./javascript";
 import rust from "./rust";
 import python from "./python";
 import sql from "./sql";
+import { FRAMEWORKS, FRAMEWORK_MAP } from "./frameworks";
 
 // Colours live in the theme (`colors.lang[key]`) so each theme can use its own
 // print-safe swatch set.
@@ -19,6 +20,38 @@ export const LANGUAGES = [
 ];
 
 export const getLanguage = (key) => LANGUAGES.find((l) => l.key === key);
+
+// Framework courses live under their parent language, but use independent
+// course keys so lessons, quizzes, bookmarks, and progress stay separate.
+export const getCourse = (key) =>
+  getLanguage(key) || FRAMEWORK_MAP[key] || null;
+
+export const getAllCourseTopics = () => {
+  const all = getAllTopics();
+
+  for (const framework of FRAMEWORKS) {
+    for (const level of framework.data.levels || []) {
+      for (const topic of level.topics || []) {
+        all.push({
+          languageKey: framework.key,
+          languageLabel: framework.label,
+          parentLanguageKey: "javascript",
+          parentLanguageLabel: "JavaScript",
+          level: level.level,
+          levelLabel: level.label,
+          topic,
+        });
+      }
+    }
+  }
+
+  return all;
+};
+
+export const findCourseTopic = (courseKey, topicId) =>
+  getAllCourseTopics().find(
+    (item) => item.languageKey === courseKey && item.topic.id === topicId,
+  ) || null;
 
 // Every topic across every language, flattened into one list
 export const getAllTopics = () => {

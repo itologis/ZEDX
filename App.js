@@ -1,3 +1,4 @@
+import "@expo/metro-runtime";
 import { IBMPlexMono_400Regular } from "@expo-google-fonts/ibm-plex-mono/400Regular";
 import { IBMPlexMono_500Medium } from "@expo-google-fonts/ibm-plex-mono/500Medium";
 import { IBMPlexMono_600SemiBold } from "@expo-google-fonts/ibm-plex-mono/600SemiBold";
@@ -24,6 +25,8 @@ import {
 import AssessmentScreen from "./src/screens/AssessmentScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import IntroScreen from "./src/screens/IntroScreen";
+import FrameworksScreen from "./src/screens/FrameworksScreen";
+import FrameworkDetailScreen from "./src/screens/FrameworkDetailScreen";
 import LevelsScreen from "./src/screens/LevelsScreen";
 import QuizScreen from "./src/screens/QuizScreen";
 import QuizzesScreen from "./src/screens/QuizzesScreen";
@@ -35,7 +38,8 @@ import BottomNav from "./src/components/BottomNav";
 import FadeIn from "./src/components/FadeIn";
 import PageTransition from "./src/components/PageTransition";
 
-import { LANGUAGES, findTopic } from "./src/data/languages";
+import { LANGUAGES, getCourse } from "./src/data/languages";
+import { FRAMEWORKS, FRAMEWORK_MAP } from "./src/data/frameworks";
 import {
   getMissedQuestions,
   hasCompletedAssessment,
@@ -68,6 +72,9 @@ const LOCAL_RECORD_KEY = "zedx_snapshot_cache_v2";
 
 // { html: { key, label, data }, css: {...}, ... }
 const DATA_MAP = Object.fromEntries(LANGUAGES.map((l) => [l.key, l]));
+const COURSE_MAP = Object.fromEntries(
+  [...LANGUAGES, ...FRAMEWORKS].map((course) => [course.key, course]),
+);
 
 function Root() {
   const { colors, isDark } = useTheme();
@@ -101,6 +108,14 @@ function Root() {
     navigate({ name: "intro", languageKey }, dir);
   }, [navigate]);
 
+  const goFrameworks = useCallback((languageKey, dir = "forward") => {
+    navigate({ name: "frameworks", languageKey }, dir);
+  }, [navigate]);
+
+  const goFrameworkDetail = useCallback((languageKey, frameworkKey, dir = "forward") => {
+    navigate({ name: "framework-detail", languageKey, frameworkKey }, dir);
+  }, [navigate]);
+
   const goLevels = useCallback((languageKey, dir = "forward") => {
     navigate({ name: "levels", languageKey }, dir);
   }, [navigate]);
@@ -115,14 +130,17 @@ function Root() {
     let topic = topicOrId;
 
     if (typeof topicOrId !== "object") {
-      const found = findTopic(languageKey, topicOrId);
-      if (!found) return;
+      const course = getCourse(languageKey);
+      const level = course?.data.levels?.find((item) =>
+        item.topics?.some((entry) => entry.id === topicOrId),
+      );
+      const found = level?.topics?.find((entry) => entry.id === topicOrId);
+      if (!found || !level) return;
 
       topic = {
-        ...found.topic,
-        _level: found.level,
-        _onComplete: () =>
-          saveProgress(languageKey, found.level, found.topic.id),
+        ...found,
+        _level: level.level,
+        _onComplete: () => saveProgress(languageKey, level.level, found.id),
       };
     }
 
@@ -244,7 +262,7 @@ function Root() {
   };
 
   let content = null;
-  const language = screen.languageKey ? DATA_MAP[screen.languageKey] : null;
+  const language = screen.languageKey ? COURSE_MAP[screen.languageKey] : null;
 
   if (screen.name === "home") {
     content = (
@@ -296,6 +314,28 @@ function Root() {
         onBack={() => handleNavigate("home", "back")}
         onHome={() => handleNavigate("home", "back")}
         onStart={() => handleStartLearning(language.key)}
+        onOpenFrameworks={() => goFrameworks(language.key)}
+      />
+    );
+  } else if (screen.name === "frameworks" && language) {
+    content = (
+      <FrameworksScreen
+        languageLabel={language.label}
+        onBack={() => goIntro(language.key, "back")}
+        onHome={() => handleNavigate("home", "back")}
+        onSelectFramework={(frameworkKey) =>
+          goFrameworkDetail(language.key, frameworkKey)
+        }
+      />
+    );
+  } else if (screen.name === "framework-detail" && language) {
+    content = (
+      <FrameworkDetailScreen
+        frameworkKey={screen.frameworkKey}
+        onBack={() => goFrameworks(language.key, "back")}
+        onJavaScript={() => goIntro(language.key, "back")}
+        onHome={() => handleNavigate("home", "back")}
+        onStartCourse={() => goLevels(screen.frameworkKey, "forward")}
       />
     );
   } else if (screen.name === "assessment" && language) {
@@ -314,7 +354,11 @@ function Root() {
         languageData={language.data}
         languageKey={language.key}
         languageLabel={language.label}
-        onBack={() => goIntro(language.key, "back")}
+        onBack={() =>
+          FRAMEWORK_MAP[language.key]
+            ? goFrameworkDetail("javascript", language.key, "back")
+            : goIntro(language.key, "back")
+        }
         onHome={() => handleNavigate("home", "back")}
         onOpenTopic={(topic) => goTopic(language.key, topic, "levels")}
         onOpenQuiz={(languageKey, levelId) =>
@@ -332,7 +376,11 @@ function Root() {
         backLabel={screen.from === "levels" ? "← Topics" : "← Back"}
         onBack={closeTopic}
         onHome={() => handleNavigate("home", "back")}
-        onIntro={() => goIntro(language.key, "back")}
+        onIntro={() =>
+          FRAMEWORK_MAP[language.key]
+            ? goFrameworkDetail("javascript", language.key, "back")
+            : goIntro(language.key, "back")
+        }
         onLevels={() => goLevels(language.key, "back")}
       />
     );
@@ -367,12 +415,16 @@ function Root() {
   // Learn or Search never means walking the Back stack. The assessment and
   // quiz keep the nav hidden: they are focused flows that confirm before exit.
   const showBottomNavigation =
-    isTabScreen || ["intro", "levels", "topic"].includes(screen.name);
+    isTabScreen ||
+    ["intro", "levels", "topic", "frameworks", "framework-detail"].includes(
+      screen.name,
+    );
   const screenTransitionKey = [
     screen.name,
     screen.languageKey || "",
     screen.levelId || "",
     screen.topic?.id || "",
+    screen.frameworkKey || "",
     screen.from || "",
   ].join(":");
 

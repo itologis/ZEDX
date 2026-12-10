@@ -43,7 +43,7 @@ export default function LevelsScreen({
 
   const languageName =
     languageLabel || languageData.intro?.title || languageKey.toUpperCase();
-  const swatch = colors.lang[languageKey];
+  const swatch = colors.lang[languageKey] || colors.lang.javascript;
 
   const loadProgress = useCallback(async (silent = false) => {
     try {

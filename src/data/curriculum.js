@@ -21,6 +21,9 @@ export const QUIZ_POOL_VERSIONS = Object.freeze({
   javascript: { L1: 2, L2: 3, L3: 2 },
   rust: { L1: 1, L2: 1, L3: 1 },
   sql: { L1: 2, L2: 3, L3: 2 },
+  react: { L1: 1, L2: 1, L3: 1 },
+  vue: { L1: 1, L2: 1, L3: 1 },
+  svelte: { L1: 1, L2: 1, L3: 1 },
 });
 
 export const ASSESSMENT_POOL_VERSION = 3;

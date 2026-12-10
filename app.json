@@ -25,7 +25,7 @@
       "package": "com.lumin0us.zedx"
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/zedx-favicon.png"
     },
     "plugins": [

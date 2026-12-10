@@ -2,10 +2,12 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import Breadcrumbs from "../components/Breadcrumbs";
 import Button from "../components/Button";
+import PressableScale from "../components/PressableScale";
 import FieldLabel from "../components/FieldLabel";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
 import { TYPO, useTheme } from "../theme";
+import { FRAMEWORKS } from "../data/frameworks";
 
 const countTopics = (data) =>
   data?.levels?.reduce((sum, level) => sum + (level.topics?.length || 0), 0) ||
@@ -19,6 +21,7 @@ export default function IntroScreen({
   onBack,
   onHome,
   onStart,
+  onOpenFrameworks,
 }) {
   const { colors } = useTheme();
   const swatch = colors.lang[languageKey];
@@ -94,6 +97,58 @@ export default function IntroScreen({
           </>
         ) : null}
 
+        {languageKey === "javascript" ? (
+          <>
+            <FieldLabel style={styles.frameworkLabel}>Learning paths</FieldLabel>
+            <PressableScale
+              accessibilityRole="button"
+              accessibilityLabel="Browse JavaScript frameworks and libraries"
+              accessibilityHint="Opens a separate directory of framework courses."
+              onPress={onOpenFrameworks}
+              style={[
+                styles.frameworkEntry,
+                { borderBottomColor: colors.rule },
+              ]}
+            >
+              <View style={styles.frameworkEntryCopy}>
+                <Text
+                  style={[
+                    TYPO.tiny,
+                    styles.frameworkEyebrow,
+                    { color: colors.muted },
+                  ]}
+                >
+                  02 / ECOSYSTEM
+                </Text>
+                <Text style={[TYPO.h2, { color: colors.ink }]}>
+                  Frameworks & Libraries
+                </Text>
+                <Text
+                  style={[
+                    TYPO.small,
+                    styles.frameworkDescription,
+                    { color: colors.body },
+                  ]}
+                >
+                  A separate set of courses for the tools built around JavaScript.
+                </Text>
+                <Text
+                  style={[
+                    TYPO.meta,
+                    styles.frameworkMeta,
+                    { color: colors.accent },
+                  ]}
+                >
+                  {String(FRAMEWORKS.length).padStart(2, "0")} courses available
+                </Text>
+              </View>
+              <Text style={[styles.frameworkArrow, { color: colors.ink }]}>
+                →
+              </Text>
+            </PressableScale>
+          </>
+        ) : null}
+
         <FieldLabel>Placement</FieldLabel>
         <Text style={[TYPO.small, styles.note, { color: colors.body }]}>
           A short quiz helps place you at the right starting level. You can
@@ -125,5 +180,17 @@ const styles = StyleSheet.create({
   useCaseText: { flex: 1 },
   note: { marginTop: 12, lineHeight: 21 },
   start: { marginTop: 28 },
+  frameworkLabel: { marginTop: 34 },
+  frameworkEntry: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  frameworkEntryCopy: { flex: 1, paddingRight: 16 },
+  frameworkEyebrow: { marginBottom: 8 },
+  frameworkDescription: { marginTop: 7, maxWidth: 360 },
+  frameworkMeta: { marginTop: 12 },
+  frameworkArrow: { fontSize: 26, lineHeight: 30, paddingHorizontal: 4 },
   errorWrap: { flex: 1, justifyContent: "center", padding: 24 },
 });
