@@ -41,6 +41,21 @@ export const RUST_LESSON_GUIDES = {
       0,
       "cargo check validates the code and types without producing the final executable, which makes it useful during development.",
     ),
+    guide(
+      "Edit the generated Rust source and distinguish it from the Cargo manifest.",
+      [
+        "Cargo creates [[src/main.rs]] for a new binary. This is where the program's functions and statements live. The manifest [[Cargo.toml]] has a different job: it records package information and dependencies that Cargo needs to build the project.",
+        "Keeping those roles separate makes a project easier to understand. Put Rust code in a .rs source file and package settings in Cargo.toml. As the project grows, source files can be split into modules without turning the manifest into a code file.",
+      ],
+      [
+        ["Find the entry source", "src/main.rs", "This is the default source file for a small Cargo binary. It contains Rust code that the compiler turns into the program."],
+        ["Keep package settings in the manifest", "[package]\\nname = \\"hello_rust\\"\\nversion = \\"0.1.0\\"\\nedition = \\"2024\\"", "Cargo.toml declares package metadata and configuration. It is not the place to paste fn main or other Rust statements."],
+      ],
+      "Where should the fn main() function for a new Cargo binary normally be written?",
+      ["Cargo.toml", "src/main.rs", "Cargo.lock"],
+      1,
+      "src/main.rs is the default Rust source file for a binary. Cargo.toml is the package manifest and Cargo.lock records resolved dependency versions.",
+    ),
   ],
   r2: [
     guide(
@@ -72,6 +87,21 @@ export const RUST_LESSON_GUIDES = {
       ["Creates a new binding with the same name", "Makes every variable mutable", "Changes a value without a new let"],
       0,
       "Shadowing uses let to create a new binding that reuses an existing name. It is different from reassigning a mutable binding.",
+    ),
+    guide(
+      "Explain lexical scope and ensure every local binding is initialised before it is read.",
+      [
+        "A binding is available in the block where it is declared and in nested blocks inside that scope. When the closing brace is reached, bindings declared only inside that block are no longer available. This prevents local names from leaking into unrelated code.",
+        "Rust also checks that a local variable receives a value before it is read. A binding may be declared before its assignment, but every possible path to a later read must initialise it first. The compiler catches paths that could use an uninitialised value.",
+      ],
+      [
+        ["Declare a binding for later initialisation", "let result;\\nresult = 42;", "The binding is declared first and receives a value before it is used. Rust can verify that the assignment happens on every path before the read."],
+        ["Keep block-local names inside their scope", "{ let temporary = 42; }", "temporary is only available inside the braces. Code after the block cannot refer to that name."],
+      ],
+      "Can code after a block use a variable declared only inside that block?",
+      ["Yes, all local variables are global", "No, the binding is out of scope", "Only when it is mutable"],
+      1,
+      "A binding declared inside a block is limited to that block and its nested scopes. It is no longer available after the closing brace.",
     ),
   ],
   r3: [
@@ -105,6 +135,21 @@ export const RUST_LESSON_GUIDES = {
       1,
       "Rust does not silently coerce a floating-point value into an integer. Use an explicit conversion and understand that a cast may discard the fractional part.",
     ),
+    guide(
+      "Compare tuples and fixed-size arrays and choose the collection that matches the data.",
+      [
+        "A tuple groups a fixed number of values that may have different types. Access its fields by position, such as [[person.0]]. The tuple's number of fields and their types are known at compile time.",
+        "An array stores a fixed number of values of one element type. Its length is part of its type, and it cannot grow like a Vec. Choose a tuple for a small group of differently typed values and an array for a fixed-size sequence of similar values.",
+      ],
+      [
+        ["Group different fields in a tuple", "let person = (\\"Ada\\", 36, true);\\nlet name = person.0;", "The tuple contains a string slice, an integer, and a boolean. The first field is accessed with .0."],
+        ["Declare a fixed-size array", "let scores: [i32; 3] = [80, 90, 95];", "The type says the array contains three i32 values. It cannot be resized with push like a vector."],
+      ],
+      "Which collection stores a fixed number of values that may have different types?",
+      ["Tuple", "Array", "Vec"],
+      0,
+      "A tuple can group values with different types. An array and a Vec each store elements of one element type, but a Vec can grow.",
+    ),
   ],
   r4: [
     guide(
@@ -136,6 +181,21 @@ export const RUST_LESSON_GUIDES = {
       ["||", "&&", "!="],
       0,
       "The double pipe operator means logical OR. It returns true when at least one side is true.",
+    ),
+    guide(
+      "Use compound assignment and distinguish value-producing expressions from assignment statements.",
+      [
+        "Compound assignment operators such as [[+=]], [[-=]], and [[*=]] update a mutable binding using its current value. They are convenient shorthand, but they still need a binding declared with [[mut]].",
+        "An expression produces a value, while a statement performs an action. Rust assignment is a statement rather than a value-producing expression, so use a separate comparison or calculation when another part of the program needs a result.",
+      ],
+      [
+        ["Update a mutable total", "let mut total = 10;\\ntotal += 5;", "The binding must be mutable because the compound assignment changes the value it holds."],
+        ["Store the result of a comparison", "let is_even = total % 2 == 0;", "The comparison produces a bool that can be stored or used in an if condition."],
+      ],
+      "What is required before using total += 1?",
+      ["total must be mutable", "total must be a String", "total must be declared as const"],
+      0,
+      "Compound assignment changes the current value, so the binding needs mut. A constant or immutable binding cannot be updated this way.",
     ),
   ],
   r5: [
@@ -169,6 +229,21 @@ export const RUST_LESSON_GUIDES = {
       0,
       "The final expression becomes the function's return value when it is not followed by a semicolon.",
     ),
+    guide(
+      "Return a tuple when one function needs to provide several related values.",
+      [
+        "A function returns one value, but that value can be a tuple. A tuple return is useful when a small operation naturally produces two or more related results and introducing a separate struct would add unnecessary ceremony.",
+        "The return type describes the shape of the tuple, including each field's type. The caller may destructure the returned tuple into separate bindings or store the whole tuple in one variable.",
+      ],
+      [
+        ["Declare a tuple return type", "fn dimensions(width: u32, height: u32) -> (u32, u32)", "The arrow introduces the return type. The parentheses describe a tuple with two u32 fields."],
+        ["Return and destructure the tuple", "let (w, h) = dimensions(640, 480);", "The caller receives both values and binds them to w and h in the same order."],
+      ],
+      "How can a Rust function return two related values?",
+      ["Return a tuple", "Write two return arrows", "Use a global variable"],
+      0,
+      "A tuple can hold multiple related values and be returned as one value. The caller can then destructure its fields.",
+    ),
   ],
   r6: [
     guide(
@@ -200,6 +275,21 @@ export const RUST_LESSON_GUIDES = {
       ["1..3", "1..=3", "1...3"],
       1,
       "The inclusive range operator ..= includes its right-hand endpoint. The ordinary .. range stops before that value.",
+    ),
+    guide(
+      "Control loop execution with break and continue, and understand how a loop can return a value.",
+      [
+        "[[break]] exits the current loop immediately. [[continue]] skips the remaining statements in the current pass and begins the next iteration. These controls are useful when a loop needs to react to a value it discovers inside its body.",
+        "A [[loop]] expression can return a value with break. This lets code search for a result and produce it directly, while for and while loops are generally used when iterating through values or checking a condition.",
+      ],
+      [
+        ["Skip one iteration", "if value == 3 { continue; }", "continue moves to the next pass without running the statements that follow it in the current iteration."],
+        ["Exit with a result", "let found = loop { if ready { break 42; } };", "break 42 ends the loop and makes 42 the value of the loop expression stored in found."],
+      ],
+      "Which keyword ends a loop immediately?",
+      ["break", "continue", "returning"],
+      0,
+      "break exits the current loop. continue skips the rest of the current pass but keeps the loop running.",
     ),
   ],
   r7: [
