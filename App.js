@@ -24,6 +24,8 @@ import {
 import AssessmentScreen from "./src/screens/AssessmentScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import IntroScreen from "./src/screens/IntroScreen";
+import FrameworksScreen from "./src/screens/FrameworksScreen";
+import FrameworkDetailScreen from "./src/screens/FrameworkDetailScreen";
 import LevelsScreen from "./src/screens/LevelsScreen";
 import QuizScreen from "./src/screens/QuizScreen";
 import QuizzesScreen from "./src/screens/QuizzesScreen";
@@ -99,6 +101,14 @@ function Root() {
 
   const goIntro = useCallback((languageKey, dir = "forward") => {
     navigate({ name: "intro", languageKey }, dir);
+  }, [navigate]);
+
+  const goFrameworks = useCallback((languageKey, dir = "forward") => {
+    navigate({ name: "frameworks", languageKey }, dir);
+  }, [navigate]);
+
+  const goFrameworkDetail = useCallback((languageKey, frameworkKey) => {
+    navigate({ name: "framework-detail", languageKey, frameworkKey }, "forward");
   }, [navigate]);
 
   const goLevels = useCallback((languageKey, dir = "forward") => {
@@ -296,6 +306,26 @@ function Root() {
         onBack={() => handleNavigate("home", "back")}
         onHome={() => handleNavigate("home", "back")}
         onStart={() => handleStartLearning(language.key)}
+        onOpenFrameworks={() => goFrameworks(language.key)}
+      />
+    );
+  } else if (screen.name === "frameworks" && language) {
+    content = (
+      <FrameworksScreen
+        languageLabel={language.label}
+        onBack={() => goIntro(language.key, "back")}
+        onHome={() => handleNavigate("home", "back")}
+        onSelectFramework={(frameworkKey) =>
+          goFrameworkDetail(language.key, frameworkKey)
+        }
+      />
+    );
+  } else if (screen.name === "framework-detail" && language) {
+    content = (
+      <FrameworkDetailScreen
+        frameworkKey={screen.frameworkKey}
+        onBack={() => goFrameworks(language.key, "back")}
+        onHome={() => handleNavigate("home", "back")}
       />
     );
   } else if (screen.name === "assessment" && language) {
@@ -367,12 +397,16 @@ function Root() {
   // Learn or Search never means walking the Back stack. The assessment and
   // quiz keep the nav hidden: they are focused flows that confirm before exit.
   const showBottomNavigation =
-    isTabScreen || ["intro", "levels", "topic"].includes(screen.name);
+    isTabScreen ||
+    ["intro", "levels", "topic", "frameworks", "framework-detail"].includes(
+      screen.name,
+    );
   const screenTransitionKey = [
     screen.name,
     screen.languageKey || "",
     screen.levelId || "",
     screen.topic?.id || "",
+    screen.frameworkKey || "",
     screen.from || "",
   ].join(":");
 
