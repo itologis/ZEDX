@@ -13,7 +13,7 @@ import OptionRow from "../components/OptionRow";
 import Screen from "../components/Screen";
 import TopBar from "../components/TopBar";
 import { saveAssessmentResult } from "../data/progress";
-import { QUIZZES } from "../data/quiz";
+import { getPassingScore, QUIZZES } from "../data/quiz";
 import { TYPO, useTheme } from "../theme";
 import { confirmAction } from "../utils/confirm";
 
@@ -104,7 +104,7 @@ export default function AssessmentScreen({
       ).length;
       const total = levelQuestions.length;
       const quizData = QUIZZES[languageKey]?.[level.level];
-      const passingScore = quizData?.passingScore || Math.ceil(total * 0.6);
+      const passingScore = quizData?.passingScore ?? getPassingScore(total);
 
       levelResults[level.level] = {
         score,
