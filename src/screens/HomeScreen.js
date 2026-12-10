@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-nati
 
 import ContinueStrip from "../components/ContinueStrip";
 import FadeIn from "../components/FadeIn";
+import PressableScale from "../components/PressableScale";
 import IndexRow from "../components/IndexRow";
 import Screen from "../components/Screen";
 import SectionHead from "../components/SectionHead";
@@ -11,7 +12,7 @@ import TopBar from "../components/TopBar";
 import { LANGUAGES, getCourse } from "../data/languages";
 import { getLastTopic, getProgress } from "../data/progress";
 import { MAX_STAGGERED, STAGGER } from "../motion";
-import { TYPO, useTheme } from "../theme";
+import { FONTS, TYPO, useTheme } from "../theme";
 
 const levelsLabel = (data) => {
   const count = data.levels.length;
@@ -78,7 +79,7 @@ const findResume = async () => {
   return null;
 };
 
-export default function HomeScreen({ onSelectLanguage, onOpenTopic }) {
+export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenWebWorkshop, onOpenSQLStudio }) {
   const { colors } = useTheme();
   const [percents, setPercents] = useState({});
   const [resume, setResume] = useState(null);
@@ -144,6 +145,52 @@ export default function HomeScreen({ onSelectLanguage, onOpenTopic }) {
             The library you would need
           </Text>
         </View>
+
+        <SectionHead left="Workshops" right="02 tools" />
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Open Web Workshop"
+          onPress={onOpenWebWorkshop}
+          style={[
+            styles.workshopRow,
+            { borderBottomColor: colors.rule },
+          ]}
+        >
+          <View style={styles.workshopCopy}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              01 / WEB WORKSHOP
+            </Text>
+            <Text style={[TYPO.item, styles.workshopTitle, { color: colors.ink }]}>
+              Build a web page
+            </Text>
+            <Text style={[TYPO.small, { color: colors.muted }]}>
+              Edit HTML, CSS and JavaScript, then run your page preview.
+            </Text>
+          </View>
+          <Text style={[styles.workshopArrow, { color: colors.accent }]}>→</Text>
+        </PressableScale>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Open SQL Studio"
+          onPress={onOpenSQLStudio}
+          style={[
+            styles.workshopRow,
+            { borderBottomColor: colors.rule },
+          ]}
+        >
+          <View style={styles.workshopCopy}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>
+              03 / SQL STUDIO
+            </Text>
+            <Text style={[TYPO.item, styles.workshopTitle, { color: colors.ink }]}>
+              Query a real database
+            </Text>
+            <Text style={[TYPO.small, { color: colors.muted }]}>
+              Run SQL against a local SQLite database.
+            </Text>
+          </View>
+          <Text style={[styles.workshopArrow, { color: colors.accent }]}>→</Text>
+        </PressableScale>
 
         <SectionHead
           left="Index"
@@ -218,7 +265,23 @@ const styles = StyleSheet.create({
     // The nav is a sibling below the scroll area; keep the last row clear of it.
     paddingBottom: 48,
   },
-  masthead: { paddingTop: 26, paddingBottom: 26 },
+  masthead: { paddingTop: 26, paddingBottom: 24 },
+  workshopRow: {
+    minHeight: 82,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  workshopCopy: { flex: 1, gap: 4 },
+  workshopTitle: { marginTop: 2 },
+  workshopArrow: {
+    fontFamily: FONTS.mono,
+    fontSize: 22,
+    paddingHorizontal: 8,
+  },
   title: { marginTop: 12 },
   subtitle: { marginTop: 10 },
   lede: { marginTop: 14, maxWidth: 330 },

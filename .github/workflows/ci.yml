@@ -44,3 +44,6 @@ jobs:
 
       - name: Check progress migrations
         run: npm run check:migration
+
+      - name: Check workshop SQL validation
+        run: npm run check:workshops

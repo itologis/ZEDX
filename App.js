@@ -33,6 +33,8 @@ import QuizzesScreen from "./src/screens/QuizzesScreen";
 import SavedScreen from "./src/screens/SavedScreen";
 import SearchScreen from "./src/screens/SearchScreen";
 import TopicScreen from "./src/screens/TopicScreen";
+import SQLStudioScreen from "./src/screens/SQLStudioScreen";
+import WebWorkshopScreen from "./src/screens/WebWorkshopScreen";
 
 import BottomNav from "./src/components/BottomNav";
 import FadeIn from "./src/components/FadeIn";
@@ -271,7 +273,17 @@ function Root() {
         onOpenTopic={(languageKey, topicId) =>
           goTopic(languageKey, topicId, "home")
         }
+        onOpenWebWorkshop={() => navigate({ name: "web-workshop" }, "forward")}
+        onOpenSQLStudio={() => navigate({ name: "sql-studio" }, "forward")}
       />
+    );
+  } else if (screen.name === "web-workshop") {
+    content = (
+      <WebWorkshopScreen onBack={() => handleNavigate("home", "back")} />
+    );
+  } else if (screen.name === "sql-studio") {
+    content = (
+      <SQLStudioScreen onBack={() => handleNavigate("home", "back")} />
     );
   } else if (screen.name === "search") {
     content = (
@@ -416,7 +428,7 @@ function Root() {
   // quiz keep the nav hidden: they are focused flows that confirm before exit.
   const showBottomNavigation =
     isTabScreen ||
-    ["intro", "levels", "topic", "frameworks", "framework-detail"].includes(
+    ["intro", "levels", "topic", "frameworks", "framework-detail", "web-workshop", "sql-studio"].includes(
       screen.name,
     );
   const screenTransitionKey = [
