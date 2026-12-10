@@ -38,7 +38,7 @@ require.cache[asyncStoragePath] = {
 const { LANGUAGES } = require("../src/data/languages");
 const { LESSONS, LESSON_GUIDES, getLessons } = require("../src/data/lessons");
 const { PRACTICE } = require("../src/data/practice");
-const { getAllQuestions, QUIZZES } = require("../src/data/quiz");
+const { getAllQuestions, getPassingScore, QUIZZES } = require("../src/data/quiz");
 const { BEGINNER_TOPIC_MOVES } = require("../src/data/curriculum");
 const { parseInlineCode } = require("../src/utils/inlineCode");
 const {
@@ -49,6 +49,23 @@ const {
   savePracticeDone,
   saveQuizPassed,
 } = require("../src/data/progress");
+
+
+for (const [questionCount, expected] of [
+  [1, 1],
+  [2, 2],
+  [3, 2],
+  [4, 3],
+  [5, 4],
+  [8, 6],
+  [10, 7],
+]) {
+  assert.equal(
+    getPassingScore(questionCount),
+    expected,
+    `A quiz with ${questionCount} questions must use the two-thirds passing rule`,
+  );
+}
 
 async function checkContentCoverage() {
   const languageKeys = new Set(LANGUAGES.map(({ key }) => key));
@@ -113,7 +130,7 @@ async function checkContentCoverage() {
 
       assert.equal(
         quiz.passingScore,
-        Math.ceil(quiz.questions.length * 2 / 3),
+        getPassingScore(quiz.questions.length),
         language.key + " " + level.level + " must use the two-thirds passing rule",
       );
 
