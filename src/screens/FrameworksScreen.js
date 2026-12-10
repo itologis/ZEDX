@@ -125,7 +125,12 @@ export default function FrameworksScreen({
 
         <FieldLabel style={styles.section}>How the paths fit</FieldLabel>
         <View style={styles.steps}>
-          <View style={styles.step}>
+          <View
+            style={[
+              styles.step,
+              { borderBottomColor: colors.rule },
+            ]}
+          >
             <Text style={[TYPO.tiny, { color: colors.muted }]}>01</Text>
             <View style={styles.stepCopy}>
               <Text style={[TYPO.item, { color: colors.ink }]}>
@@ -136,7 +141,12 @@ export default function FrameworksScreen({
               </Text>
             </View>
           </View>
-          <View style={styles.step}>
+          <View
+            style={[
+              styles.step,
+              { borderBottomColor: colors.rule },
+            ]}
+          >
             <Text style={[TYPO.tiny, { color: colors.muted }]}>02</Text>
             <View style={styles.stepCopy}>
               <Text style={[TYPO.item, { color: colors.ink }]}>
@@ -147,7 +157,12 @@ export default function FrameworksScreen({
               </Text>
             </View>
           </View>
-          <View style={styles.step}>
+          <View
+            style={[
+              styles.step,
+              { borderBottomColor: colors.rule },
+            ]}
+          >
             <Text style={[TYPO.tiny, { color: colors.muted }]}>03</Text>
             <View style={styles.stepCopy}>
               <Text style={[TYPO.item, { color: colors.ink }]}>
