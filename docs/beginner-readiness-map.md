@@ -30,7 +30,7 @@ By the end of L1, a learner should be able to:
 
 ## Approved L1 order and promotions
 
-The following is the proposed final Beginner order. Existing topic IDs are deliberately preserved. These are the topics to promote from L2 to L1 before any catalog changes are made.
+The following is the current Beginner order. Existing promoted topic IDs are preserved in the established tracks. Rust is a new track with its own Beginner sequence and no legacy PHP progress migration.
 
 | Track | Ordered L1 topics | Promotions from L2 |
 |---|---|---|
@@ -39,10 +39,10 @@ The following is the proposed final Beginner order. Existing topic IDs are delib
 | Java | j1 Hello World → j2 Variables → j17 Operators & Expressions → j16 Algorithms, Flowcharts & Pseudocode → j18 Console Input & Output → j4 If Statements → j5 Loops → j3 Methods → j10 Arrays | j10, j16, j17, j18 |
 | Python | p1 Hello World → p2 Variables → p16 Operators & Expressions → p17 Input & Output → p3 If Statements → p4 Loops → p5 Functions → p6 Lists → p18 String Methods & Text Processing | p6, p16, p17, p18 |
 | JavaScript | js1 Hello World → js2 Variables → js3 Data Types → js17 Operators & Expressions → js4 If Statements → js5 Loops → js6 Functions → js8 Arrays → js9 Objects | js6, js8, js9, js17 |
-| PHP | php1 Hello World → php2 Variables → php16 Operators & Expressions → php3 If Statements → php4 Loops → php5 Functions → php6 Arrays → php8 String Functions | php6, php8, php16 |
+| Rust | r1 Hello World & Cargo → r2 Variables & Mutability → r3 Primitive Data Types → r4 Operators & Expressions → r5 Functions & Return Values → r6 Conditionals & Loops → r7 Ownership & Move Semantics → r8 References & Borrowing → r9 Strings & Vectors | New track; no legacy progress promotions |
 | SQL | sql6 CREATE TABLE → sql4 INSERT → sql1 SELECT → sql2 WHERE → sql3 ORDER BY & LIMIT → sql5 UPDATE & DELETE | sql6 |
 
-This promotes 23 existing topics: HTML 5, CSS 2, Java 4, Python 4, JavaScript 4, PHP 3, and SQL 1. It produces L1 topic counts of 10, 7, 9, 9, 9, 8, and 6 respectively. The counts are a result of prerequisite coverage, not a target.
+This promotes 20 existing topics across the six established tracks: HTML 5, CSS 2, Java 4, Python 4, JavaScript 4, and SQL 1. Rust is a new track with nine Beginner topics rather than a migration of PHP topics. The resulting L1 counts are 10, 7, 9, 9, 9, 9, and 6 respectively. The counts are a result of prerequisite coverage, not a target.
 
 ## Explicit level-boundary decisions
 
@@ -80,13 +80,11 @@ Promote functions, arrays, objects, and operators. L1 covers function declaratio
 
 Keep arrow functions, deeper array methods, classes, destructuring, spread/rest, promises, async/await, modules, DOM/events, JSON, storage, event loop, workers, and WebSockets in L2/L3.
 
-### PHP
+### Rust
 
-Promote indexed arrays, core string operations, and operators. These foundations support associative arrays and later request-handling work.
+Teach ownership, moves, shared references, mutable borrowing, strings, and vectors in Beginner. These ideas are Rust's core memory and collection foundations, and learners need them before working with structs, enums, and larger programs.
 
-Keep php9 Forms ($_GET & $_POST) in L2. It is the first server/web bridge: request methods, superglobals, input validation, and safe output escaping are introduced there. Those concepts are not prerequisites for the other L2 foundations. L1 must, however, prepare learners with arrays, strings, comparisons, and the null-coalescing operator so php9 can build on known language constructs.
-
-Keep associative arrays, forms/request data, include/require, constants/scope, cookies/headers, JSON, filesystem, Composer, APIs, classes, exceptions, PDO, sessions, and authentication in L2/L3.
+Keep lifetimes, smart pointers, concurrency, asynchronous runtimes, buffered file I/O, and deeper testing workflows in Intermediate and Advanced. Introduce traits, generics, modules, and Result/Option in Intermediate, where learners already have the syntax and ownership foundations needed to use them.
 
 ### SQL
 
@@ -103,13 +101,13 @@ The existing ZEDX model remains:
 - Every topic has one practice exercise.
 - Every L1 lesson has a guided walkthrough with at least two or three concrete steps and a retrieval check.
 
-The 23 promoted topics add 69 guided lesson entries to the existing 105. The completed Beginner curriculum now has 174 guided lesson entries across all 58 L1 topics.
+The 20 promoted topics across the six established tracks add 60 guided lesson entries. With Rust's nine Beginner topics, the current Beginner curriculum has 177 guided lesson entries across all 59 L1 topics.
 
 The promoted lessons were reviewed and revised for Beginner scope. Keep these boundaries in future edits:
 - CSS box model and display lessons should explain basic boxes, normal flow, block/inline/inline-block, and hiding content without requiring advanced layout knowledge.
 - Java arrays and Scanner should begin with creation, indexing, basic input, and output; avoid making edge cases the first explanation.
 - JavaScript functions and objects should teach declarations/calls, parameters/returns, object literals, and property access; closures, optional chaining, and advanced mutation/copy behavior belong in later levels.
-- PHP strings should begin with concatenation and common text operations; multibyte details can be introduced as a caution rather than the main learning objective.
+- Rust ownership and borrowing should be taught with small concrete examples before introducing lifetimes, smart pointers, or concurrency.
 - SQL CREATE TABLE should teach a small, comprehensible table before discussing dialect-specific identity syntax or complex relationships.
 
 ## Quiz and placement assessment plan
@@ -163,6 +161,6 @@ The migration is connected to normal progress reads and was completed before the
 7. Update README and curriculum documentation to reflect the final structure.
 8. Run lint, content coverage, answer-feedback, syntax, migration, quiz-version, and diff checks.
 
-Optional future coverage opportunities identified in the independent review include HTML accessibility/ARIA and responsive images; CSS specificity and cascade; Java string handling and testing; JavaScript error handling and fetch/HTTP; PHP date/time; and SQL NULL semantics and data types. These are possible future additions, not confirmed defects in the current curriculum.
+Optional future coverage opportunities identified in the independent review include HTML accessibility/ARIA and responsive images; CSS specificity and cascade; Java string handling and testing; JavaScript error handling and fetch/HTTP; Rust unsafe-code boundaries and ecosystem-specific async patterns; and SQL NULL semantics and data types. These are possible future additions, not confirmed defects in the current curriculum.
 
 Do not push or merge until the full change set has been reviewed.

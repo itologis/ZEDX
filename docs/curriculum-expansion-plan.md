@@ -88,20 +88,35 @@ The strengthened SHS rollout is phased. DepEd states that Grade 12 learners in n
 - Event Loop & Microtasks
 - Web Workers & WebSockets
 
-### PHP (8)
-**Beginner after prerequisite promotion**
+### Rust (23)
+**Beginner**
+- Hello World & Cargo
+- Variables & Mutability
+- Primitive Data Types
 - Operators & Expressions
+- Functions & Return Values
+- Conditionals & Loops
+- Ownership & Move Semantics
+- References & Borrowing
+- Strings & Vectors
 
 **Intermediate**
-- Constants & Scope
-- Cookies & HTTP Headers
-- JSON Encoding & Decoding
+- Structs & Methods
+- Enums & Pattern Matching
+- Collections & Hash Maps
+- Option & Result
+- Modules & Visibility
+- Traits & Shared Behavior
+- Generics & Type Parameters
 
 **Advanced**
-- Filesystem Operations & Uploads
-- Namespaces & Composer
-- REST API Endpoints
-- Authentication & Password Hashing
+- Lifetimes & Borrowed Data
+- Closures & Iterators
+- Smart Pointers
+- Concurrency & Shared State
+- Async & Futures
+- File I/O & Error Propagation
+- Testing, Cargo & Crates
 
 ### SQL (8)
 **Intermediate**
@@ -122,21 +137,21 @@ The strengthened SHS rollout is phased. DepEd states that Grade 12 learners in n
 - Every new topic has one practice exercise.
 - Every Beginner topic has a topic-tagged L1 question; every Intermediate topic has topic-tagged L2 coverage. Each L2 pool contains eight questions per language, and passing scores use the two-thirds rule.
 - Run `npm run check:content`, `npm run check:answers`, lint, and `git diff --check` before review.
-- Keep this work on `feat/curriculum-expansion`; do not push or merge until the user reviews the changes.
+- Keep this work on `feature/replace-php-with-rust`; review the pull request and CI results before merging.
 
 
 ## Final implementation status
 
-The expansion adds 58 topics across the seven tracks. The final catalog contains **166 topics, 498 lesson chapters, and 166 practice exercises**.
+The expanded catalog contains **166 topics, 498 lesson chapters, and 166 practice exercises** across seven tracks, with Rust replacing PHP.
 
 The final level distribution is:
-- Beginner: 58 topics.
-- Intermediate: 42 topics.
-- Advanced: 66 topics.
+- Beginner: 59 topics.
+- Intermediate: 43 topics.
+- Advanced: 64 topics.
 
 Twenty-three existing or newly added foundational topics were promoted into Beginner, retaining their original topic IDs. The final order is documented in docs/beginner-readiness-map.md.
 
-All 58 Beginner topics now have three guided lesson entries each, for **174 guided lesson entries**. Each language has one self-directed capstone brief in the final Beginner lesson. Capstones show a task, deliverable, acceptance criteria, and a self-check; they are not automatically graded or tracked as completed.
+All 59 Beginner topics now have three guided lesson entries each, for **177 guided lesson entries**. Each language has one self-directed capstone brief in the final Beginner lesson. Capstones show a task, deliverable, acceptance criteria, and a self-check; they are not automatically graded or tracked as completed.
 
 The shared quiz registry is the sole quiz source. Beginner and Intermediate questions carry topic IDs so coverage can be checked against the catalog. Intermediate pools contain eight questions per language. Quiz pools and scored placement results are versioned.
 
@@ -157,10 +172,10 @@ Validation completed successfully:
 - JavaScript syntax checks for data and test files
 - git diff --check
 
-The changes remain uncommitted on feat/curriculum-expansion. Nothing has been pushed or merged.
+The Rust curriculum replacement is prepared on `feature/replace-php-with-rust` for review. Nothing has been merged.
 
 ## Beginner readiness follow-up
 
-The readiness map has been implemented. It records the exact Beginner sequence and remaining level boundaries, including why CSS combinators and PHP form/request handling remain Intermediate. It also records the quiz, capstone, and saved-data migration decisions.
+The readiness map has been implemented. It records the exact Beginner sequence and remaining level boundaries, including why CSS combinators remain Intermediate and Rust ownership and borrowing are introduced in Beginner. It also records the quiz, capstone, and saved-data migration decisions.
 
 See docs/beginner-readiness-map.md for the detailed topic order, teaching outcomes, question-pool policy, and migration behavior.

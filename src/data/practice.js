@@ -235,7 +235,7 @@ export const PRACTICE = {
     `System.out.____("Hello, World!");`,
     `println`,
     [`log`, `echo`],
-    `println prints text followed by a newline. log is JavaScript and echo is PHP.`,
+    `println prints text followed by a newline. console.log() is JavaScript console output; echo is not JavaScript syntax.`,
   ),
   j2: p(
     `Which type holds true or false?`,
@@ -556,113 +556,168 @@ export const PRACTICE = {
     [`object`, `def`],
     `class defines the blueprint, and new Person(...) creates instances from it. def is Python.`,
   ),
-  // ---------------- PHP ----------------
-  php1: p(
-    `Which tag opens a block of PHP code?`,
-    `____\n  echo "Hello, World!";\n?>`,
-    `<?php`,
-    [`<php>`, `<%php`],
-    `PHP code starts with <?php and ends with ?>.`,
+  // ---------------- RUST ----------------
+  r1: p(
+    "Which function is the entry point of a Rust binary?",
+    "fn ____() {\n    println!(\"Hello, world!\");\n}",
+    "main",
+    ["start", "run"],
+    "A standard Rust binary begins execution in fn main().",
   ),
-  php2: p(
-    `Which symbol starts every PHP variable?`,
-    `____name = "John";\necho "Hello, $name";`,
-    `$`,
-    [`@`, `#`],
-    `Every PHP variable name begins with a dollar sign.`,
+  r2: p(
+    "Which keyword makes a Rust binding mutable?",
+    "let ____ count = 0;",
+    "mut",
+    ["var", "change"],
+    "Rust bindings are immutable by default. Add mut when the value needs to change.",
   ),
-  php3: p(
-    `Which keyword adds a second condition after if?`,
-    `if ($score >= 90) {\n  echo "Excellent";\n} ____ ($score >= 70) {\n  echo "Pass";\n}`,
-    `elseif`,
-    [`elif`, `otherwise`],
-    `PHP uses elseif (or else if). elif is Python.`,
+  r3: p(
+    "Which type stores a true or false value?",
+    "let ready: ____ = true;",
+    "bool",
+    ["char", "u8"],
+    "bool stores either true or false. char stores one Unicode scalar value and u8 stores an unsigned integer.",
   ),
-  php4: p(
-    `Complete a loop that counts 0 to 4.`,
-    `for ($i = 0; $i < 5; ____) {\n  echo $i;\n}`,
-    `$i++`,
-    [`i++`, `$i--`],
-    `$i++ adds 1 each loop. Variables always need the $ sign, and $i-- would count down and never reach 5.`,
+  r4: p(
+    "Which operator checks whether two values are equal?",
+    "let same = score ____ 10;",
+    "==",
+    ["=", "=>"],
+    "The double equals operator compares values. A single equals sign assigns a value.",
   ),
-  php5: p(
-    `Which keyword sends a value back from a function?`,
-    `function add($a, $b) {\n  ____ $a + $b;\n}`,
-    `return`,
-    [`echo`, `give`],
-    `return ends the function and sends a value back to the caller. echo only prints a value, and give is not a PHP keyword.`,
+  r5: p(
+    "Which keyword declares a Rust function?",
+    "____ greet(name: &str) { println!(\"Hello, {name}\"); }",
+    "fn",
+    ["func", "function"],
+    "Rust uses fn to declare functions, followed by typed parameters and a function body.",
   ),
-  php6: p(
-    `How do you add an item to the end of an array?`,
-    `$fruits = ["apple", "banana"];\n$fruits____ = "grape";`,
-    `[]`,
-    [`()`, `{}`],
-    `Empty square brackets add a new item to the end of an array.`,
+  r6: p(
+    "Which range includes the ending value 5?",
+    "for number in 1____5 { println!(\"{number}\"); }",
+    "..=",
+    ["..", "..."],
+    "The inclusive range operator ..= includes its right endpoint. The range 1..5 stops before 5.",
   ),
-  php7: p(
-    `Which operator links a key to its value?`,
-    `$person = ["name" ____ "John"];`,
-    `=>`,
-    [`->`, `::`],
-    `=> links a key to its value in an array. -> reaches object members and :: reaches static members.`,
+  r7: p(
+    "What normally happens when a String is assigned to another binding?",
+    "let first = String::from(\"hello\");\nlet second = ____;",
+    "first",
+    ["copy(first)", "borrow(first)"],
+    "Assigning a String by value moves ownership to the new binding. The old binding can no longer use that String.",
   ),
-  php8: p(
-    `Which operator joins two strings?`,
-    `echo "Hello, " ____ "John";`,
-    `.`,
-    [`+`, `&`],
-    `The dot joins strings in PHP. The + operator is only for numbers.`,
+  r8: p(
+    "Which expression creates a shared reference?",
+    "let borrowed = ____value;",
+    "&",
+    ["&mut", "*"],
+    "The ampersand creates a shared borrow. &mut creates an exclusive mutable reference.",
   ),
-  php9: p(
-    `Which superglobal holds data from a POST form?`,
-    `$username = ____["username"];`,
-    `$_POST`,
-    [`$_GET`, `$_FORM`],
-    `$_POST holds data sent with method="post". $_GET holds URL parameters, and $_FORM does not exist.`,
+  r9: p(
+    "Which collection stores a growable sequence of values?",
+    "let mut scores = ____![80, 90];",
+    "vec",
+    ["array", "list"],
+    "The vec! macro creates a Vec, Rust's growable vector collection.",
   ),
-  php10: p(
-    `Which keyword stops the script if the file is missing?`,
-    `____ "config.php";`,
-    `require`,
-    [`include`, `import`],
-    `require stops the script with a fatal error if the file is missing. include only gives a warning, and import is not a PHP keyword.`,
+  r10: p(
+    "Which keyword groups named fields into a custom type?",
+    "____ User { name: String, active: bool }",
+    "struct",
+    ["class", "record"],
+    "struct defines a custom type with named fields. impl blocks can add methods to it.",
   ),
-  php11: p(
-    `How do you refer to the current object inside a method?`,
-    `class Person {\n  public $name = "Alice";\n\n  public function greet() {\n    return "Hi, " . ____->name;\n  }\n}`,
-    `$this`,
-    [`this`, `self`],
-    `$this refers to the current object. Without the $ sign it is not valid, and self is used for static members.`,
+  r11: p(
+    "Which expression handles every possible enum variant?",
+    "____ status { Status::Ready => {}, Status::Waiting => {} }",
+    "match",
+    ["switch", "select"],
+    "match checks patterns and must cover every possible variant unless a wildcard arm handles the rest.",
   ),
-  php12: p(
-    `Which keyword inherits from a parent class?`,
-    `class Dog ____ Animal {\n}`,
-    `extends`,
-    [`implements`, `inherits`],
-    `extends inherits from a parent class. implements is for interfaces, and inherits is not a PHP keyword.`,
+  r12: p(
+    "Which standard collection stores key-value pairs?",
+    "use std::collections::____;",
+    "HashMap",
+    ["HashSet", "VecMap"],
+    "HashMap stores values under keys and provides lookup through methods such as get.",
   ),
-  php13: p(
-    `Which block handles the exception?`,
-    `try {\n  echo divide(10, 0);\n} ____ (Exception $e) {\n  echo $e->getMessage();\n}`,
-    `catch`,
-    [`except`, `handle`],
-    `PHP handles exceptions with catch. except is Python.`,
+  r13: p(
+    "Which Result variant represents a successful value?",
+    "let outcome: Result<i32, &str> = ____ (42);",
+    "Ok",
+    ["Some", "Pass"],
+    "Ok contains a successful Result value. Err contains an error, while Some belongs to Option.",
   ),
-  php14: p(
-    `Which method creates a prepared statement?`,
-    `$stmt = $pdo->____("SELECT * FROM users WHERE id = ?");\n$stmt->execute([$id]);`,
-    `prepare`,
-    [`query`, `exec`],
-    `prepare() creates a prepared statement that you run with execute(). query() and exec() run SQL immediately, so they cannot take bound values safely.`,
+  r14: p(
+    "Which keyword makes a module item public?",
+    "mod account { ____ fn open() {} }",
+    "pub",
+    ["public", "export"],
+    "Rust uses pub to expose an item outside its current private module boundary.",
   ),
-  php15: p(
-    `Which function starts a session?`,
-    `____();\n$_SESSION["user"] = "Alice";`,
-    `session_start`,
-    [`session_open`, `start_session`],
-    `session_start() creates or resumes a session and must be called before any output is sent.`,
+  r15: p(
+    "Which keyword declares shared behavior that types can implement?",
+    "____ Describe { fn describe(&self) -> String; }",
+    "trait",
+    ["interface", "protocol"],
+    "A trait declares behavior. Types implement it with an impl Trait for Type block.",
   ),
-
+  r16: p(
+    "Which syntax introduces a generic type parameter?",
+    "fn first<____>(items: &[T]) -> Option<&T> { items.first() }",
+    "T",
+    ["type", "generic"],
+    "A name such as T is used as a generic type parameter and is resolved to a concrete type at compile time.",
+  ),
+  r17: p(
+    "What does a lifetime annotation describe?",
+    "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str",
+    "how references are related in scope",
+    ["how long a variable is stored on disk", "how many references are allocated"],
+    "Lifetime annotations describe relationships between borrows so the compiler can check that references remain valid.",
+  ),
+  r18: p(
+    "Which iterator method transforms each item?",
+    "values.iter().____(|value| value * 2)",
+    "map",
+    ["filter", "collect"],
+    "map transforms each item. filter keeps items that match a condition, and collect builds a collection from an iterator.",
+  ),
+  r19: p(
+    "Which smart pointer provides single ownership of a heap allocation?",
+    "let value = ____::new(5);",
+    "Box",
+    ["Rc", "Arc"],
+    "Box owns a heap-allocated value. Rc and Arc provide shared ownership with reference counting.",
+  ),
+  r20: p(
+    "Which type provides shared ownership that can cross thread boundaries?",
+    "use std::sync::____;",
+    "Arc",
+    ["Rc", "Cell"],
+    "Arc uses atomic reference counting and is suitable for shared ownership across threads. Rc is not thread-safe.",
+  ),
+  r21: p(
+    "What does an async function return?",
+    "An async function returns a ____.",
+    "Future",
+    ["Thread", "Mutex"],
+    "An async function returns a Future. An executor or async runtime polls the future to make progress.",
+  ),
+  r22: p(
+    "Which operator propagates an error from a Result-returning function?",
+    "let text = std::fs::read_to_string(\"notes.txt\")____;",
+    "?",
+    ["!", "->"],
+    "The question mark operator returns an error to the caller when the function's return type supports that error.",
+  ),
+  r23: p(
+    "Which Cargo command runs a project's tests?",
+    "cargo ____",
+    "test",
+    ["check", "fmt"],
+    "cargo test compiles and runs the project's tests. cargo check validates code, while cargo fmt formats source files.",
+  ),
   // ---------------- SQL ----------------
   sql1: p(
     `Which keyword retrieves data from a table?`,
@@ -1189,86 +1244,6 @@ export const PRACTICE = {
     "BackgroundTask"
   ],
   "why": "The Worker constructor creates a dedicated worker from a script URL."
-},
-  "php16": {
-  "q": "Which operator joins two PHP strings?",
-  "code": "$name = \"Ada\" ____ \" Lovelace\";",
-  "a": ".",
-  "w": [
-    "+",
-    "&"
-  ],
-  "why": "The dot operator concatenates strings in PHP."
-},
-  "php17": {
-  "q": "Which keyword declares a class constant in PHP?",
-  "code": "class Config { public ____ VERSION = \"1.0\"; }",
-  "a": "const",
-  "w": [
-    "let",
-    "static"
-  ],
-  "why": "const declares a class constant that is accessed with the scope resolution operator."
-},
-  "php18": {
-  "q": "Which PHP function sends an HTTP response header?",
-  "code": "____(\"Content-Type: application/json\");",
-  "a": "header",
-  "w": [
-    "cookie",
-    "response"
-  ],
-  "why": "header() sends a response header when called before output is sent."
-},
-  "php19": {
-  "q": "Which function converts a PHP value into JSON text?",
-  "code": "$json = ____( $data );",
-  "a": "json_encode",
-  "w": [
-    "json_parse",
-    "json_string"
-  ],
-  "why": "json_encode() serializes PHP values as a JSON string."
-},
-  "php20": {
-  "q": "Which function reads an entire file into a string?",
-  "code": "$text = ____(\"notes.txt\");",
-  "a": "file_get_contents",
-  "w": [
-    "file_read",
-    "read_file"
-  ],
-  "why": "file_get_contents() reads a file and returns its contents as a string."
-},
-  "php21": {
-  "q": "Which keyword declares a PHP namespace?",
-  "code": "____ App\\Services;",
-  "a": "namespace",
-  "w": [
-    "package",
-    "module"
-  ],
-  "why": "namespace declares the namespace for code in a PHP file."
-},
-  "php22": {
-  "q": "Which HTTP method is commonly used to retrieve a resource?",
-  "code": "GET is used to ____.",
-  "a": "read",
-  "w": [
-    "delete",
-    "create"
-  ],
-  "why": "GET retrieves a representation of a resource and should not change server state."
-},
-  "php23": {
-  "q": "Which function verifies a password against a stored hash?",
-  "code": "if (____($input, $hash)) { ... }",
-  "a": "password_verify",
-  "w": [
-    "password_check",
-    "hash_compare"
-  ],
-  "why": "password_verify() checks a password against a hash created by a compatible password hashing function."
 },
   "sql16": {
   "q": "Which key uniquely identifies a row in a table?",

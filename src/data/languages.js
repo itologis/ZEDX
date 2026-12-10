@@ -2,7 +2,7 @@ import css from "./css";
 import html from "./html";
 import java from "./java";
 import javascript from "./javascript";
-import php from "./php";
+import rust from "./rust";
 import python from "./python";
 import sql from "./sql";
 
@@ -14,7 +14,7 @@ export const LANGUAGES = [
   { key: "java", label: "Java", data: java },
   { key: "python", label: "Python", data: python },
   { key: "javascript", label: "JavaScript", data: javascript },
-  { key: "php", label: "PHP", data: php },
+  { key: "rust", label: "Rust", data: rust },
   { key: "sql", label: "SQL", data: sql },
 ];
 

@@ -44,7 +44,7 @@ const LANG_DARK = {
   java: "#fb923c",
   python: "#4ade80",
   javascript: "#facc15",
-  php: "#a78bfa",
+  rust: "#f97316",
   sql: "#22d3ee",
 };
 
@@ -54,7 +54,7 @@ const LANG_LIGHT = {
   java: "#a84a06",
   python: "#2f7a4a",
   javascript: "#7d6200",
-  php: "#6d4bb5",
+  rust: "#b45309",
   sql: "#14707d",
 };
 

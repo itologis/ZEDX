@@ -2,7 +2,7 @@
 
 A mobile app for learning programming syntax in short sessions.
 
-ZEDX covers **seven languages** — HTML, CSS, Java, Python, JavaScript, PHP, and SQL. Each language has three levels (L1–L3), and each level has topics you can read, practice, and take a quiz on. All the content is bundled in the app, so it works offline.
+ZEDX covers **seven languages** — HTML, CSS, Java, Python, JavaScript, Rust, and SQL. Each language has three levels (L1–L3), and each level has topics you can read, practice, and take a quiz on. All the content is bundled in the app, so it works offline.
 
 Built with Expo (SDK 58) and React Native. Runs on Android, iOS, and web.
 

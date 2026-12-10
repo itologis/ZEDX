@@ -284,61 +284,6 @@ export const FOUNDATION_LESSON_GUIDES = {
       ),
     ],
   },
-  php: {
-    php2: [
-      makeGuide(
-        "Create PHP variables correctly and remember that variable names are case-sensitive.",
-        [
-          "A PHP variable starts with a dollar sign, followed by a name such as [[$name]] or [[$total]]. Assign a value with [[=]], then use the variable name when you need that value. Unlike many declarations in Java, PHP does not require you to write the variable's type before its name.",
-          "Variable names are case-sensitive. [[$name]], [[$Name]], and [[$NAME]] are three different names, even though they look similar. Keep spelling and capitalisation consistent, and assign a variable before reading it so your code does not rely on an undefined value.",
-        ],
-        [
-          { label: "Create and use a variable", code: "<?php\n$name = \"Mina\";\necho $name;", detail: "The dollar sign marks the variable name. The string is assigned to name, and echo sends its value to the output." },
-          { label: "Notice the capital letter difference", code: "<?php\n$name = \"Mina\";\n$Name = \"Ari\";\necho $name;\necho $Name;", detail: "PHP treats name and Name as separate variables. The two echo statements therefore output two different values." },
-        ],
-        {
-          question: "You assign a value to $username. Which variable name refers to that same variable?",
-          options: ["$userName", "$USERNAME", "$username"],
-          correct: 2,
-          explanation: "PHP variable names are case-sensitive. Only the exact spelling and capitalisation $username refers to the variable you assigned.",
-        },
-      ),
-      makeGuide(
-        "Recognise PHP's changing variable types and convert values explicitly when the next operation needs it.",
-        [
-          "PHP associates a type with the value stored in a variable, and the same variable can later hold a different type. For example, [[$count]] can first contain the integer 5 and then contain the string \"five\". Functions such as [[gettype()]] can help you inspect a value while learning.",
-          "PHP sometimes converts compatible values during an operation, a behaviour known as type juggling. Do not depend on an unclear conversion when the result matters. Convert deliberately with [[(int)]], [[(float)]], or [[(string)]], and validate input before using it in calculations.",
-        ],
-        [
-          { label: "Inspect a variable's type", code: "<?php\n$count = 5;\necho gettype($count); // integer", detail: "gettype reports the kind of value currently stored in count. Here the output is integer because 5 is an integer literal." },
-          { label: "Convert text into an integer", code: "<?php\n$quantityText = \"5\";\n$quantity = (int) $quantityText;\necho $quantity + 1; // 6", detail: "The cast converts the digit string to an integer before the addition. Explicit conversion makes the intended operation easier to see." },
-        ],
-        {
-          question: "Which PHP expression explicitly converts the string \"12\" to an integer?",
-          options: ["(int) \"12\"", "gettype(\"12\")", "(string) 12"],
-          correct: 0,
-          explanation: "The int cast converts the numeric text to an integer. gettype only reports a type, and the string cast converts in the opposite direction.",
-        },
-      ),
-      makeGuide(
-        "Add parameter and return type declarations so PHP functions communicate the values they expect and produce.",
-        [
-          "PHP lets a function declare the types expected for its parameters and the type it should return. In [[function add(int $a, int $b): int]], both inputs are declared as integers and the colon says the function returns an integer. These declarations make a function's contract visible to readers and help PHP detect incompatible values.",
-          "By default, PHP may coerce compatible scalar values in some typed calls. [[declare(strict_types=1)]] enables strict scalar type checking for calls made from that file, so most mismatched scalar arguments raise [[TypeError]] instead of being coerced. An integer is still accepted for a float parameter. Put the declare statement at the top of the PHP file, immediately after the opening tag.",
-        ],
-        [
-          { label: "Declare the function contract", code: "<?php\ndeclare(strict_types=1);\n\nfunction add(int $a, int $b): int {\n    return $a + $b;\n}", detail: "Each parameter must be an integer and the return value is declared as an integer. The strict_types declaration makes scalar argument checking stricter for calls from this file." },
-          { label: "Call the function with matching values", code: "$total = add(4, 6);\necho $total; // 10", detail: "Both arguments are integers, so the call matches the parameter declarations. The function returns their sum, which is stored in total." },
-        ],
-        {
-          question: "In function add(int $a, int $b): int, what does the int after the closing parenthesis declare?",
-          options: ["The type of the first argument", "The function's return type", "The type of every variable in the file"],
-          correct: 1,
-          explanation: "The colon introduces a return type declaration. It tells PHP that add is expected to return an integer value.",
-        },
-      ),
-    ],
-  },
   sql: {
     sql2: [
       makeGuide(

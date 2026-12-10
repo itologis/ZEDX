@@ -356,7 +356,7 @@ async function checkContentCoverage() {
     java: "j10",
     python: "p18",
     javascript: "js9",
-    php: "php8",
+    rust: "r9",
     sql: "sql5",
   };
 
@@ -442,7 +442,7 @@ async function checkContentCoverage() {
     );
   }
 
-  for (const languageKey of ["php", "sql"]) {
+  for (const languageKey of ["rust", "sql"]) {
     const level = "L1";
     const question = getAllQuestions().find(
       (item) => item._lang === languageKey && item._level === level,
