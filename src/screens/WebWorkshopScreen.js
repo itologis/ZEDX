@@ -85,9 +85,9 @@ export default function WebWorkshopScreen({ onBack }) {
   return (
     <Screen>
       <TopBar
-        left="← Learn"
+        left="← Workshop"
         onLeft={onBack}
-        leftLabel="Return to Learn"
+        leftLabel="Return to Workshop"
         right="WEB / WORKSHOP"
         strong
       />

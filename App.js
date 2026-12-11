@@ -36,6 +36,7 @@ import SearchScreen from "./src/screens/SearchScreen";
 import TopicScreen from "./src/screens/TopicScreen";
 import SQLStudioScreen from "./src/screens/SQLStudioScreen";
 import WebWorkshopScreen from "./src/screens/WebWorkshopScreen";
+import WorkshopScreen from "./src/screens/WorkshopScreen";
 
 import BottomNav from "./src/components/BottomNav";
 import FadeIn from "./src/components/FadeIn";
@@ -271,25 +272,30 @@ function Root() {
     content = (
       <HomeScreen
         onSelectLanguage={goIntro}
-        onOpenDebuggingLab={() => navigate({ name: "debugging-lab" }, "forward")}
         onOpenTopic={(languageKey, topicId) =>
           goTopic(languageKey, topicId, "home")
         }
+      />
+    );
+  } else if (screen.name === "workshop") {
+    content = (
+      <WorkshopScreen
         onOpenWebWorkshop={() => navigate({ name: "web-workshop" }, "forward")}
         onOpenSQLStudio={() => navigate({ name: "sql-studio" }, "forward")}
+        onOpenDebuggingLab={() => navigate({ name: "debugging-lab" }, "forward")}
       />
     );
   } else if (screen.name === "debugging-lab") {
     content = (
-      <DebuggingLabScreen onBack={() => handleNavigate("home", "back")} />
+      <DebuggingLabScreen onBack={() => handleNavigate("workshop", "back")} />
     );
   } else if (screen.name === "web-workshop") {
     content = (
-      <WebWorkshopScreen onBack={() => handleNavigate("home", "back")} />
+      <WebWorkshopScreen onBack={() => handleNavigate("workshop", "back")} />
     );
   } else if (screen.name === "sql-studio") {
     content = (
-      <SQLStudioScreen onBack={() => handleNavigate("home", "back")} />
+      <SQLStudioScreen onBack={() => handleNavigate("workshop", "back")} />
     );
   } else if (screen.name === "search") {
     content = (
@@ -426,7 +432,7 @@ function Root() {
     );
   }
 
-  const isTabScreen = ["home", "search", "saved", "quizzes"].includes(
+  const isTabScreen = ["home", "search", "saved", "quizzes", "workshop"].includes(
     screen.name,
   );
   // Browse screens keep the tabs one tap away, so going from a lesson back to

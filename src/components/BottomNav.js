@@ -17,6 +17,7 @@ const TABS = [
   { key: "search", label: "Search" },
   { key: "quizzes", label: "Quizzes" },
   { key: "saved", label: "Saved" },
+  { key: "workshop", label: "Workshop" },
 ];
 
 export default function BottomNav({ active, onNavigate }) {
