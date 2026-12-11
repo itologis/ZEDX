@@ -24,6 +24,7 @@ import {
 
 import AssessmentScreen from "./src/screens/AssessmentScreen";
 import HomeScreen from "./src/screens/HomeScreen";
+import DebuggingLabScreen from "./src/screens/DebuggingLabScreen";
 import IntroScreen from "./src/screens/IntroScreen";
 import FrameworksScreen from "./src/screens/FrameworksScreen";
 import FrameworkDetailScreen from "./src/screens/FrameworkDetailScreen";
@@ -270,12 +271,17 @@ function Root() {
     content = (
       <HomeScreen
         onSelectLanguage={goIntro}
+        onOpenDebuggingLab={() => navigate({ name: "debugging-lab" }, "forward")}
         onOpenTopic={(languageKey, topicId) =>
           goTopic(languageKey, topicId, "home")
         }
         onOpenWebWorkshop={() => navigate({ name: "web-workshop" }, "forward")}
         onOpenSQLStudio={() => navigate({ name: "sql-studio" }, "forward")}
       />
+    );
+  } else if (screen.name === "debugging-lab") {
+    content = (
+      <DebuggingLabScreen onBack={() => handleNavigate("home", "back")} />
     );
   } else if (screen.name === "web-workshop") {
     content = (

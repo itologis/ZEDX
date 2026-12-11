@@ -79,7 +79,13 @@ const findResume = async () => {
   return null;
 };
 
-export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenWebWorkshop, onOpenSQLStudio }) {
+export default function HomeScreen({
+  onSelectLanguage,
+  onOpenTopic,
+  onOpenWebWorkshop,
+  onOpenSQLStudio,
+  onOpenDebuggingLab,
+}) {
   const { colors } = useTheme();
   const [percents, setPercents] = useState({});
   const [resume, setResume] = useState(null);
@@ -146,6 +152,25 @@ export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenWebWor
           </Text>
         </View>
 
+        <SectionHead left="Practice" right="01 lab" />
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Open Debugging Lab"
+          onPress={onOpenDebuggingLab}
+          style={[styles.labRow, { borderBottomColor: colors.rule }]}
+        >
+          <View style={styles.workshopCopy}>
+            <Text style={[TYPO.label, { color: colors.accent }]}>01 / DEBUGGING LAB</Text>
+            <Text style={[TYPO.item, styles.workshopTitle, { color: colors.ink }]}>
+              Find the fault. Fix the code.
+            </Text>
+            <Text style={[TYPO.small, { color: colors.muted }]}>
+              Diagnose broken programs and edit the repair yourself.
+            </Text>
+          </View>
+          <Text style={[styles.workshopArrow, { color: colors.accent }]}>→</Text>
+        </PressableScale>
+
         <SectionHead left="Workshops" right="02 tools" />
         <PressableScale
           accessibilityRole="button"
@@ -180,7 +205,7 @@ export default function HomeScreen({ onSelectLanguage, onOpenTopic, onOpenWebWor
         >
           <View style={styles.workshopCopy}>
             <Text style={[TYPO.label, { color: colors.accent }]}>
-              03 / SQL STUDIO
+              02 / SQL STUDIO
             </Text>
             <Text style={[TYPO.item, styles.workshopTitle, { color: colors.ink }]}>
               Query a real database
@@ -276,6 +301,16 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   workshopCopy: { flex: 1, gap: 4 },
+  labRow: {
+    minHeight: 86,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    marginBottom: 26,
+  },
   workshopTitle: { marginTop: 2 },
   workshopArrow: {
     fontFamily: FONTS.mono,
