@@ -35,7 +35,6 @@ function WorkshopRow({ number, category, title, description, onPress }) {
 export default function WorkshopScreen({
   onOpenWebWorkshop,
   onOpenSQLStudio,
-  onOpenQuizzes,
   onOpenDebuggingLab,
 }) {
   const { colors } = useTheme();
@@ -79,18 +78,11 @@ export default function WorkshopScreen({
 
         <SectionHead
           left="Practice"
-          right="02 ways to sharpen your skills"
+          right="01 lab"
           style={styles.practiceHeading}
         />
         <WorkshopRow
           number="03"
-          category="QUIZZES"
-          title="Test your knowledge"
-          description="Take level quizzes across languages and frameworks, then review missed questions."
-          onPress={onOpenQuizzes}
-        />
-        <WorkshopRow
-          number="04"
           category="DEBUGGING LAB"
           title="Find the fault. Fix the code."
           description="Diagnose broken programs and repair the code yourself."

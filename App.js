@@ -282,7 +282,6 @@ function Root() {
       <WorkshopScreen
         onOpenWebWorkshop={() => navigate({ name: "web-workshop" }, "forward")}
         onOpenSQLStudio={() => navigate({ name: "sql-studio" }, "forward")}
-        onOpenQuizzes={() => handleNavigate("quizzes", "forward")}
         onOpenDebuggingLab={() => navigate({ name: "debugging-lab" }, "forward")}
       />
     );
