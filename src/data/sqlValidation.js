@@ -156,8 +156,8 @@ export function validateSqlStatement(source) {
     throw new Error("Loading extensions or writing database files outside this workspace is disabled.");
   }
 
-  if (/^PRAGMA\s+(writable_schema|journal_mode|locking_mode|temp_store_directory)\b/i.test(normalized)) {
-    throw new Error("This PRAGMA changes database-level settings and is disabled in the learning workspace.");
+  if (/^PRAGMA\s+(writable_schema|journal_mode|locking_mode|temp_store_directory|foreign_keys|defer_foreign_keys|ignore_check_constraints)\b/i.test(normalized)) {
+    throw new Error("This PRAGMA changes database-level settings and is managed by the learning workspace.");
   }
 
   return sql;
