@@ -162,9 +162,9 @@ export default function SQLStudioScreen({ onBack }) {
   return (
     <Screen>
       <TopBar
-        left="← Learn"
+        left="← Workshop"
         onLeft={onBack}
-        leftLabel="Return to Learn"
+        leftLabel="Return to Workshop"
         right="SQL / STUDIO"
         strong
       />
