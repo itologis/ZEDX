@@ -11,9 +11,10 @@ Built with Expo (SDK 58) and React Native. Runs on Android, iOS, and web.
 - **166 topics** across the seven languages: 58 Beginner, 42 Intermediate, and 66 Advanced.
 - **Lessons** — every topic has three lesson chapters with explanations, working examples, and wrong-code comparisons. All 58 Beginner topics include guided goals, plain-language explanations, worked walkthroughs, and comprehension checks. Each language also has a self-directed Beginner capstone.
 - **Practice** — one fill-in-the-blank exercise per topic, with an explanation.
+- **Debugging Lab** — 42 offline code-repair challenges across all seven languages. Learners edit source lines, reveal hints, check corrections, and receive explanations for common mistakes.
 - **Quizzes** — per language and per level, with topic-tagged Beginner and Intermediate coverage, four options per question, and a two-thirds passing threshold.
 - **Initial assessment** — a starting test to see where a student is.
-- **Progress** — lesson completion, practice, quiz passes, bookmarks, and missed questions are saved on the device. Curriculum migrations preserve completed topic IDs when topics change levels.
+- **Progress** — lesson completion, practice, Debugging Lab repairs, quiz passes, bookmarks, and missed questions are saved on the device. Curriculum migrations preserve completed topic IDs when topics change levels.
 - **Saved topics** and **search** — so any lesson is one tap away.
 - **Offline** — no internet needed, nothing leaves the phone.
 
@@ -56,9 +57,9 @@ The assessment is completed separately for each language. Once completed, learne
 
 ## Screens
 
-Home · Intro · Levels · Topic · Quiz · Quizzes · Assessment · Search · Saved
+Home · Intro · Levels · Topic · Quiz · Quizzes · Assessment · Debugging Lab · Search · Saved · Web Workshop · SQL Studio
 
-The bottom tabs stay visible on browse screens (Home, Intro, Levels, Topic). The assessment and quiz hide the tabs and confirm before you leave, since they're focused flows.
+The bottom tabs stay visible on browse screens (Home, Intro, Levels, Topic). The assessment, quiz, and Debugging Lab hide the tabs while focused; the assessment and quiz confirm before you leave.
 
 ## How to run
 
@@ -78,6 +79,8 @@ npm run android    # or: npm run ios / npm run web
 - `src/data/lessons/<language>.js` — the chapter content for each topic, keyed by topic id. Every chapter has three steps (`title`, `body`, `example`, `wrong`, `gotcha`).
 - `src/data/lessonGuides*.js` — guided teaching notes for Beginner lessons: learning goals, explanations, worked walkthroughs, comprehension checks, and capstone briefs.
 - `src/data/practice.js` — one fill-in-the-blank exercise per topic, with two wrong options and an explanation.
+- `src/data/debuggingLab.js` — editable repair challenges, hints, explanations, and repair validation.
+- `src/data/debuggingProgress.js` — isolated local completion records for the Debugging Lab.
 - `src/data/quiz.js` — the per-language, per-level quizzes and the question pool the assessment draws from.
 - `src/data/languages.js` — the list of languages the screens read from. Topics are picked up automatically, so adding a topic needs no screen changes.
 - `src/data/progress.js` — progress, quiz versions, assessment versions, and idempotent curriculum migrations stored with AsyncStorage.
@@ -93,6 +96,7 @@ npm run android    # or: npm run ios / npm run web
 | `npm run lint` | ESLint via expo lint |
 | `npm run check:content` | Check that the content is complete and the progress flows work |
 | `npm run check:answers` | Check correct/wrong feedback wiring, retry resets, and assessment answer visibility |
+| `npm run check:debugging` | Check repair coverage, accepted fixes, feedback, and isolated progress storage |
 | `npm run check:migration` | Test curriculum progress migration, quiz/assessment versioning, and missed-question re-keying |
 
 ## Design

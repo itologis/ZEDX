@@ -10,6 +10,7 @@
     "lint": "expo lint",
     "check:content": "node scripts/check-content-coverage.cjs",
     "check:answers": "node scripts/check-answer-feedback.cjs",
+    "check:debugging": "node scripts/check-debugging-lab.cjs",
     "check:migration": "node scripts/check-curriculum-migration.cjs",
     "check:workshops": "node scripts/check-workshops.mjs"
   },
