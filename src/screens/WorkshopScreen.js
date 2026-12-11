@@ -35,7 +35,6 @@ function WorkshopRow({ number, category, title, description, onPress }) {
 export default function WorkshopScreen({
   onOpenWebWorkshop,
   onOpenSQLStudio,
-  onOpenDatabaseDesigner,
   onOpenTerminalPlayground,
   onOpenDebuggingLab,
 }) {
@@ -62,7 +61,7 @@ export default function WorkshopScreen({
           </Text>
         </View>
 
-        <SectionHead left="Build" right="04 environments" />
+        <SectionHead left="Build" right="03 environments" />
         <WorkshopRow
           number="01"
           category="WEB BUILDER"
@@ -74,18 +73,11 @@ export default function WorkshopScreen({
           number="02"
           category="SQL STUDIO"
           title="Work with a database"
-          description="Write SQL queries against a local SQLite database."
+          description="Design a schema, create a local database, then query and inspect its data."
           onPress={onOpenSQLStudio}
         />
         <WorkshopRow
           number="03"
-          category="DATABASE DESIGNER"
-          title="Plan a database"
-          description="Create tables, define columns and relationships, and generate SQLite schema SQL."
-          onPress={onOpenDatabaseDesigner}
-        />
-        <WorkshopRow
-          number="04"
           category="TERMINAL PLAYGROUND"
           title="Practice the command line"
           description="Explore folders and files with Linux commands in a virtual sandbox."
@@ -98,7 +90,7 @@ export default function WorkshopScreen({
           style={styles.practiceHeading}
         />
         <WorkshopRow
-          number="05"
+          number="04"
           category="DEBUGGING LAB"
           title="Find the fault. Fix the code."
           description="Diagnose broken programs and repair the code yourself."

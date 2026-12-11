@@ -25,7 +25,6 @@ import {
 import AssessmentScreen from "./src/screens/AssessmentScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import DebuggingLabScreen from "./src/screens/DebuggingLabScreen";
-import DatabaseDesignerScreen from "./src/screens/DatabaseDesignerScreen";
 import TerminalPlaygroundScreen from "./src/screens/TerminalPlaygroundScreen";
 import IntroScreen from "./src/screens/IntroScreen";
 import FrameworksScreen from "./src/screens/FrameworksScreen";
@@ -285,7 +284,6 @@ function Root() {
         onOpenWebWorkshop={() => navigate({ name: "web-workshop" }, "forward")}
         onOpenSQLStudio={() => navigate({ name: "sql-studio" }, "forward")}
         onOpenDebuggingLab={() => navigate({ name: "debugging-lab" }, "forward")}
-        onOpenDatabaseDesigner={() => navigate({ name: "database-designer" }, "forward")}
         onOpenTerminalPlayground={() => navigate({ name: "terminal-playground" }, "forward")}
       />
     );
@@ -300,10 +298,6 @@ function Root() {
   } else if (screen.name === "sql-studio") {
     content = (
       <SQLStudioScreen onBack={() => handleNavigate("workshop", "back")} />
-    );
-  } else if (screen.name === "database-designer") {
-    content = (
-      <DatabaseDesignerScreen onBack={() => handleNavigate("workshop", "back")} />
     );
   } else if (screen.name === "terminal-playground") {
     content = (
@@ -452,7 +446,7 @@ function Root() {
   // quiz keep the nav hidden: they are focused flows that confirm before exit.
   const showBottomNavigation =
     isTabScreen ||
-    ["intro", "levels", "topic", "frameworks", "framework-detail", "web-workshop", "sql-studio", "database-designer", "terminal-playground"].includes(
+    ["intro", "levels", "topic", "frameworks", "framework-detail", "web-workshop", "sql-studio", "terminal-playground"].includes(
       screen.name,
     );
   const screenTransitionKey = [

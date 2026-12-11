@@ -181,3 +181,74 @@ export function countDatabaseRelationships(design) {
     0,
   );
 }
+
+
+export function planDatabaseSchemaChanges(previousSource, nextSource, rowCounts = {}) {
+  const previous = normalizeDatabaseDesign(previousSource);
+  const next = normalizeDatabaseDesign(nextSource);
+
+  // Validate every new identifier, type, and relationship before planning DDL.
+  generateCreateTableSql(next);
+
+  const nextTables = new Map(next.tables.map((table) => [table.name, table]));
+  const addedTables = next.tables.filter(
+    (table) => !previous.tables.some((item) => item.name === table.name),
+  );
+  const addedColumns = [];
+
+  for (const oldTable of previous.tables) {
+    const nextTable = nextTables.get(oldTable.name);
+
+    if (!nextTable) {
+      throw new Error(
+        'Removing or renaming the "' + oldTable.name + '" table is blocked because it may contain saved data. Keep the table or create a separate database.',
+      );
+    }
+
+    for (const oldColumn of oldTable.columns) {
+      const nextColumn = nextTable.columns.find(
+        (column) => column.name === oldColumn.name,
+      );
+
+      if (!nextColumn) {
+        throw new Error(
+          'Removing or renaming "' + oldTable.name + "." + oldColumn.name + '" is blocked to protect saved records.',
+        );
+      }
+
+      const fields = ["type", "primaryKey", "notNull", "unique", "references"];
+      const changedField = fields.find(
+        (field) => (oldColumn[field] || false) !== (nextColumn[field] || false),
+      );
+
+      if (changedField) {
+        throw new Error(
+          'Changing "' + oldTable.name + "." + oldColumn.name + '" (' + changedField + ') requires a table migration. Existing data was not changed.',
+        );
+      }
+    }
+
+    const oldColumnNames = new Set(oldTable.columns.map((column) => column.name));
+    const added = nextTable.columns.filter(
+      (column) => !oldColumnNames.has(column.name),
+    );
+
+    for (const column of added) {
+      if (column.primaryKey || column.unique) {
+        throw new Error(
+          'The new "' + column.name + '" column cannot be added with PRIMARY KEY or UNIQUE through a safe additive migration.',
+        );
+      }
+
+      if (column.notNull && Number(rowCounts[oldTable.name] || 0) > 0) {
+        throw new Error(
+          'The new "' + column.name + '" column is NOT NULL, but "' + oldTable.name + '" already contains rows. Make it nullable first to preserve existing records.',
+        );
+      }
+
+      addedColumns.push({ table: nextTable, column });
+    }
+  }
+
+  return { addedTables, addedColumns };
+}

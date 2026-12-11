@@ -9,11 +9,9 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import Button from "../components/Button";
-import PressableScale from "../components/PressableScale";
-import Screen from "../components/Screen";
-import SectionHead from "../components/SectionHead";
-import TopBar from "../components/TopBar";
+import Button from "./Button";
+import PressableScale from "./PressableScale";
+import SectionHead from "./SectionHead";
 import {
   COLUMN_TYPES,
   countDatabaseRelationships,
@@ -71,7 +69,7 @@ function Toggle({ label, active, onPress }) {
   );
 }
 
-export default function DatabaseDesignerScreen({ onBack }) {
+export default function DatabaseDesignerPanel({ onApply, applying = false, applyLabel = "Create My Database" }) {
   const { colors } = useTheme();
   const [design, setDesign] = useState(createDefaultDatabaseDesign);
   const [loading, setLoading] = useState(true);
@@ -227,14 +225,7 @@ export default function DatabaseDesignerScreen({ onBack }) {
   const relationships = countDatabaseRelationships(design);
 
   return (
-    <Screen>
-      <TopBar
-        left="← Workshop"
-        onLeft={onBack}
-        leftLabel="Return to Workshop"
-        right="DATABASE DESIGNER"
-        strong
-      />
+    <View style={styles.panel}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
@@ -243,7 +234,7 @@ export default function DatabaseDesignerScreen({ onBack }) {
       >
         <View style={styles.intro}>
           <Text style={[TYPO.label, { color: colors.accent }]}>LOCAL SCHEMA DESIGN</Text>
-          <Text style={[TYPO.section, styles.title, { color: colors.ink }]}>Database Designer</Text>
+          <Text style={[TYPO.section, styles.title, { color: colors.ink }]}>Database design</Text>
           <Text style={[TYPO.body, styles.lede, { color: colors.body }]}>
             Plan tables, define columns, and connect related records. Your schema draft stays on this device.
           </Text>
@@ -390,8 +381,15 @@ export default function DatabaseDesignerScreen({ onBack }) {
             </View>
           )}
           <Text style={[TYPO.small, styles.sqlHint, { color: colors.muted }]}>
-            The preview is generated from your design. SQL Studio runs one statement at a time, so copy each CREATE TABLE statement separately and run parent tables before tables that reference them.
+            Apply this design to create or safely extend My Database. Existing tables and columns cannot be removed or redefined while they contain data.
           </Text>
+          <Button
+            onPress={() => onApply?.(design)}
+            disabled={loading || applying || Boolean(generated.error) || !onApply}
+            style={styles.applyButton}
+          >
+            {applying ? "Applying schema…" : applyLabel}
+          </Button>
           {saveError ? (
             <Text style={[TYPO.small, styles.saveError, { color: colors.accent }]}>{saveError}</Text>
           ) : (
@@ -408,11 +406,12 @@ export default function DatabaseDesignerScreen({ onBack }) {
           </PressableScale>
         </View>
       </ScrollView>
-    </Screen>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  panel: { flex: 1 },
   scroll: { flex: 1 },
   content: { paddingBottom: 56 },
   intro: { paddingHorizontal: 24, paddingTop: 22, paddingBottom: 22 },
@@ -459,6 +458,7 @@ const styles = StyleSheet.create({
   errorPanel: { borderLeftWidth: 2, padding: 12, marginTop: 10, gap: 6 },
   errorText: { lineHeight: 20 },
   sqlHint: { marginTop: 10, lineHeight: 20 },
+  applyButton: { marginTop: 16 },
   saveError: { marginTop: 12 },
   savedNote: { marginTop: 12 },
   resetExample: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 8 },

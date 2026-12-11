@@ -8,6 +8,7 @@ import {
   countDatabaseRelationships,
   createDefaultDatabaseDesign,
   generateCreateTableSql,
+  planDatabaseSchemaChanges,
 } from "../src/data/databaseDesigner.js";
 import {
   createDefaultFileSystem,
@@ -48,6 +49,10 @@ assert.throws(
   /database-level settings/i,
 );
 assert.throws(
+  () => validateSqlStatement("PRAGMA foreign_keys = OFF;"),
+  /managed by the learning workspace/i,
+);
+assert.throws(
   () => validateSqlStatement("BEGIN TRANSACTION;"),
   /managed by the workspace/i,
 );
@@ -78,6 +83,68 @@ duplicateColumnDesign.tables[0].columns.push({
   type: "TEXT",
 });
 assert.throws(() => generateCreateTableSql(duplicateColumnDesign), /appears more than once/i);
+
+const additiveDesign = createDefaultDatabaseDesign();
+additiveDesign.tables[0].columns.push({
+  id: "students-nickname",
+  name: "nickname",
+  type: "TEXT",
+});
+additiveDesign.tables.push({
+  id: "table-logs",
+  name: "activity_logs",
+  columns: [
+    { id: "logs-id", name: "id", type: "INTEGER", primaryKey: true },
+    { id: "logs-message", name: "message", type: "TEXT", notNull: true },
+  ],
+});
+const additivePlan = planDatabaseSchemaChanges(defaultDesign, additiveDesign, {
+  students: 5,
+  courses: 4,
+  enrollments: 8,
+});
+assert.equal(additivePlan.addedTables.length, 1);
+assert.equal(additivePlan.addedColumns.length, 1);
+assert.equal(additivePlan.addedColumns[0].column.name, "nickname");
+
+const removedColumnDesign = createDefaultDatabaseDesign();
+removedColumnDesign.tables[0].columns =
+  removedColumnDesign.tables[0].columns.filter((column) => column.name !== "email");
+assert.throws(
+  () => planDatabaseSchemaChanges(defaultDesign, removedColumnDesign),
+  /blocked to protect saved records/i,
+);
+
+const changedTypeDesign = createDefaultDatabaseDesign();
+changedTypeDesign.tables[0].columns[1].type = "BLOB";
+assert.throws(
+  () => planDatabaseSchemaChanges(defaultDesign, changedTypeDesign),
+  /requires a table migration/i,
+);
+
+const requiredAdditionDesign = createDefaultDatabaseDesign();
+requiredAdditionDesign.tables[0].columns.push({
+  id: "students-status",
+  name: "status",
+  type: "TEXT",
+  notNull: true,
+});
+assert.throws(
+  () => planDatabaseSchemaChanges(defaultDesign, requiredAdditionDesign, { students: 5 }),
+  /already contains rows/i,
+);
+
+const uniqueAdditionDesign = createDefaultDatabaseDesign();
+uniqueAdditionDesign.tables[0].columns.push({
+  id: "students-code",
+  name: "student_code",
+  type: "TEXT",
+  unique: true,
+});
+assert.throws(
+  () => planDatabaseSchemaChanges(defaultDesign, uniqueAdditionDesign, { students: 5 }),
+  /PRIMARY KEY or UNIQUE/i,
+);
 
 let fileSystem = createDefaultFileSystem();
 assert.equal(resolveTerminalPath("../projects", TERMINAL_HOME), "/home/projects");
@@ -126,4 +193,4 @@ result = runTerminalCommand("rmdir notes", TERMINAL_HOME, fileSystem);
 fileSystem = result.fileSystem;
 assert.equal(fileSystem[TERMINAL_HOME + "/notes"], undefined);
 
-console.log("Workshop checks passed: SQL validation, schema generation, and isolated terminal commands.");
+console.log("Workshop checks passed: SQL validation, safe schema changes, schema generation, and isolated terminal commands.");
