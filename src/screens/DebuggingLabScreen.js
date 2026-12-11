@@ -178,7 +178,6 @@ export default function DebuggingLabScreen({ onBack }) {
       return;
     }
 
-    setFeedback({ type: "success", saved: false });
     setSaving(true);
     const saved = await saveDebuggingLabSolved(languageKey, challenge.id);
     if (saved) {
@@ -189,6 +188,8 @@ export default function DebuggingLabScreen({ onBack }) {
           : { ...current, [languageKey]: [...existing, challenge.id] };
       });
     }
+    // Show the result only after storage answers, so a pending save never
+    // renders as the "could not be saved" warning.
     setFeedback({ type: "success", saved });
     setSaving(false);
   };
