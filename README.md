@@ -110,7 +110,7 @@ Schema updates are deliberately conservative. Adding tables and supported additi
 
 ### Terminal Playground
 
-The Terminal Playground is a teaching simulation, not a real device terminal. It implements a limited set of commands over a virtual filesystem stored locally. Commands cannot read or modify files outside the sandbox.
+The Terminal Playground is a teaching simulation, not a real device terminal. It implements a limited command set over a locally stored virtual filesystem, including a Fastfetch-style environment summary through `fastfetch`. Commands cannot read or modify files outside the sandbox.
 
 ## How to run
 

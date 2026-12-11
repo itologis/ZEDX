@@ -152,6 +152,20 @@ assert.equal(
   runTerminalCommand("pwd", TERMINAL_HOME, fileSystem).output,
   TERMINAL_HOME,
 );
+
+const fastfetchResult = runTerminalCommand("fastfetch", TERMINAL_HOME, fileSystem);
+assert.match(fastfetchResult.output, /OS: ZEDX Learning Sandbox 1\.0/);
+assert.match(fastfetchResult.output, /Shell: zedx-shell \(simulated\)/);
+assert.match(fastfetchResult.output, /Device access: disabled/);
+
+const terminalHelp = runTerminalCommand("help", TERMINAL_HOME, fileSystem).output;
+assert.match(terminalHelp, /fastfetch/);
+assert.doesNotMatch(terminalHelp, /\bryuu\b/i);
+
+const ryuuResult = runTerminalCommand("ryuu", TERMINAL_HOME, fileSystem);
+assert.equal(ryuuResult.output, "");
+assert.equal(ryuuResult.animationFrames.length, 5);
+assert.match(ryuuResult.animationFrames.at(-1), /RYUU HAS AWAKENED/);
 assert.match(runTerminalCommand("ls", TERMINAL_HOME, fileSystem).output, /README\.md/);
 assert.match(runTerminalCommand("tree", TERMINAL_HOME, fileSystem).output, /projects\//);
 

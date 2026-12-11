@@ -1,6 +1,62 @@
 export const TERMINAL_STORAGE_KEY = "zedx_terminal_playground_fs_v1";
 export const TERMINAL_HOME = "/home/learner";
 
+const RYUU_ASCII_FRAMES = [
+  [
+    "             .-.",
+    "            /   \\",
+    "           |     |",
+    "           |     |",
+    "            \\   /",
+    "             '-'",
+    "",
+    "             RYUU",
+  ].join("\n"),
+  [
+    "             .-.",
+    "            /   \\",
+    "           |  /  |",
+    "           | /   |",
+    "            \\   /",
+    "             '-'",
+    "",
+    "             RYUU",
+  ].join("\n"),
+  [
+    "           /\\    /\\",
+    "          /  \\__/  \\",
+    "         |  o    o  |",
+    "         |    ><    |",
+    "          \\________/",
+    "            /|  |\\",
+    "           /_|__|_\\",
+    "",
+    "             RYUU",
+  ].join("\n"),
+  [
+    "          /\\    /\\",
+    "         /  \\__/  \\",
+    "     ___|  o    o  |___",
+    "    /   |    ><    |   \\",
+    "        \\________/",
+    "         /|      |\\",
+    "        /_|______|_\\_/",
+    "",
+    "             RYUU",
+  ].join("\n"),
+  [
+    "           /\\    /\\",
+    "          /  \\__/  \\",
+    "         |  o    o  |",
+    "         |   \\__/   |",
+    "          \\________/",
+    "         _/  |  |  \\_",
+    "        /___/    \\___\\",
+    "",
+    "       RYUU HAS AWAKENED.",
+  ].join("\n"),
+];
+
 export function createDefaultFileSystem() {
   return {
     "/": { type: "dir" },
@@ -145,6 +201,7 @@ export function runTerminalCommand(command, cwd, currentFileSystem, commandHisto
       "rm <file>           Remove a virtual file",
       "rmdir <directory>   Remove an empty virtual directory",
       "whoami              Show the sandbox user",
+      "fastfetch           Show simulated system information",
       "date                Show the current date",
       "history             Show recent commands",
       "clear               Clear the terminal output",
@@ -158,6 +215,35 @@ export function runTerminalCommand(command, cwd, currentFileSystem, commandHisto
 
   if (operation === "pwd") {
     return { output: currentDirectory, cwd: currentDirectory, fileSystem };
+  }
+
+  if (operation === "fastfetch") {
+    return {
+      output: [
+        "      /\\    /\\          learner@zedx",
+        "     /  \\__/  \\         ----------------",
+        "    |  o    o  |        OS: ZEDX Learning Sandbox 1.0",
+        "    |    ><    |        Host: Terminal Playground",
+        "     \\________/         Kernel: zedx-sim 1.0",
+        "       /|  |\\           Uptime: current session",
+        "      /_|__|_\\          Shell: zedx-shell (simulated)",
+        "",
+        "Home: /home/learner (virtual)",
+        "Filesystem: isolated workspace",
+        "Device access: disabled",
+      ].join("\n"),
+      cwd: currentDirectory,
+      fileSystem,
+    };
+  }
+
+  if (operation === "ryuu") {
+    return {
+      output: "",
+      animationFrames: RYUU_ASCII_FRAMES,
+      cwd: currentDirectory,
+      fileSystem,
+    };
   }
 
   if (operation === "whoami") {

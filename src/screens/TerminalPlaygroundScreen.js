@@ -21,7 +21,33 @@ import {
 } from "../data/terminalPlayground";
 import { FONTS, TYPO, useTheme } from "../theme";
 
-const SUGGESTIONS = ["pwd", "ls", "tree", "cat README.md"];
+const SUGGESTIONS = ["pwd", "ls", "tree", "fastfetch"];
+
+function TerminalAnimation({ frames, color }) {
+  const [frameIndex, setFrameIndex] = useState(0);
+
+  useEffect(() => {
+    if (!frames || frames.length < 2) return undefined;
+
+    let currentFrame = 0;
+    const timer = setInterval(() => {
+      currentFrame += 1;
+      if (currentFrame >= frames.length) {
+        clearInterval(timer);
+        return;
+      }
+      setFrameIndex(currentFrame);
+    }, 360);
+
+    return () => clearInterval(timer);
+  }, [frames]);
+
+  return (
+    <Text selectable style={[TYPO.code, styles.outputText, { color }]}>
+      {frames?.[frameIndex] || ""}
+    </Text>
+  );
+}
 
 export default function TerminalPlaygroundScreen({ onBack }) {
   const { colors } = useTheme();
@@ -118,6 +144,7 @@ export default function TerminalPlaygroundScreen({ onBack }) {
         command,
         cwd,
         output: result.output,
+        animationFrames: result.animationFrames,
       },
     ]);
     setResetConfirm(false);
@@ -190,7 +217,9 @@ export default function TerminalPlaygroundScreen({ onBack }) {
                     {entry.cwd.replace(TERMINAL_HOME, "~") + " $ " + entry.command}
                   </Text>
                 ) : null}
-                {entry.output ? (
+                {entry.animationFrames?.length ? (
+                  <TerminalAnimation frames={entry.animationFrames} color={colors.code} />
+                ) : entry.output ? (
                   <Text selectable style={[TYPO.code, styles.outputText, { color: colors.code }]}>
                     {entry.output}
                   </Text>
