@@ -12,7 +12,7 @@ function WorkshopRow({ number, category, title, description, onPress }) {
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={`Open ${title}`}
+      accessibilityLabel={"Open " + title}
       onPress={onPress}
       style={[styles.row, { borderBottomColor: colors.rule }]}
     >
@@ -35,6 +35,8 @@ function WorkshopRow({ number, category, title, description, onPress }) {
 export default function WorkshopScreen({
   onOpenWebWorkshop,
   onOpenSQLStudio,
+  onOpenDatabaseDesigner,
+  onOpenTerminalPlayground,
   onOpenDebuggingLab,
 }) {
   const { colors } = useTheme();
@@ -55,12 +57,12 @@ export default function WorkshopScreen({
             Workshop
           </Text>
           <Text style={[TYPO.lede, styles.lede, { color: colors.body }]}>
-            Put what you learn into practice. Build projects, query data, and
-            test your understanding in one workspace.
+            Put what you learn into practice. Build projects, design data, and
+            explore your tools in one workspace.
           </Text>
         </View>
 
-        <SectionHead left="Build" right="02 environments" />
+        <SectionHead left="Build" right="04 environments" />
         <WorkshopRow
           number="01"
           category="WEB BUILDER"
@@ -75,6 +77,20 @@ export default function WorkshopScreen({
           description="Write SQL queries against a local SQLite database."
           onPress={onOpenSQLStudio}
         />
+        <WorkshopRow
+          number="03"
+          category="DATABASE DESIGNER"
+          title="Plan a database"
+          description="Create tables, define columns and relationships, and generate SQLite schema SQL."
+          onPress={onOpenDatabaseDesigner}
+        />
+        <WorkshopRow
+          number="04"
+          category="TERMINAL PLAYGROUND"
+          title="Practice the command line"
+          description="Explore folders and files with Linux commands in a virtual sandbox."
+          onPress={onOpenTerminalPlayground}
+        />
 
         <SectionHead
           left="Practice"
@@ -82,7 +98,7 @@ export default function WorkshopScreen({
           style={styles.practiceHeading}
         />
         <WorkshopRow
-          number="03"
+          number="05"
           category="DEBUGGING LAB"
           title="Find the fault. Fix the code."
           description="Diagnose broken programs and repair the code yourself."
