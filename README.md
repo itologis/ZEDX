@@ -1,65 +1,116 @@
 # ZEDX
 
-A mobile app for learning programming syntax in short sessions.
+An offline-first app for learning programming and experimenting with practical developer tools.
 
-ZEDX covers **seven languages** — HTML, CSS, Java, Python, JavaScript, Rust, and SQL. Each language has three levels (L1–L3), and each level has topics you can read, practice, and take a quiz on. All the content is bundled in the app, so it works offline.
+ZEDX teaches **seven programming languages**: HTML, CSS, Java, Python, JavaScript, Rust, and SQL. It also includes three optional JavaScript framework tracks: React, Vue, and Svelte. Learners can study lessons, complete practice exercises, take quizzes, and track progress locally.
 
-Built with Expo (SDK 58) and React Native. Runs on Android, iOS, and web.
+Built with Expo SDK 58, React Native, and JavaScript. Runs on Android, iOS, and web.
 
 ## What's inside
 
-- **166 topics** across the seven languages: 58 Beginner, 42 Intermediate, and 66 Advanced.
-- **Lessons** — every topic has three lesson chapters with explanations, working examples, and wrong-code comparisons. All 58 Beginner topics include guided goals, plain-language explanations, worked walkthroughs, and comprehension checks. Each language also has a self-directed Beginner capstone.
-- **Practice** — one fill-in-the-blank exercise per topic, with an explanation.
-- **Debugging Lab** — 42 offline code-repair challenges across all seven languages. Learners edit source lines, reveal hints, check corrections, and receive explanations for common mistakes.
-- **Quizzes** — per language and per level, with topic-tagged Beginner and Intermediate coverage, four options per question, and a two-thirds passing threshold.
-- **Initial assessment** — a starting test to see where a student is.
-- **Progress** — lesson completion, practice, Debugging Lab repairs, quiz passes, bookmarks, and missed questions are saved on the device. Curriculum migrations preserve completed topic IDs when topics change levels.
-- **Saved topics** and **search** — so any lesson is one tap away.
-- **Offline** — no internet needed, nothing leaves the phone.
+- **Language courses** — seven core language tracks, each with three levels (L1–L3), plus optional React, Vue, and Svelte tracks under JavaScript.
+- **Lessons** — 552 lesson chapters across the ten courses. Core language topics have three chapters; framework topics have two. Beginner lessons also include guided goals, worked walkthroughs, comprehension checks, and capstones where provided.
+- **Practice** — 193 fill-in-the-blank exercises, one for each topic across the core and framework courses.
+- **Quizzes** — level quizzes for all ten tracks, with a two-thirds passing threshold and a review flow for missed questions.
+- **Initial assessment** — a separate placement assessment for each language. It recommends a starting level without locking the other levels.
+- **Debugging Lab** — 42 offline code-repair challenges across seven languages and three levels.
+- **Web Builder** — edit HTML, CSS, and JavaScript with syntax highlighting, run a live page preview, and inspect console output. Projects are saved on the device.
+- **SQL Studio** — one database workspace with **Design**, **Query**, and **Structure** modes. Design tables and relationships, create a real local SQLite database, execute SQL, and inspect the resulting schema.
+- **Terminal Playground** — practice common Linux commands in a simulated shell with a virtual filesystem. It does not access the device's real files.
+- **Saved topics and search** — quickly return to lessons.
+- **Local progress** — lesson completion, practice, debugging repairs, quiz passes, bookmarks, and missed questions are saved on the device.
 
-## Learning flow
+The current content checks cover **166 core language topics**, **27 framework topics**, **193 practice exercises**, **552 lesson chapters**, **177 guided Beginner lesson steps**, and **42 Debugging Lab challenges**.
 
-The diagram below shows the main learner journey, including the first-time assessment and the paths available to returning learners.
+## Navigation and learner flow
+
+The bottom navigation has five destinations: **Learn**, **Search**, **Quizzes**, **Saved**, and **Workshop**. Learn opens the course library and Home screen.
 
 ```mermaid
 flowchart TD
-    A([Open ZEDX]) --> B[Home]
-    B --> C[Select a programming language]
+    A([Open ZEDX]) --> B[Learn / Home]
+    B --> C[Choose a language]
     C --> D[Language introduction]
-    D --> E{Assessment completed<br/>for this language?}
-    E -- No --> F[Take initial assessment]
+    D --> E{Assessment already completed or skipped?}
+    E -- No --> F[Take or skip initial assessment]
     E -- Yes --> G[Browse levels]
     F --> G
     G --> H[Choose a level]
     H --> I[Choose a topic]
     I --> J[Read lesson chapters]
     J --> K[Complete topic practice]
-    K --> L[Mark topic as read]
-    L --> M[Progress saved on device]
+    K --> L[Confirm Mark as read]
+    L --> M[Progress saved locally]
     M --> G
 
-    G --> N[Take level quiz]
-    N --> O{Passed?}
+    G --> N[Open level quiz]
+    N --> O{Reach two-thirds score?}
     O -- Yes --> P[Quiz pass saved]
     O -- Not yet --> N
     P --> G
 
-    B --> Q[Search or saved topics]
+    B --> Q[Search tab]
+    B --> R[Saved tab]
     Q --> I
-    B --> R[Quizzes]
-    R --> N
-    R --> S[Review missed questions]
-    S --> R
+    R --> I
+    B --> S[Quizzes tab]
+    S --> N
+
+    B --> T[Workshop tab]
+    T --> U[Web Builder]
+    T --> V[SQL Studio]
+    T --> W[Terminal Playground]
+    T --> X[Debugging Lab]
 ```
 
-The assessment is completed separately for each language. Once completed, learners can return directly to that language's levels. Topics can also be opened through Search or Saved, while the Quizzes section provides another route to level quizzes and missed-question review.
+Assessment is tracked separately for each language. Completing or skipping it returns the learner to that language's levels. Search and Saved open individual topics directly. Quizzes provides a separate index of level quizzes and missed-question review.
 
-## Screens
+## Workshop flow
 
-Home · Intro · Levels · Topic · Quiz · Quizzes · Assessment · Debugging Lab · Search · Saved · Web Workshop · SQL Studio
+Workshop groups the interactive tools in one place. SQL Studio keeps database design and database use together, rather than making the learner move between separate tools.
 
-The bottom tabs stay visible on browse screens (Home, Intro, Levels, Topic). The assessment, quiz, and Debugging Lab hide the tabs while focused; the assessment and quiz confirm before you leave.
+```mermaid
+flowchart TD
+    A[Workshop] --> B[Web Builder]
+    A --> C[SQL Studio]
+    A --> D[Terminal Playground]
+    A --> E[Debugging Lab]
+
+    C --> F{Choose database}
+    F --> G[Sample Database]
+    F --> H[My Database]
+    G --> I[Query]
+    G --> J[Structure]
+    H --> K{Database exists?}
+    K -- No --> L[Design schema]
+    K -- Yes --> M[Design / Query / Structure]
+    L --> N[Validate and apply schema]
+    N --> H
+    N --> I
+    M --> I
+    M --> J
+    I --> O[Run one SQL statement]
+    O --> P[View result or execution error]
+    P --> I
+    J --> Q[Inspect tables, columns, and relationships]
+    Q --> I
+```
+
+### SQL Studio
+
+SQL Studio contains three modes:
+
+- **Design** — define tables, column types, primary keys, nullability, uniqueness, and foreign-key relationships. Applying the design creates or safely extends **My Database**.
+- **Query** — run one SQL statement at a time against the selected database and inspect the returned rows or execution result.
+- **Structure** — inspect tables, column definitions, keys, and relationships.
+
+The **Sample Database** is a seeded course-enrollment database for learning. **My Database** is a separate SQLite database created from the learner's design. Resetting the sample database does not reset My Database.
+
+Schema updates are deliberately conservative. Adding tables and supported additive columns is allowed. Removing or redefining existing columns or constraints is blocked rather than silently risking saved records. More advanced table migrations can be added separately.
+
+### Terminal Playground
+
+The Terminal Playground is a teaching simulation, not a real device terminal. It implements a limited set of commands over a virtual filesystem stored locally. Commands cannot read or modify files outside the sandbox.
 
 ## How to run
 
@@ -71,43 +122,52 @@ npm run android    # or: npm run ios / npm run web
 
 ## Project layout
 
-- `App.js` — app shell, navigation, and the Home dev-tools panel (`SHOW_DEV_TOOLS`).
-- `src/screens/` — one file per screen.
-- `src/components/` — shared UI pieces: `TopBar`, `Screen`, `BottomNav`, `FadeIn`, `SectionHead`, `FieldLabel`, `Rule`, `CodePlate`, `OptionRow`, `Button`, `PressableScale`, `IndexRow`, `ContinueStrip`, `ThemeToggle`.
-- `src/theme.js` — light and dark palettes, IBM Plex type scale, spacing, and the 7px language swatches. The chosen theme is saved with AsyncStorage (`zedx_theme`).
-- `src/data/<language>.js` — the topics for each language. Every language has three levels, and every level has topics with an `id`, `title`, `syntax`, and `description`.
-- `src/data/lessons/<language>.js` — the chapter content for each topic, keyed by topic id. Every chapter has three steps (`title`, `body`, `example`, `wrong`, `gotcha`).
-- `src/data/lessonGuides*.js` — guided teaching notes for Beginner lessons: learning goals, explanations, worked walkthroughs, comprehension checks, and capstone briefs.
-- `src/data/practice.js` — one fill-in-the-blank exercise per topic, with two wrong options and an explanation.
-- `src/data/debuggingLab.js` — editable repair challenges, hints, explanations, and repair validation.
-- `src/data/debuggingProgress.js` — isolated local completion records for the Debugging Lab.
-- `src/data/quiz.js` — the per-language, per-level quizzes and the question pool the assessment draws from.
-- `src/data/languages.js` — the list of languages the screens read from. Topics are picked up automatically, so adding a topic needs no screen changes.
-- `src/data/progress.js` — progress, quiz versions, assessment versions, and idempotent curriculum migrations stored with AsyncStorage.
-- `src/data/curriculum.js` — promoted topic IDs and saved-data version constants.
-- `scripts/check-content-coverage.cjs` — the coverage checker behind `npm run check:content`.
+- `App.js` — app shell, screen state machine, navigation, and font loading.
+- `src/screens/` — course, assessment, quiz, search, saved, and workshop screens.
+- `src/components/` — shared UI pieces, including the SQL Studio database designer panel.
+- `src/dom/WebWorkshopDOM.jsx` — CodeMirror editor and isolated HTML preview for Web Builder.
+- `src/dom/WebWorkshopDOM.css` — styles for the Web Builder's editor and workshop interface. This is app UI styling, separate from the CSS code learners write in the editor.
+- `src/theme.js` — light and dark palettes, IBM Plex type scale, spacing, and language colors.
+- `src/data/<language>.js` — topic data for the seven core languages.
+- `src/data/lessons/` — chapter content keyed by topic ID.
+- `src/data/lessonGuides*.js` — guided Beginner teaching notes and capstone briefs.
+- `src/data/practice.js` — fill-in-the-blank exercises.
+- `src/data/quiz.js` — quiz question pools and level quizzes.
+- `src/data/progress.js` and `src/data/curriculum.js` — saved learning progress and curriculum migrations.
+- `src/data/debuggingLab.js` and `src/data/debuggingProgress.js` — repair challenges and their separate local progress.
+- `src/data/webWorkshop.js` — Web Builder starter files and storage key.
+- `src/data/databaseDesigner.js` — database schema model, SQL generation, and safe schema-change planning.
+- `src/data/sqlStudio.js` — Sample Database and My Database SQLite access, query execution, and schema inspection.
+- `src/data/sqlValidation.js` — SQL statement and safety validation.
+- `src/data/terminalPlayground.js` — supported terminal commands and virtual filesystem.
+- `scripts/` — automated checks for content, answer feedback, debugging, migrations, and Workshop behavior.
 
 ## Scripts
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Start the Expo dev server |
+| `npm start` | Start the Expo development server |
 | `npm run android` / `npm run ios` / `npm run web` | Start on a specific platform |
-| `npm run lint` | ESLint via expo lint |
-| `npm run check:content` | Check that the content is complete and the progress flows work |
-| `npm run check:answers` | Check correct/wrong feedback wiring, retry resets, and assessment answer visibility |
-| `npm run check:debugging` | Check repair coverage, accepted fixes, feedback, and isolated progress storage |
-| `npm run check:migration` | Test curriculum progress migration, quiz/assessment versioning, and missed-question re-keying |
+| `npm run lint` | Run ESLint via Expo |
+| `npm run check:content` | Check curriculum coverage and learning content |
+| `npm run check:answers` | Check correct/wrong feedback, retry resets, and assessment answer visibility |
+| `npm run check:debugging` | Check Debugging Lab challenge coverage and isolated progress |
+| `npm run check:migration` | Test curriculum progress migration and quiz/assessment versioning |
+| `npm run check:workshops` | Check SQL validation, schema generation and change safety, and the isolated terminal simulator |
 
 ## Design
 
-Plain and readable: IBM Plex Sans and Mono, a paper and ink palette with dark as the default, one vermilion accent, and rules instead of cards. No gradients, shadows, or blur. Motion is spring-based and typographic: pages set, lines rise, rules draw. Shared press-scale feedback keeps navigation, topic rows, lesson tabs, and saved-topic actions responsive without stacking extra effects on answer choices or buttons. A compact running head on Intro, Levels, and Topic keeps the hierarchy visible.
+Plain and readable: IBM Plex Sans and Mono, a paper-and-ink palette with dark as the default, one vermilion accent, and rules instead of decorative cards. No gradients, shadows, or blur. Motion is restrained and typographic.
+
+## Offline storage
+
+- Learner progress, settings, bookmarks, missed questions, Web Builder files, and the database-design draft use local storage.
+- SQL Studio stores its Sample Database in `zedx-sql-studio.db` and My Database in `zedx-user-database.db`.
+- The Terminal Playground stores its virtual filesystem locally.
+- No account or app backend is required for the learning or Workshop flows.
+
+Expo's web export generates compiled assets under `dist/` (including bundled CSS and JavaScript). The `dist/` directory is generated output and is ignored by Git; it is not the source code for the Web Builder styles.
 
 ## License
 
-ZEDX is distributed under the [MIT License](LICENSE). You may use, modify, and redistribute the project, provided the copyright and license notice is retained in redistributed copies. Third-party libraries, fonts, and assets remain subject to their own licenses.
-
-## Notes
-
-- The project was renamed from **SyntaxLibrary** to **ZEDX** on 2026-11-02 — app name, slug, package name, folder, brand, and the icon, favicon, and splash assets. The rename is now complete: the Expo `slug`, URL `scheme`, Android package, and iOS bundle identifier all read `zedx` / `com.lumin0us.zedx`. The EAS `projectId` is an opaque UUID that predates the rename; it is not a name, so it stays as it is because replacing it would break the EAS project link.
-- The Home screen has a **dev tools** panel (open any language's assessment, reset assessment data, store a local test record). It is a real feature, so it is kept — but it only renders in Expo dev builds, or in an internal build started with `EXPO_PUBLIC_SHOW_DEV_TOOLS=1`. Public release builds never show it.
+ZEDX is distributed under the [MIT License](LICENSE). Third-party libraries, fonts, and assets remain subject to their own licenses.
