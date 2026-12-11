@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
+  <title>Visual Lab — Runtime Stage Spike</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="back" href="http://localhost:8081" target="_blank" rel="noreferrer">← Learn</a>
+      <div class="top-right">
+        <span class="spike-tag">Spike</span>
+        <button id="themeToggle" class="theme-toggle" type="button">Light</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div id="kicker" class="kicker">Rust / Ownership</div>
+        <h1 id="title">Who holds the string?</h1>
+        <p id="lede" class="lede">A String is a book. One owner at a time. A function can take it, lend it, or copy it.</p>
+        <div class="mode">Guided run · Authored trace</div>
+      </section>
+
+      <section id="langs" class="langs" role="tablist" aria-label="Languages"></section>
+
+      <section id="tabs" class="tabs" role="tablist" aria-label="Scenarios"></section>
+
+      <section id="stage" class="stage">
+        <div class="code-panel">
+          <div class="panel-head">
+            <span id="fileName" class="panel-label">main.rs</span>
+            <span class="panel-right">
+              <span id="callStack" class="call-stack">Call main()</span>
+              <button id="editBtn" class="panel-edit" type="button" aria-haspopup="dialog">Edit</button>
+            </span>
+          </div>
+          <div id="codeLines" class="code-lines"></div>
+        </div>
+
+        <div class="state-panel">
+          <div class="state-head">
+            <span class="label">Who holds it?</span>
+            <span id="phase" class="phase">Created</span>
+          </div>
+          <div id="hands" class="hands">
+            <div id="handA" class="hand"></div>
+            <div id="handArrow" class="hand-arrow"></div>
+            <div id="handB" class="hand"></div>
+          </div>
+          <div id="errorBar" class="error-bar" hidden></div>
+        </div>
+
+        <div id="takeaway" class="takeaway" hidden>
+          <div class="label">The point</div>
+          <p id="takeawayText"></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="dock">
+      <div class="progress"><span id="progressFill"></span></div>
+      <div class="dock-console">
+        <span class="dock-console-label">stdout</span>
+        <div id="outputLines" class="output-lines"></div>
+      </div>
+      <div class="dock-caption-row">
+        <p id="caption" class="dock-caption" aria-live="polite"></p>
+        <button id="whyToggle" class="why-toggle" type="button" aria-expanded="false" aria-controls="whyText">
+          Why? <span id="whyIcon">+</span>
+        </button>
+      </div>
+      <div id="whyText" class="dock-why" hidden></div>
+      <div class="controls">
+        <button id="runBtn" class="btn primary" type="button">▶ Run</button>
+        <button id="stepBtn" class="btn secondary" type="button">Step →</button>
+        <button id="restartBtn" class="btn icon" type="button" aria-label="Restart" title="Restart">↺</button>
+        <span id="stepCount" class="count">1 / 5</span>
+      </div>
+      <div class="keyhint">Space run · → step · R restart · E edit</div>
+    </div>
+  </div>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
+    <div class="sheet-head">
+      <div class="sheet-grip"></div>
+      <h2 id="sheetTitle">Edit this preset</h2>
+      <p class="sheet-note">The Lab rebuilds the trace from this template — no compiler runs on the phone. Save a copy to keep your changes.</p>
+    </div>
+
+    <div class="sheet-body">
+      <label class="field">
+        <span class="field-label">Preset name</span>
+        <input id="presetTitle" class="field-input" type="text" maxlength="18" autocomplete="off" spellcheck="false" />
+        <span class="field-help">Only used when you save a copy.</span>
+      </label>
+
+      <div class="sheet-subhead">
+        <span class="label">Template fields</span>
+        <button id="resetFieldsBtn" class="link-btn" type="button">Reset</button>
+      </div>
+      <div id="fields"></div>
+
+      <div class="sheet-preview">
+        <div class="sheet-preview-head">
+          <span class="label">Preview</span>
+          <span id="sheetFile" class="meta">main.rs</span>
+        </div>
+        <pre id="sheetCode"></pre>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="savePresetBtn" class="btn secondary wide" type="button">Save as my preset</button>
+        <button id="deletePresetBtn" class="btn danger wide" type="button" hidden>Delete preset</button>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button id="cancelEditBtn" class="btn secondary" type="button">Cancel</button>
+      <button id="doneEditBtn" class="btn primary" type="button">Done</button>
+    </div>
+  </aside>
+
+  <script src="shared.js"></script>
+  <script src="data-rust.js"></script>
+  <script src="data-python.js"></script>
+  <script src="data-js.js"></script>
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
